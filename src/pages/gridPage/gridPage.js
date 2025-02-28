@@ -1,0 +1,56 @@
+import React, { Fragment, useCallback, useEffect, useState } from "react";
+import "./index.scss";
+import Loader from "../../components/Loader";
+import CONSTANTS from "../../utils/constant";
+import usePageData from "../../helpers/pageApi";
+import {
+  FocusContext,
+  useFocusable,
+} from "@noriginmedia/norigin-spatial-navigation";
+import { formatTimeHHMM, oldESscrollTo } from "../../utils/util";
+import { FocusableButton } from "../../components/button";
+import { useLocation, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { useSelector } from "react-redux";
+import CatList from "./CatList/CatList";
+import CatItemList from "./CatItemList/CatItemList";
+
+const GridPage = () => {
+  const { ref, focusKey } = useFocusable({
+    trackChildren: true,
+    saveLastFocusedChild: true,
+  });
+  const location = useLocation();
+   let pageType = location?.state?.PageType=="movies"?"movie":"series"
+  const { pageData, loading, error } = usePageData(
+    `${CONSTANTS.BASE_URL}/${pageType}/category/all`
+  );
+  let CategoryList=pageData;
+  const [selectedCatIndex, setSelectedCatIndex] = useState(0);
+  return (
+    <FocusContext.Provider value={focusKey}>
+      <div ref={ref} className="Grid-page">
+        <div className="title">{location?.state?.PageType}</div>
+        <div className="Grid-page-container">
+          {CategoryList && (
+            <>
+              <CatList
+                CategoryList={CategoryList}
+                selectedCatIndex={selectedCatIndex}
+                setSelectedCatIndex={setSelectedCatIndex}
+              />
+              <CatItemList
+                selectedCatagory={CategoryList[selectedCatIndex]}
+                isFocused={true}
+                pageType={pageType}
+              />
+            </>
+          )}
+        </div>
+        {loading && <Loader />}
+      </div>
+    </FocusContext.Provider>
+  );
+};
+
+export default GridPage;

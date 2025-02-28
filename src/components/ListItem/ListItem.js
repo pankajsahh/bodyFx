@@ -1,0 +1,91 @@
+import React, { memo, useEffect } from "react";
+import "./index.scss";
+import placeholder from "../../assets/image/placeholder.svg";
+import { useFocusable } from "@noriginmedia/norigin-spatial-navigation";
+import { FocusableButton } from "../../components/button/index";
+import { typeMapper } from "../../utils/util";
+import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { noMenuRoute } from "../../App";
+import { showMenu } from "../../modules/menu/menu.action";
+
+const BannerListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
+  const navigate = useNavigate();
+  const { ref, focused, focusSelf } = useFocusable({
+    onFocus: (props) => {
+      focusHandler(props);
+    },
+    onEnterPress: () => {
+      clickHandler();
+    },
+  });
+  useEffect(() => {
+    if (isFocused) {
+      focusSelf();
+    }
+  }, [focusSelf]);
+  const clickHandler = () => {
+    let pageName = typeMapper(listData.type);
+    if (pageName === "live") {
+      navigate(`/live`, {
+        state: {
+          id: listData.id,
+          type: pageName,
+        },
+      });
+    }
+    if (pageName !== "live") {
+      navigate(`/${pageName}Details`, {
+        state: {
+          id: listData.relation_id,
+          type: pageName,
+        },
+      });
+    }
+  };
+  return (
+    <div
+      ref={ref}
+      className={`list-item banner ${focused ? "focused" : ""}`}
+      onClick={clickHandler}
+      style={itemIndex === 0 ? {} : { marginLeft: "10px" }}
+    >
+      <img
+        width={382.16}
+        height={542.96}
+        src={listData.poster_image}
+        onError={({ currentTarget }) => {
+          currentTarget.onerror = null; // prevents looping
+          currentTarget.src = placeholder;
+        }}
+        loading="lazy"
+        alt="..."
+      />
+      <div className="bottomCover">
+        <div className="title">{listData.title}</div>
+        <FocusableButton
+          focusable={false}
+          className={`watchNowBtn ${focused ? "focused" : ""}`}
+          focusKey={"watchNow"}
+          onClick={clickHandler}
+        >
+          Watch Now &nbsp;{" "}
+          {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              className="bi bi-play"
+              viewBox="0 0 16 16"
+            >
+              <path d="M10.804 8 5 4.633v6.734zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696z" />
+            </svg>
+          }{" "}
+        </FocusableButton>
+      </div>
+    </div>
+  );
+};
+
+export default memo(BannerListItem);
