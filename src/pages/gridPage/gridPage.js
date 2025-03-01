@@ -14,6 +14,7 @@ import axios from "axios";
 import { useSelector } from "react-redux";
 import CatList from "./CatList/CatList";
 import CatItemList from "./CatItemList/CatItemList";
+import { getlocaliseText } from "../../utils/localisation";
 
 const GridPage = () => {
   const { ref, focusKey } = useFocusable({
@@ -21,16 +22,25 @@ const GridPage = () => {
     saveLastFocusedChild: true,
   });
   const location = useLocation();
-   let pageType = location?.state?.PageType=="movies"?"movie":"series"
+  const [focusedGridItem,setfocusedGridItem]=useState(null);
+  let pageType = location?.state?.PageType == "movies" ? "movie" : "series";
   const { pageData, loading, error } = usePageData(
     `${CONSTANTS.BASE_URL}/${pageType}/category/all`
   );
-  let CategoryList=pageData;
+  let CategoryList = pageData;
   const [selectedCatIndex, setSelectedCatIndex] = useState(0);
+  const findMovieName = () => {
+    if(focusedGridItem?.title){
+      return focusedGridItem.title
+    }
+    return location?.state?.PageType == "movies"
+      ? getlocaliseText("GridMoviePageTitle", "movies")
+      : getlocaliseText("GridSeriesPageTitle", "series");
+  };
   return (
     <FocusContext.Provider value={focusKey}>
       <div ref={ref} className="Grid-page">
-        <div className="title">{location?.state?.PageType}</div>
+        <div className="title">{findMovieName()}</div>
         <div className="Grid-page-container">
           {CategoryList && (
             <>
@@ -40,6 +50,7 @@ const GridPage = () => {
                 setSelectedCatIndex={setSelectedCatIndex}
               />
               <CatItemList
+                setfocusedGridItem={setfocusedGridItem}
                 selectedCatagory={CategoryList[selectedCatIndex]}
                 isFocused={true}
                 pageType={pageType}

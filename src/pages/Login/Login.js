@@ -106,7 +106,7 @@ const Login = (props) => {
             value={loginCode}
             onChange={setLoginCode}
             type="text"
-          />
+          /> 
           <FocusableButton
             className="CodeSubmit"
             focusKey={"submitBtn"}

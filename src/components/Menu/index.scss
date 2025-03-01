@@ -100,15 +100,28 @@
       &.channel {
         left: calc(100% + 145px);
       }
-      .listWrapper{
+      .listWrapper {
         overflow-y: scroll;
         .SubMenuItem {
           width: 144px;
           height: 40px;
           display: flex;
-          justify-content: center;
           align-items: center;
-        
+          position: relative;
+          p{
+            width: 118px;
+            margin-left: 8px;
+          }
+          .LikedLive {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            margin: auto 0;
+            right: 3px;
+            display: flex;
+            width: 16px;
+            height: 16px;
+          }
           &.category {
             background: #0d0d0d80;
             &.selected {
@@ -131,8 +144,6 @@
           }
         }
       }
-      
-    
     }
     .menu-item {
       width: 100%;

@@ -5,10 +5,7 @@ import { useFocusable } from "@noriginmedia/norigin-spatial-navigation";
 import { FocusableButton } from "../../components/button/index";
 import { typeMapper } from "../../utils/util";
 import { useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { noMenuRoute } from "../../App";
-import { showMenu } from "../../modules/menu/menu.action";
-
+import { getlocaliseText } from "../../utils/localisation";
 const BannerListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
   const navigate = useNavigate();
   const { ref, focused, focusSelf } = useFocusable({
@@ -29,7 +26,7 @@ const BannerListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
     if (pageName === "live") {
       navigate(`/live`, {
         state: {
-          id: listData.id,
+          id: listData.relation_id,
           type: pageName,
         },
       });
@@ -69,7 +66,7 @@ const BannerListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
           focusKey={"watchNow"}
           onClick={clickHandler}
         >
-          Watch Now &nbsp;{" "}
+          {getlocaliseText("watchNowBtnText", "Watch Now")} &nbsp;{" "}
           {
             <svg
               xmlns="http://www.w3.org/2000/svg"

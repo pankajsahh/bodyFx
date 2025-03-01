@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import CONSTANTS from "../../utils/constant";
 import { useSelector } from "react-redux";
 import axios from "axios";
+import { getLanguage } from "../../utils/util";
 
 const useFetchSeasonList = ({seriesId}) => {
   const [seasonList, setSeasonList] = useState([]);
@@ -12,7 +13,8 @@ const useFetchSeasonList = ({seriesId}) => {
     axios
       .get(`${CONSTANTS.BASE_URL}/series/id/${seriesId}/season/all`, {
         headers: {
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${token}`
+          , 'Accept-Language': getLanguage(),
         },
       })
       .then((result) => {
@@ -39,7 +41,7 @@ const useFetchEpisodeList = ({seriesId,seasonId}) => {
       axios
       .get(`${CONSTANTS.BASE_URL}/series/id/${seriesId}/season/id/${seasonId}`, {
         headers: {
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(),
         },
       })
       .then((result) => {

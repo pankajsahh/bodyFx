@@ -14,6 +14,7 @@ import KEY from "./utils/key";
 import MoviePage from "./pages/gridPage";
 import SeriesPage from "./pages/gridPage";
 import Favorites from "./pages/Favorites";
+import { setParentalLock, setParentalLockNumber } from "./utils/util";
 
 export const noMenuRoute = [
   "/auth",
@@ -34,6 +35,8 @@ const withBackFunctionality = (Component) => {
 
     useEffect(() => {
       document.addEventListener("keydown", onkeydownOnthisPage);
+      setParentalLockNumber("1234");
+      setParentalLock('true');
       return () => {
         document.removeEventListener("keydown", onkeydownOnthisPage);
       };

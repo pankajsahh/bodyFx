@@ -18,7 +18,7 @@ let seekTime = 0;
 let lastTime = 0;
 let seekTimeout = null;
 let pullingTime = null;
-let currentTime= 0;
+let currentTime = 0;
 let track = null;
 const Player = (props) => {
   const [state, setState] = useState({
@@ -32,7 +32,6 @@ const Player = (props) => {
     video_url: props.location.state?.playerData?.url,
     title: props.location.state?.playerData?.title,
   });
-  const activeCue = track?.find(cue => currentTime >= cue.start && currentTime <= cue.end);
   const playerRef = useRef(null);
   const dummy = useRef(null);
   const playpause = useRef(null);
@@ -41,9 +40,9 @@ const Player = (props) => {
   const closedCaptionRef = useRef(null);
   const titleRef = useRef(null);
   const playerControlsRef = useRef(null);
-  const [isPlayerPaused,setIsPlayerPaused]=useState(true);
+  const [isPlayerPaused, setIsPlayerPaused] = useState(true);
   const player = useRef(null);
-
+  const subtitleText = useRef(null)
   let controlTimeout = useRef(null);
 
   useEffect(() => {
@@ -57,7 +56,7 @@ const Player = (props) => {
 
     return () => {
       props.showMenu({ showMenu: false });
-      destroyPlayer()
+      destroyPlayer();
       window.removeEventListener("online", online);
       window.removeEventListener("offline", offline);
     };
@@ -77,26 +76,34 @@ const Player = (props) => {
   });
 
   const initialisePlayer = async () => {
-    destroyPlayer()
+    destroyPlayer();
     const url = state.video_url;
     player.current = new VideoPlayer({
       url,
       banner: "",
       title: "testing content",
       playerCallback,
-      currentTime: currentTime,
     });
     player.current.init();
+    if (props.location.state?.resumeFrom)
+      player.current.seek(props.location.state?.resumeFrom);
   };
 
   const videoEndedEvent = () => {
     props.navigate(-1);
   };
-
+const upDateSubtitle=(Ctime)=>{
+  if (track?.length) {
+    const subtitleFound = track?.find(
+      (cue) => Ctime >= cue.start && Ctime <= cue.end
+    )?.text;
+    subtitleText.current=subtitleFound;
+  }
+}
   const playerCallback = (type, current, duration) => {
     switch (type) {
       case "READY":
-        loadAndDisplaySubtitles(); 
+        loadAndDisplaySubtitles();
         break;
       case "LOADED_METADATA":
         controlVisibility();
@@ -134,21 +141,22 @@ const Player = (props) => {
             }
           );
         }
-        currentTime=player.current.currentTime()
+        currentTime = player.current.currentTime();
         updateSeekbar(player.current.currentTime(), duration);
         if (currentTime >= lastTime + 10) {
           // lastTime = currentTime;
           // updateWatchTime(props.details);
         }
+        upDateSubtitle(player.current.currentTime())
         break;
       case "ENDED":
         videoEndedEvent();
         break;
       case "PLAY":
-        setIsPlayerPaused(false)
+        setIsPlayerPaused(false);
         break;
       case "PAUSE":
-        setIsPlayerPaused(true)
+        setIsPlayerPaused(true);
         break;
       case "ABORT":
         break;
@@ -237,14 +245,14 @@ const Player = (props) => {
   }
 
   function parseWebVTT(vttText) {
-    const lines = vttText.split('\n');
+    const lines = vttText.split("\n");
     const cues = [];
     let currentCue = null;
 
-    lines.forEach(line => {
-      if (line.includes('-->')) {
-        const [start, end] = line.split(' --> ').map(parseTime);
-        currentCue = { start, end, text: '' };
+    lines.forEach((line) => {
+      if (line.includes("-->")) {
+        const [start, end] = line.split(" --> ").map(parseTime);
+        currentCue = { start, end, text: "" };
       } else if (currentCue && line.trim()) {
         currentCue.text += `${line.trim()} `;
       } else if (!line.trim() && currentCue) {
@@ -257,10 +265,9 @@ const Player = (props) => {
   }
 
   function parseTime(timeString) {
-    const [hours, minutes, seconds] = timeString.split(':').map(parseFloat);
+    const [hours, minutes, seconds] = timeString.split(":").map(parseFloat);
     return hours * 3600 + minutes * 60 + seconds;
   }
-
 
   const forward = () => {
     if (!player.current.isPaused()) {
@@ -295,7 +302,7 @@ const Player = (props) => {
       }
       updateSeekbar(seekTime, player.current.duration());
 
-        clearTimeout(seekTimeout);
+      clearTimeout(seekTimeout);
 
       seekTimeout = setTimeout(() => {
         player.current.seek(seekTime);
@@ -585,11 +592,10 @@ const Player = (props) => {
   };
 
   const destroyPlayer = () => {
-    if(player.current){
+    if (player.current) {
       player.current.destroy();
     }
   };
-
 
   const checkNetworkStatus = async () => {
     initialisePlayer();
@@ -611,10 +617,10 @@ const Player = (props) => {
       }
     }
   };
-  
+
   return (
     <div className="player-container" id="player-container">
-      {activeCue && <div className="subtitleBox">{activeCue?.text}</div>}
+     {subtitleText.current && <div  className="subtitleBox">{subtitleText.current}</div>}
       <div
         className="player-wrapper"
         id="player-wrapper"
@@ -648,7 +654,7 @@ const Player = (props) => {
             ref={playpause}
             onKeyDown={keyDownHandler}
             onClick={clickHandler}
-            src={(!isPlayerPaused) ? Pause : Play}
+            src={!isPlayerPaused ? Pause : Play}
             alt=""
           />
           <img
@@ -693,13 +699,9 @@ const Player = (props) => {
             ></span>
           ) : null}
           <div className="time">
-            <div className="current-time" >
-              00:00:00
-            </div>
+            <div className="current-time">00:00:00</div>
             <span className="saperator">/</span>
-            <div className="total-time" >
-              00:00:00
-            </div>
+            <div className="total-time">00:00:00</div>
           </div>
         </div>
       </div>
@@ -719,7 +721,7 @@ const Player = (props) => {
         onClick={dummyClickHandler}
       />
       {state.isLoader ? <Loader /> : null}
-      
+
       {state.popupType === "error" ? (
         <Popup
           style={{ justifyContent: "center" }}

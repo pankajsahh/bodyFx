@@ -18,6 +18,7 @@ import DetailsPopup from "../../components/DetailsPopup";
 import CONSTANTS from "../../utils/constant";
 import Popup from "../../components/Popup";
 import SubscriptionPopup from "../../components/Popup/SubscriptionPopup";
+import useAllCategories from "../Search/AllCatList";
 
 const Series = (props) => {
   const { showMenu, auth, account, details, setPlaybackData } = props;
@@ -35,7 +36,6 @@ const Series = (props) => {
   const [season, setSeason] = useState(null);
   const [episodes, setEpisodes] = useState([]);
   const [subscriptionPopup, setSubscriptionPopup] = useState(false);
-
   let { type_id, video_id, video_type } = useParams();
   useEffect(() => {
     if (!details) {

@@ -29,7 +29,8 @@ const EpisodeBox = ({ item, itemIndex, focusHandler, isFocused }) => {
     navigate("/player", {
       state: {
         playerType:"series",
-        playerData:item
+        playerData:item,
+        resumeFrom:watchTime,
       },
     });
   };

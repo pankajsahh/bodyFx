@@ -15,7 +15,7 @@
     height: 360px;
     width: 1200px;
     .imageCover {
-      img{
+      img {
         object-fit: contain;
       }
       .resumeTimeLine {
@@ -30,20 +30,31 @@
     .Information {
       display: flex;
       width: 912px;
-      height: 296px;
-
+      height: max-content;
+      max-height: 360px;
       .basicInfo {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        .title {
-          font-family: Inter;
-          font-size: 40px;
-          font-weight: 700;
-          line-height: 48.41px;
-          text-align: left;
-          text-underline-position: from-font;
-          text-decoration-skip-ink: none;
+        flex: 1;
+        .header {
+          .title {
+            font-family: Inter;
+            font-size: 40px;
+            font-weight: 700;
+            line-height: 48.41px;
+            text-align: left;
+            text-underline-position: from-font;
+            text-decoration-skip-ink: none;
+
+            display: -webkit-box;
+            -webkit-line-clamp: 2; /* Limit to 2 lines */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            word-break: break-word; /* Ensures words break properly */
+            max-width: 100%;
+          }
           .subtitle {
             font-family: Inter;
             font-size: 16px;
@@ -56,10 +67,16 @@
         }
 
         .description {
+          display: -webkit-box;
+          -webkit-line-clamp: 6;
+          -webkit-box-orient: vertical;
+          text-overflow: ellipsis;
+          word-break: break-word;
           font-family: Inter;
           font-size: 16px;
           font-weight: 400;
           line-height: 24px;
+          overflow: hidden;
           text-align: left;
           text-underline-position: from-font;
           text-decoration-skip-ink: none;
@@ -137,7 +154,7 @@
               }
               font-size: 13px;
             }
-            &.Liked{
+            &.Liked {
               background: #da513d;
             }
           }
@@ -148,6 +165,7 @@
         flex-direction: column;
         justify-content: space-between;
         align-items: flex-end;
+        flex: 1;
         .imdbRating {
           font-family: Inter;
           font-size: 20px;
@@ -217,10 +235,10 @@
           color: #151515;
           background: white;
         }
-        &.selected{
+        &.selected {
           color: white;
           background: #da513d;
-          &.focused{
+          &.focused {
             color: #151515;
             background: white;
           }

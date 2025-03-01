@@ -14,8 +14,7 @@ import {
 import splashIcon from "../../assets/image/cover.svg";
 import CONSTANTS from "../../utils/constant";
 import "./index.scss";
-import { noMenuRoute } from "../../App";
-import { useLocation } from "react-router-dom";
+import { getlocaliseText } from "../../utils/localisation";
 
 const Splash = (props) => {
   useEffect(() => {
@@ -23,7 +22,7 @@ const Splash = (props) => {
   }, []);
   const dispatch = useDispatch();
   const fetchData = async () => {
-    let arr = [
+    let arr = getlocaliseText("menu", [
       {
         id: 1,
         name: "Home",
@@ -66,10 +65,10 @@ const Splash = (props) => {
         icon: "profileIcon",
         type_id: "auth",
       },
-    ];
+    ]);
     dispatch(setMenuData({ menuData: arr }));
     dispatch(showMenu({ showMenu: true }));
-    setSelectedMenu({ selectedMenu: arr[0].type_id });
+    // setSelectedMenu({ selectedMenu: arr[0].type_id });
     dispatch(hideSplash({ showSplash: false }));
   };
 
@@ -92,6 +91,5 @@ const Splash = (props) => {
     </div>
   );
 };
-
 
 export default memo(Splash);

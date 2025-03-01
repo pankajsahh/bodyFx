@@ -10,7 +10,6 @@ import page from "./page/page.reducer";
 import carousel from "./carousel/carousel.reducer";
 import details from "./details/details.reducer";
 import account from "./account/account.reducer";
-import search from "./search/search.reducer";
 
 export default function (history) {
   return combineReducers({
@@ -24,6 +23,5 @@ export default function (history) {
     carousel,
     details,
     account,
-    search,
   });
 }

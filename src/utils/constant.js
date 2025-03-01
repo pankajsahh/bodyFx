@@ -5,10 +5,11 @@ import search from "../assets/images/search.svg";
 import categories from "../assets/images/categories.svg";
 import collections from "../assets/images/collections.svg";
 import settings from "../assets/images/settings.svg";
+import { getlocaliseText } from "./localisation";
 
 const CONSTANTS = {};
 CONSTANTS.BASE_URL = "https://active.showflix.live/api";
-CONSTANTS.MESSAGE = {
+CONSTANTS.MESSAGE = getlocaliseText("logOutPopUpMessages",{
   EXIT_MESSAGE: "Do you want to exit?",
   LOGOUT_MESSAGE: "Are you sure you want to log out?",
   LOGOUT_YES: "Logout",
@@ -16,7 +17,7 @@ CONSTANTS.MESSAGE = {
   YES: "Exit",
   NO: "Cancel",
   OK: "Ok",
-};
+});
 
 CONSTANTS.MENUS = [
   {

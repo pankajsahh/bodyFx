@@ -8,15 +8,22 @@ import usePageData from "../../helpers/pageApi";
 import List from "../../components/List";
 import {
   FocusContext,
+  setFocus,
   useFocusable,
 } from "@noriginmedia/norigin-spatial-navigation";
-import { formatTimeHHMM, oldESscrollTo } from "../../utils/util";
+import {
+  formatTimeHHMM,
+  getLanguage,
+  getParentalLock,
+  oldESscrollTo,
+} from "../../utils/util";
 import { FocusableButton } from "../../components/button";
 import { useLocation, useNavigate } from "react-router-dom";
 import SeasonGrid from "./seasonGrid/seasonGrid";
 import axios from "axios";
-import {  useSelector } from "react-redux";
-
+import { useSelector } from "react-redux";
+import { getlocaliseText } from "../../utils/localisation";
+import RestrictedContentPopup from "../../components/Popup/RestrictedContentPopup";
 
 const SeriesDetailPage = (props) => {
   const { ref, focusKey } = useFocusable({
@@ -29,11 +36,11 @@ const SeriesDetailPage = (props) => {
   const { pageData, loading, error } = usePageData(
     `${CONSTANTS.BASE_URL}/series/id/${seriesId}`
   );
-const { token } = useSelector((state) => state.auth);
-const [islikedSeries,setLikedSeries]=useState(false);
-const navigate = useNavigate();
+  const { token } = useSelector((state) => state.auth);
+  const [islikedSeries, setLikedSeries] = useState(false);
+  const navigate = useNavigate();
   const likedSeries = async () => {
-    if(!islikedSeries){
+    if (!islikedSeries) {
       try {
         const response = await axios.post(
           `${CONSTANTS.BASE_URL}/favorites/series`,
@@ -41,17 +48,18 @@ const navigate = useNavigate();
           {
             headers: {
               Authorization: `Bearer ${token}`,
-            }
+              "Accept-Language": getLanguage(),
+            },
           }
         );
-        if(response.data.status){
+        if (response.data.status) {
           setLikedSeries(true);
         }
         console.log(response.data.status);
       } catch (error) {
         console.error(error);
       }
-    }else{
+    } else {
       try {
         let config = {
           method: "DELETE",
@@ -59,11 +67,12 @@ const navigate = useNavigate();
           url: `${CONSTANTS.BASE_URL}/favorites/series?series_id=${location?.state?.id}`,
           headers: {
             Authorization: `Bearer ${token}`,
+            "Accept-Language": getLanguage(),
           },
         };
 
         const response = await axios.request(config);
-        console.log(response,"develete req")
+        console.log(response, "develete req");
         if (response.data.status) {
           setLikedSeries(false);
         }
@@ -72,13 +81,43 @@ const navigate = useNavigate();
         console.error(error);
       }
     }
-   
   };
-    useEffect(()=>{
-      if(pageData?.is_favorite){
-        setLikedSeries(true);
-      }
-    },[pageData?.is_favorite])
+  const [restrictedContent, setRestrictedContent] = useState(false);
+  useEffect(() => {
+    let parentalLockEnabled = getParentalLock() === "false" ? false : true;
+    let isRestrictedContent = [
+      "R",
+      "TV-14",
+      "+18",
+      "TVMA",
+      "Unrated",
+      "NR",
+    ].includes(pageData?.contentRating);
+    console.log(isRestrictedContent);
+    setRestrictedContent(parentalLockEnabled && isRestrictedContent);
+    if (pageData?.is_favorite) {
+      setLikedSeries(true);
+    }
+  }, [pageData?.is_favorite]);
+
+  const popupCallback = (prop) => {
+    if (prop) {
+      setRestrictedContent(false);
+      setFocus("watchNow");
+    } else {
+      navigate(-1);
+    }
+  };
+  let ContentMetadata = [];
+  if (formatTimeHHMM(pageData?.duration)) {
+    ContentMetadata.push(formatTimeHHMM(pageData?.duration));
+  }
+  if (pageData?.category) {
+    ContentMetadata.push(pageData?.category);
+  }
+  if (pageData?.contentRating) {
+    ContentMetadata.push(pageData?.contentRating);
+  }
   return (
     <FocusContext.Provider value={focusKey}>
       <div ref={ref} className="series-details-page">
@@ -87,7 +126,7 @@ const navigate = useNavigate();
             <img
               width={248}
               height={360}
-              src={pageData?.imagePath || placeholder}
+              src={pageData?.bannerImage || placeholder}
               onError={(e) => {
                 e.target.onerror = null; // prevents looping
                 e.target.src = placeholder;
@@ -97,12 +136,15 @@ const navigate = useNavigate();
           </div>
           <div className="Information">
             <div className="basicInfo">
-              <div style={{ height: "72px" }} className="title">
-                {pageData?.title}
+              <div className="header">
+                <div className="title">{pageData?.title}</div>
                 <div className="subtitle">
-                  {" "}
-                  {formatTimeHHMM(pageData?.duration)} | {pageData?.category} |{" "}
-                  {pageData?.contentRating}
+                  {ContentMetadata?.map((item, index) => {
+                    if (index == 0) {
+                      return item;
+                    }
+                    return " | " + item;
+                  })}
                 </div>
               </div>
 
@@ -115,13 +157,13 @@ const navigate = useNavigate();
                   onClick={() => {
                     navigate("/player", {
                       state: {
-                        playerType:"series",
-                        playerData:pageData
+                        playerType: "series",
+                        playerData: pageData,
                       },
                     });
                   }}
                 >
-                  Play Now &nbsp;{" "}
+                  {getlocaliseText("PlayNowBtnText", "Play Now")} &nbsp;{" "}
                   {
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -137,7 +179,7 @@ const navigate = useNavigate();
                 </FocusableButton>
                 <FocusableButton
                   isFocused={false}
-                  className={`LikeBtn ${islikedSeries?"Liked":""}`}
+                  className={`LikeBtn ${islikedSeries ? "Liked" : ""}`}
                   focusKey={"LikeBtn"}
                   onClick={likedSeries}
                 >
@@ -163,6 +205,14 @@ const navigate = useNavigate();
 
         {loading && <Loader />}
       </div>
+      {restrictedContent ? (
+        <RestrictedContentPopup
+          title={getlocaliseText("settingsPagePARENTAL_LOCK", "Parental Lock")}
+          cancelBtn={getlocaliseText("restrictedPopupCancel", "Cancel")}
+          okBtn={getlocaliseText("restrictedPopupSUBMIT", "Submit")}
+          keyDownHandler={popupCallback}
+        />
+      ) : null}
     </FocusContext.Provider>
   );
 };

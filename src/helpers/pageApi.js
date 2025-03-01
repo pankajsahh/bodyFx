@@ -6,6 +6,7 @@ import CONSTANTS from "../utils/constant";
 import { useLocation, useNavigate } from "react-router-dom";
 import { noMenuRoute } from "../App";
 import { showMenu } from "../modules/menu/menu.action";
+import { getLanguage } from "../utils/util";
 let requested_refresh_token = false;
 const usePageData = (url) => {
   const [pageData, setData] = useState(null);
@@ -22,6 +23,7 @@ const usePageData = (url) => {
       const response = await axios.get(url, {
         headers: {
           Authorization: `Bearer ${Atuhtoken}`,
+          'Accept-Language': getLanguage(), // Add the language code here
         },
       });
       setData(response.data);

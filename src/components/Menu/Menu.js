@@ -31,20 +31,23 @@ function MenuItems({ menuClick, isFocused, item }) {
   });
   const location = useLocation();
   const findIcons = (menuName) => {
-    if (menuName == "Home") {
+    switch (menuName) {
+      case "home":
       return homeIcon;
-    } else if (menuName == "Live") {
+      case "live":
       return liveIcon;
-    } else if (menuName == "Movies") {
+      case "movies":
       return movieIcon;
-    } else if (menuName == "Series") {
+      case "series":
       return Series;
-    } else if (menuName == "Favorites") {
+      case "favorites":
       return loveIcon;
-    } else if (menuName == "Search") {
+      case "search":
       return searchIcon;
-    } else if (menuName == "Profile") {
+      case "auth":
       return profileIcon;
+      default:
+      return null;
     }
   };
   useEffect(() => {
@@ -66,11 +69,11 @@ function MenuItems({ menuClick, isFocused, item }) {
         style={focused ? { background: "#DA513D" } : {}}
         className="LogoCover"
       >
-        <img src={findIcons(item.name)} alt={item.type_id} />
+        <img src={findIcons(item.type_id)} alt={item.type_id} />
       </div>
       <span className="title">{item.name}</span>
       </li>
-      {item.name=='Live' && location.pathname=='/live' && <SubMenu  />}
+      {item.type_id=='live' && location.pathname=='/live' && <SubMenu  />}
       </>
   );
 }

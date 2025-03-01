@@ -60,8 +60,8 @@ const List = (props) => {
           <div className="tray-title">{trayName}</div>
         )}
         <div ref={scrollingRef} className={`list-wrapper ${trayClassName}`}>
-          {listData.length &&
-            listData.map((item, index) => {
+          {listData?.length &&
+            listData?.map((item, index) => {
               if (trayItemType == "banner") {
                 return (
                   <Fragment key={index}>

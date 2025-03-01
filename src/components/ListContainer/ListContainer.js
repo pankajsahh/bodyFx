@@ -6,6 +6,7 @@ import {
   useFocusable,
 } from "@noriginmedia/norigin-spatial-navigation";
 import { oldESscrollTo } from "../../utils/util";
+import { getlocaliseText } from "../../utils/localisation";
 const ListContainer = (props) => {
   const { ref, focusKey, focusSelf } = useFocusable({
     trackChildren: true,
@@ -39,7 +40,7 @@ const ListContainer = (props) => {
             item?.length > 0 && (
               <Fragment key={index}>
                 <List
-                  trayName={Object.keys(listData)[index]==="banner"?null:"Recently Viewed"}
+                  trayName={Object.keys(listData)[index]==="banner"?null:getlocaliseText('recentlyViewedTrayText',"Recently Viewed")}
                   trayClassName={Object.keys(listData)[index]==="banner"?"banner":""}
                   listData={item}
                   focusHandler={onRowFocus}

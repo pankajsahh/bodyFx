@@ -8,13 +8,22 @@ import usePageData from "../../helpers/pageApi";
 import List from "../../components/List";
 import {
   FocusContext,
+  setFocus,
   useFocusable,
 } from "@noriginmedia/norigin-spatial-navigation";
-import { formatTimeHHMM, oldESscrollTo } from "../../utils/util";
+import {
+  formatTimeHHMM,
+  getLanguage,
+  getParentalLock,
+  oldESscrollTo,
+} from "../../utils/util";
 import { FocusableButton } from "../../components/button";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useSelector } from "react-redux";
+import { getlocaliseText } from "../../utils/localisation";
+import Popup from "../../components/Popup";
+import RestrictedContentPopup from "../../components/Popup/RestrictedContentPopup";
 
 const MovieDetailsPage = () => {
   const { ref, focusKey } = useFocusable({
@@ -27,58 +36,19 @@ const MovieDetailsPage = () => {
   const { pageData, loading, error } = usePageData(
     `${CONSTANTS.BASE_URL}/movie/id/${location?.state?.id}`
   );
-  
-  const youMayLike = usePageData(
-    `${CONSTANTS.BASE_URL}/movie/recommended`
-  );
-console.log(youMayLike,"uyo");
+
+  const youMayLike = usePageData(`${CONSTANTS.BASE_URL}/movie/recommended`);
+  const [restrictedContent, setRestrictedContent] = useState(false);
   const [islikedSeries, setLikedSeries] = useState(false);
   const navigate = useNavigate();
   let watchPercentage =
-    isNaN(1000) || isNaN(pageData?.duration) || pageData?.duration === 0
+    isNaN(pageData?.watch_time) ||
+    isNaN(pageData?.duration) ||
+    pageData?.duration === 0
       ? 0
-      : 1000 / pageData?.duration;
+      : pageData.watch_time / pageData?.duration;
   watchPercentage = Math.min(Math.max(watchPercentage, 0), 1);
-  let listData = Array.from({ length: 10 }, (_, index) => ({
-    id: index + 1,
-    code_id: 8847 + index,
-    video_id: 222 + index,
-    seconds: 232,
-    done: 0,
-    created_at: "2025-01-04T17:01:41.000000Z",
-    updated_at: "2025-01-04T17:01:41.000000Z",
-    movie: {
-      id: 222 + index,
-      user_id: 1,
-      video_category_id: 0,
-      title: `Dolphin Tale 2 (2014) - Part ${index + 1}`,
-      type: "file",
-      access: "guest",
-      details:
-        "<p>The team of people who saved Winter's life reassemble in the wake of her surrogate mother's passing in order to find her a companion so she can remain at the Clearwater Marine Hospital.</p>",
-      description:
-        "The team of people who saved Winter's life reassemble in the wake of her surrogate mother's passing in order to find her a companion so she can remain at the Clearwater Marine Hospital.",
-      active: true,
-      featured: false,
-      duration: 6420,
-      views: 756,
-      image:
-        "April2018/MV5BMjE4NDE3OTE4OF5BMl5BanBnXkFtZTgwOTM0MjA1MjE@._V1_SY1000_CR0,0,1312,1000_AL_.jpg",
-      poster_image:
-        "April2018/MV5BMjA5NzE4ODQwMV5BMl5BanBnXkFtZTgwMTc4OTA5MTE@._V1_SY1000_CR0,0,675,1000_AL_.jpg",
-      embed_code: "",
-      mp4_url:
-        "http://watch.showtv.ps:80/vod/_definst_/smil:Dolphin_Tale_2_2014.mp4/Dolphin_Tale_2_2014.mp4.smil/playlist.m3u8",
-      paltel_url: "",
-      webm_url: "",
-      ogg_url: "",
-      trailer_url: "https://www.youtube.com/watch?v=j-Ao2SNJsWM",
-      rating: "6.4",
-      content_rating: "PG",
-      created_at: "2018-04-03T07:06:09.000000Z",
-      updated_at: "2018-06-09T16:01:42.000000Z",
-    },
-  }));
+  let listData = youMayLike?.pageData;
   const onRowFocus = useCallback(
     ({ y, height }, trayIndex) => {
       oldESscrollTo(ref.current, 0, y);
@@ -95,6 +65,7 @@ console.log(youMayLike,"uyo");
           {
             headers: {
               Authorization: `Bearer ${token}`,
+              "Accept-Language": getLanguage(),
             },
           }
         );
@@ -128,10 +99,34 @@ console.log(youMayLike,"uyo");
   useEffect(() => {
     if (pageData?.is_favorite) {
       setLikedSeries(true);
-    }else{
+    } else {
       setLikedSeries(false);
     }
+    let parentalLockEnabled = getParentalLock() === "false" ? false : true;
+    let isRestrictedContent = ["R", "+18", "TVMA", "Unrated", "NR"].includes(
+      pageData?.contentRating
+    );
+    setRestrictedContent(parentalLockEnabled && isRestrictedContent);
   }, [pageData]);
+
+  const popupCallback = (prop) => {
+    if (prop) {
+      setRestrictedContent(false);
+      setFocus("watchNow");
+    } else {
+      navigate(-1);
+    }
+  };
+  let ContentMetadata = [];
+  if(formatTimeHHMM(pageData?.duration)){
+    ContentMetadata.push(formatTimeHHMM(pageData?.duration))
+  }
+  if(pageData?.category){
+    ContentMetadata.push(pageData?.category)
+  }
+  if(pageData?.contentRating){
+    ContentMetadata.push(pageData?.contentRating)
+  }
   return (
     <FocusContext.Provider value={focusKey}>
       <div ref={ref} className="movie-details-page">
@@ -140,7 +135,7 @@ console.log(youMayLike,"uyo");
             <img
               width={248}
               height={360}
-              src={pageData?.imagePath || placeholder}
+              src={pageData?.posterImagePath || placeholder}
               onError={(e) => {
                 e.target.onerror = null; // prevents looping
                 e.target.src = placeholder;
@@ -154,12 +149,15 @@ console.log(youMayLike,"uyo");
           </div>
           <div className="Information">
             <div className="basicInfo">
-              <div style={{ height: "72px" }} className="title">
-                {pageData?.title}
+              <div className="header">
+                <div className="title">{pageData?.title}</div>
                 <div className="subtitle">
-                  {" "}
-                  {formatTimeHHMM(pageData?.duration)} | {pageData?.category} |{" "}
-                  {pageData?.contentRating}
+                  {ContentMetadata?.map((item,index)=>{
+                    if(index==0){
+                      return item
+                    }
+                    return " | "+ item
+                  })}
                 </div>
               </div>
 
@@ -171,15 +169,17 @@ console.log(youMayLike,"uyo");
                   focusKey={"watchNow"}
                   onClick={() => {
                     // set player data
+                    console.log(pageData?.watch_time, ":");
                     navigate("/player", {
                       state: {
                         playerType: "movie",
                         playerData: pageData,
+                        resumeFrom: pageData?.watch_time,
                       },
                     });
                   }}
                 >
-                  Watch Now &nbsp;{" "}
+                  {getlocaliseText("watchNowBtnText", "Watch Now")}&nbsp;{" "}
                   {
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -216,18 +216,31 @@ console.log(youMayLike,"uyo");
           </div>
         </div>
         <div className="you-may-like-container">
-          <List
-            trayClassName="you-may-like-list"
-            trayName={"You may also like"}
-            listData={listData}
-            focusHandler={onRowFocus}
-            isFocused={false}
-            trayItemType="YouMayLike"
-          />
+          {listData?.length && (
+            <List
+              trayClassName="you-may-like-list"
+              trayName={getlocaliseText(
+                "youMayLikeTrayTitle",
+                "You may also like"
+              )}
+              listData={listData}
+              focusHandler={onRowFocus}
+              isFocused={false}
+              trayItemType="YouMayLike"
+            />
+          )}
         </div>
 
         {loading && <Loader />}
       </div>
+      {restrictedContent ? (
+        <RestrictedContentPopup
+          title={getlocaliseText("settingsPagePARENTAL_LOCK", "Parental Lock")}
+          cancelBtn={getlocaliseText("restrictedPopupCancel", "Cancel")}
+          okBtn={getlocaliseText("restrictedPopupSUBMIT", "Submit")}
+          keyDownHandler={popupCallback}
+        />
+      ) : null}
     </FocusContext.Provider>
   );
 };

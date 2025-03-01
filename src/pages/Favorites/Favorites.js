@@ -15,6 +15,7 @@ import List from "../../components/List";
 import { oldESscrollTo } from "../../utils/util";
 import usePageData from "../../helpers/pageApi";
 import CONSTANTS from "../../utils/constant";
+import { getlocaliseText } from "../../utils/localisation";
 
 const Favorites = () => {
   const { ref, focusKey } = useFocusable({});
@@ -38,7 +39,7 @@ console.log(liveData,movieData,seriesData);
             {movieData?.data && (
               <List
                 trayClassName="movies-list"
-                trayName={"Movies"}
+                trayName={getlocaliseText("FavMovieTrayName","Movies")}
                 listData={movieData.data}
                 focusHandler={onRowFocus}
                 isFocused={true}
@@ -50,7 +51,7 @@ console.log(liveData,movieData,seriesData);
             {seriesData?.data && (
               <List
                 trayClassName="tv-series-list"
-                trayName={"TV Series"}
+                trayName={getlocaliseText("FavSeriesTrayName","TV Series")}
                 listData={seriesData.data}
                 focusHandler={onRowFocus}
                 isFocused={false}
@@ -62,7 +63,7 @@ console.log(liveData,movieData,seriesData);
             {liveData?.data && (
               <List
                 trayClassName="Live-list"
-                trayName={"Live"}
+                trayName={getlocaliseText("FavLiveTrayName","Live")}
                 listData={liveData.data}
                 focusHandler={onRowFocus}
                 isFocused={false}

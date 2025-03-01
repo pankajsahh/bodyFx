@@ -1,374 +1,280 @@
-import React, { useEffect, useRef, useState } from "react";
-import { bindActionCreators, compose } from "redux";
-import { connect, useDispatch } from "react-redux";
-
+import React, { memo, useEffect, useState } from "react";
 import "./index.scss";
-import KEY from "../../utils/key";
-import { activeElement } from "../../utils/util";
-import {
-  showMenu,
-  setLastActiveItem,
-  setKeyboardOpen,
-} from "../../modules/menu/menu.action";
-import { setSearchQuery } from "../../modules/search/search.actions";
-import ListContainer from "../../components/ListContainer";
+import { useDispatch, useSelector } from "react-redux";
+import { TextBox } from "../../components/textBox";
+import Loader from "../../components/Loader";
+import searchIcon from "../../assets/image/navIcons/search.svg";
+import dropDown from "../../assets/image/dropdown.svg";
+import { DropDown } from "../../components/dropDown";
+import Keyboard from "../../components/keyboard";
+import axios from "axios";
 import CONSTANTS from "../../utils/constant";
-import Popup from "../../components/Popup";
-import { exit, platform } from "../../utils/generic";
-import { postApi } from "../../utils/api";
-
+import { noMenuRoute } from "../../App";
+import { showMenu } from "../../modules/menu/menu.action";
+import ResultsList from "./CatItemList/ResultsList";
+import { getlocaliseText } from "../../utils/localisation";
+import useAllCategories from "./AllCatList";
+import { getLanguage } from "../../utils/util";
+let searchTimeout = null;
 const Search = (props) => {
-  const {
-    menu,
-    history,
-    showMenu,
-    setKeyboardOpen,
-    setSearchQuery,
-    search,
-    auth,
-  } = props;
+  const { token } = useSelector((state) => state.auth);
+  let [searchTitle, setSearchTitle] = useState("");
+  let [searchTag, setSearchTag] = useState("");
+  let [searchDescription, setSearchDescription] = useState("");
+  let [selectedEdit, setSelectedEdit] = useState("searchTitle");
+  let [searchResults, setSearchResults] = useState([]);
+  let [loader, setLoader] = useState(false);
   const dispatch = useDispatch();
-  const inputWrapperRef = useRef();
-  const inputRef = useRef();
-  const listItemRef = useRef();
-  const [query, setQuery] = useState(search?.query || "");
-  const [loader, setLoader] = useState(false);
-  const [listData, setListData] = useState(null);
-  const [exitPopup, setExitPopup] = useState(false);
-  const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
-  useEffect(() => {
-    if (inputWrapperRef && inputWrapperRef.current) {
-      inputWrapperRef.current.focus();
-    }
-    if (platform() === "webos") {
-      document.addEventListener("keyboardStateChange", keyBoardStateChange);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadData();
-  }, [query]);
-
-  const keyBoardStateChange = (event) => {
-    if (event.detail && !event.detail.visibility) {
-      if (inputWrapperRef && inputWrapperRef.current) {
-        inputWrapperRef.current.focus();
-      }
-    }
-  };
-
-  const onChangeHandler = (e) => {
-    e.stopPropagation();
-    setQuery(e.target.value);
-  };
-
-  const loadData = async () => {
-    if (query && query.length > 2) {
-      setLoader(true);
-      let pageUrl = `${CONSTANTS.BASE_URL}search_video`;
-      let response = postApi(pageUrl, {
-        name: query,
-      });
-      response = await response;
-      if (response) {
-        let arr = [];
-        if (response["result"].length) {
-          arr.push({
-            title: "Result",
-            data: response["result"],
-          });
-        }
-        if (response["tvshow"].length) {
-          arr.push({
-            title: "Tvshow",
-            data: response["tvshow"],
-          });
-        }
-        if (response["video"].length) {
-          arr.push({
-            title: "Video",
-            data: response["video"],
-          });
-        }
-        setListData(arr);
-        setLoader(false);
-      } else {
-        setLoader(false);
-      }
-    } else {
-      setListData([]);
-      setLoader(false);
-    }
-  };
-
-  const onSearchKeyDownHandler = (e) => {
-    e.stopPropagation();
-    let key = e.keyCode;
-    let name = e.target.getAttribute("name");
-    switch (key) {
-      case KEY.DOWN:
-        if (name === "search-wrapper") {
-          downHandler(e);
-        } else if (name === "search") {
-          inputWrapperRef?.current?.focus();
-        }
-        break;
-      case KEY.UP:
-        if (name === "search") {
-          inputWrapperRef?.current?.focus();
-        }
-        break;
-      case KEY.LEFT:
-        if (menu?.menuRef?.current) {
-          menu.menuRef.current.focus();
-          props.setLastActiveItem({ item: "search-wrapper" });
-        }
-        break;
-      case KEY.ENTER:
-      case KEY.DONE:
-        enterHandling(e);
-        break;
-      case KEY.BACK:
-      case KEY.KEY_BACK:
-        if (name === "search") {
-          inputWrapperRef?.current?.focus();
-        } else {
-          // getSearchQuery("");
-          window.history.back();
-        }
-        break;
-    }
-  };
-
-  const enterHandling = (e) => {
-    e.stopPropagation();
-    let name = e.target.getAttribute("name");
-    switch (name) {
-      case "search-wrapper":
-        inputRef?.current?.focus();
-        break;
-      case "search":
-        // if (query && query.length > 2) {
-        inputWrapperRef?.current?.focus();
-        // }
-        break;
-    }
-  };
-
-  const onSearchClickHandler = (e) => {
-    e.stopPropagation();
-    let name = e.target.getAttribute("name");
-    switch (name) {
-      case "search-wrapper":
-        inputRef?.current?.focus();
-        break;
-      case "search":
-        break;
-    }
-  };
-
-  // const onSearchFocusHandler = (e) => {
-  //   e.stopPropagation();
-  // };
-
-  const keydownHandler = (e, data, index, row) => {
-    e.stopPropagation();
-    let key = e.keyCode;
-    switch (key) {
-      case KEY.ENTER:
-        clickHandler(e, data, index, row);
-        break;
-      case KEY.UP:
-        upHandler(e);
-        break;
-      case KEY.DOWN:
-        downHandler(e);
-        break;
-      case KEY.LEFT:
-        leftHandler(e, index);
-        break;
-      case KEY.RIGHT:
-        rightHandler(e);
-        break;
-      case KEY.BACK:
-        // getSearchQuery("");
-        window.history.back();
-        break;
-    }
-  };
-
-  const clickHandler = (e, data) => {
-    e.stopPropagation();
-    setSearchQuery(query);
-    history.push(`/details/${data.type_id}/${data.id}/${data.video_type}`);
-  };
-
-  const focusHandler = (e, data, index, row) => {
-    e.stopPropagation();
-
-    // let scrollclass = e.target.getAttribute("scrollclass");
-    // activeElement = `row-${row}-${index}`;
-    // scrollH(parseInt(index, 10), getVW(320), scrollclass, 4);
-    // scrollVWithoutAnimation(row, getVW(244), ".list-wrapper", 0);
-  };
-
-  const upHandler = (e) => {
-    let row = e.target.dataset.row;
-    if (row == 0) {
-      inputWrapperRef?.current?.focus();
-    } else {
-      const prevRow = `row-${parseInt(row, 10) - 1}`;
-      if (document.querySelector(`ul[row="${prevRow}"] .active`)) {
-        document.querySelector(`ul[row="${prevRow}"] .active`).focus();
-      } else if (document.querySelector(`#${prevRow}-0`)) {
-        document.querySelector(`#${prevRow}-0`).focus();
-      }
-    }
-  };
-  const downHandler = (e) => {
-    let row = e.target.dataset.row;
-    row = row || -1;
-    const nextRow = `row-${parseInt(row, 10) + 1}`;
-    if (document.querySelector(`ul[row="${nextRow}"] .active`)) {
-      document.querySelector(`ul[row="${nextRow}"] .active`).focus();
-    } else if (document.querySelector(`#${nextRow}-0`)) {
-      document.querySelector(`#${nextRow}-0`).focus();
-    }
-  };
-
-  const leftHandler = (e, index) => {
-    if (index == 0 && menu?.menuRef?.current) {
-      menu.menuRef.current.focus();
-      props.setLastActiveItem({ item: e.target.id });
+  const handleKeyPressForDescription = (key) => {
+    let finalKey = key;
+    if (key === "SPACE") {
+      finalKey = " ";
+    } else if (key === "BACKSPACE") {
+      setSearchDescription((desc) => desc.slice(0, -1));
       return;
     }
-    if (e.target.previousSibling) {
-      e.target.previousSibling.focus();
-      let scrollclass = e.target.getAttribute("scrollclass");
-      activeElement(e.target.previousSibling, scrollclass);
+    setSearchDescription((desc) => {
+      let text = desc + finalKey;
+      if (text.length >= 3) {
+        featchCurrChange(searchTag, text, searchTitle);
+      }
+      return text;
+    });
+  };
+
+  const featchCurrChange = async (sTag, sDesc, sTitle) => {
+    setLoader(true);
+    if (searchTimeout) {
+      clearTimeout(searchTimeout);
+    }
+    searchTimeout = setTimeout(async () => {
+      const movieResults = await FindMovieResults(sTag, sDesc, sTitle);
+      const seriesResults = await FindSeriesResults(sTag, sDesc, sTitle);
+      setSearchResults([...movieResults, ...seriesResults]);
+      setLoader(false);
+    }, 1000);
+  };
+
+  const handleKeyPressForTitle = (key) => {
+    let finalKey = key;
+    if (key === "SPACE") {
+      finalKey = " ";
+    } else if (key === "BACKSPACE") {
+      setSearchTitle((title) => title.slice(0, -1));
+      return;
+    }
+    setSearchTitle((title) => {
+      let text = title + finalKey;
+      if (text.length >= 3) {
+        featchCurrChange(searchTag, searchDescription, text);
+      }
+      return text;
+    });
+  };
+  const onKeyBoardKeyPress = (key) => {
+    if (selectedEdit === "searchDescription") {
+      handleKeyPressForDescription(key);
+    } else {
+      handleKeyPressForTitle(key);
+    }
+    console.log(key, "keypressed");
+  };
+
+  const FindMovieResults = async (sTag, sDesc, sTitle) => {
+    try {
+      let promises = [];
+      if (sTitle?.length > 3) {
+        promises.push(
+          axios.get(`${CONSTANTS.BASE_URL}/movie/search/title/${sTitle}`, {
+            headers: { Authorization: `Bearer ${token}` , 'Accept-Language': getLanguage(),},
+            
+          })
+        );
+      }
+      if (sTag?.length > 3) {
+        promises.push(
+          axios.get(`${CONSTANTS.BASE_URL}/movie/search/tag/${sTag}`, {
+            headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
+          })
+        );
+      }
+      if (sDesc?.length > 3) {
+        promises.push(
+          axios.get(`${CONSTANTS.BASE_URL}/movie/search/description/${sDesc}`, {
+            headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
+          })
+        );
+      }
+
+      const [titleResponse, tagResponse, descriptionResponse] =
+        await Promise.allSettled(promises);
+
+      const titleResults =
+        titleResponse?.status === "fulfilled" ? titleResponse.value.data : [];
+      const tagResults =
+        tagResponse?.status === "fulfilled" ? tagResponse.value.data : [];
+      const descriptionResults =
+        descriptionResponse?.status === "fulfilled"
+          ? descriptionResponse.value.data
+          : [];
+
+      const combinedResults = [
+        ...titleResults,
+        ...tagResults,
+        ...descriptionResults,
+      ];
+      return combinedResults.map((item) => ({ ...item, itemType: "movie" }));
+    } catch (error) {
+      console.error(error);
+      return [];
     }
   };
 
-  const rightHandler = (e) => {
-    if (e.target.nextSibling) {
-      e.target.nextSibling.focus();
-      let scrollclass = e.target.getAttribute("scrollclass");
-      activeElement(e.target.nextSibling, scrollclass);
+  const FindSeriesResults = async (sTag, sDesc, stitle) => {
+    try {
+      let promises = [];
+      if (stitle?.length > 3) {
+        promises.push(
+          axios.get(`${CONSTANTS.BASE_URL}/series/search/title/${stitle}`, {
+            headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
+          })
+        );
+      }
+      if (sTag?.length > 3) {
+        promises.push(
+          axios.get(`${CONSTANTS.BASE_URL}/series/search/tag/${sTag}`, {
+            headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
+          })
+        );
+      }
+      if (sDesc?.length > 3) {
+        promises.push(
+          axios.get(
+            `${CONSTANTS.BASE_URL}/series/search/description/${sDesc}`,
+            {
+              headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
+            }
+          )
+        );
+      }
+
+      const [titleResponse, tagResponse, descriptionResponse] =
+        await Promise.allSettled(promises);
+
+      const titleResults =
+        titleResponse?.status === "fulfilled" ? titleResponse.value.data : [];
+      const tagResults =
+        tagResponse?.status === "fulfilled" ? tagResponse.value.data : [];
+      const descriptionResults =
+        descriptionResponse?.status === "fulfilled"
+          ? descriptionResponse.value.data
+          : [];
+
+      const combinedResults = [
+        ...titleResults,
+        ...tagResults,
+        ...descriptionResults,
+      ];
+      return combinedResults.map((item) => ({ ...item, itemType: "series" }));
+    } catch (error) {
+      console.error(error);
+      return [];
     }
   };
 
-  const popupCallback = (type) => {
-    switch (type) {
-      case "done":
-        exit();
-        break;
-      case "cancel":
-        setExitPopup(false);
-        break;
-    }
+  const focustOnOneInputClearALL = (selectedItem) => {
+    setSelectedEdit(selectedItem);
   };
-
-  const inputFocusHandler = (e) => {
-    e.stopPropagation();
-    if (platform() === "tizen") {
-      setTimeout(() => {
-        setKeyboardOpen({ open: true });
-        setIsKeyboardOpen(true);
-      }, 800);
-    }
+  const onTagChange = (label) => {
+    setSearchTag(label.label);
+    featchCurrChange(label.label, searchDescription, searchTitle);
   };
-
-  const inputBlurHandler = (e) => {
-    e.stopPropagation();
-    if (platform() === "tizen") {
-      setKeyboardOpen({ open: false });
-      setIsKeyboardOpen(false);
+  useEffect(() => {
+    if (noMenuRoute.includes(location.pathname)) {
+      dispatch(showMenu({ showMenu: false }));
+    } else {
+      dispatch(showMenu({ showMenu: true }));
     }
-  };
-
+  }, []);
+  let Allcatagories = useAllCategories();
   return (
     <div className="search-page">
-      <div className={`search-section ${menu?.mode}`}>
-        <div
-          className="search-wrapper"
-          name="search-wrapper"
-          id="search-wrapper"
-          tabIndex={0}
-          onKeyDown={onSearchKeyDownHandler}
-          onClick={onSearchClickHandler}
-          // onFocus={onSearchFocusHandler}
-          ref={inputWrapperRef}
-        >
-          <input
-            ref={inputRef}
-            name="search"
-            id="search"
-            type="text"
-            placeholder="Search"
-            value={query}
-            onChange={onChangeHandler}
-            onFocus={inputFocusHandler}
-            onBlur={inputBlurHandler}
-          />
+      <div className="PageTitle">
+        {getlocaliseText("SearchPageTitle", "Search")}
+      </div>
+      <div className="MainSerch">
+        <div className="SerchContainer">
+          <div className={`search-section `}>
+            <div className="SearchByTitleContainer">
+              <TextBox
+                focusKey={"SearchByTitle"}
+                className="SearchByTitle"
+                placeholder={getlocaliseText(
+                  "SearchPageBytitelText",
+                  "Search by Title"
+                )}
+                isFocused={true}
+                value={searchTitle}
+                onClick={() => {
+                  focustOnOneInputClearALL("searchTitle");
+                }}
+                onChange={setSearchTitle}
+                isSearchPage={true}
+                type="text"
+              />
+              <img className="searchIcon" src={searchIcon} alt="searchIcon" />
+            </div>
+
+            <div className="SearchByDescriptionContainer">
+              <TextBox
+                focusKey={"SearchByDescription"}
+                className="SearchByDescription"
+                placeholder={getlocaliseText(
+                  "SearchPageByDescText",
+                  "Search by Description"
+                )}
+                isFocused={false}
+                value={searchDescription}
+                isSearchPage={true}
+                onClick={() => {
+                  focustOnOneInputClearALL("searchDescription");
+                }}
+                onChange={setSearchDescription}
+                type="text"
+              />
+              <img className="searchIcon" src={searchIcon} alt="searchIcon" />
+            </div>
+
+            <div className="SearchByTagContainer">
+              <DropDown
+                focusKey={"SearchByTag"}
+                className="SearchByTag"
+                placeholder={getlocaliseText("SearchPageByTagText", "Tags")}
+                setSelectedTag={onTagChange}
+                isFocused={false}
+                Allcatagories={Allcatagories}
+              />
+              <img className="dropIcon" src={dropDown} alt="searchIcon" />
+            </div>
+          </div>
+
+          <div className="Results">
+            {searchResults.length > 0 && (
+              <ResultsList
+                searchResults={searchResults}
+                isFocused={false}
+                pageType={"movie"}
+              />
+            )}
+            {loader ? <Loader /> : null}
+          </div>
+        </div>
+        <div className="keyBoardContainer">
+          <Keyboard focusablekey="KEYBOARD" onKeyPress={onKeyBoardKeyPress} />
         </div>
       </div>
-      {listData && listData.length > 0 ? (
-        <div
-          className="list-section"
-          style={{ top: isKeyboardOpen ? "26%" : "15%" }}
-        >
-          <ListContainer
-            keydownHandler={keydownHandler}
-            clickHandler={clickHandler}
-            focusHandler={focusHandler}
-            listData={listData}
-            removeBtn={false}
-            fref={listItemRef}
-            mode={menu?.mode}
-          />
-        </div>
-      ) : null}
-      {listData && listData.length == 0 && !loader && query ? (
-        <div
-          className="error-message"
-          tabIndex={0}
-          ref={listItemRef}
-          onKeyDown={keydownHandler}
-          onClick={clickHandler}
-        >
-          {" "}
-          No search results found!!
-        </div>
-      ) : null}
-      {exitPopup ? (
-        <Popup
-          message={CONSTANTS.MESSAGE.EXIT_MESSAGE}
-          cancelBtn={CONSTANTS.MESSAGE.NO}
-          okBtn={CONSTANTS.MESSAGE.YES}
-          keyDownHandler={popupCallback}
-        />
-      ) : null}
-      {/* {loader ? <Loader /> : null} */}
     </div>
   );
 };
 
-const mapStateToProps = (state) => ({
-  auth: state.auth,
-  menu: state.menu,
-  search: state.search,
-});
-
-const mapDispatchToProps = (dispatch) => {
-  return bindActionCreators(
-    {
-      showMenu,
-      setLastActiveItem,
-      setKeyboardOpen,
-      setSearchQuery,
-    },
-    dispatch
-  );
-};
-
-export default compose(connect(mapStateToProps, mapDispatchToProps))(Search);
+export default memo(Search);

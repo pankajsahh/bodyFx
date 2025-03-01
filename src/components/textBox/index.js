@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./index.scss";
-import { useFocusable } from "@noriginmedia/norigin-spatial-navigation";
+import { useFocusable,setFocus } from "@noriginmedia/norigin-spatial-navigation";
 export const TextBox = ({
   placeholder,
   value,
@@ -13,6 +13,8 @@ export const TextBox = ({
   blockArrowKeys,
   focusHandler,
   focusKey,
+  isSearchPage,
+  onClick
 }) => {
   if (className == null || className == "") {
     className = "inputBox-style-default";
@@ -35,7 +37,12 @@ export const TextBox = ({
       }
     },
     onEnterPress: () => {
+      if(isSearchPage){
+        onClick()
+        setFocus("KEYBOARD")
+      } else{
         ref?.current?.focus();
+      }
     },
   });
 
@@ -63,11 +70,18 @@ export const TextBox = ({
       }
       type={type}
       placeholder={placeholder}
-      defaultValue={value}
       ref={ref}
       maxLength={maxLength}
+      value={value}
+      onClick={(event)=>{
+        if(isSearchPage){
+          event.preventDefault();
+          onClick()
+          setFocus("KEYBOARD")
+        }
+      }}
       onChange={(e) => {
-        onChange(e.target.value);
+        onChange(e?.target?.value);
       }}
     />
   );

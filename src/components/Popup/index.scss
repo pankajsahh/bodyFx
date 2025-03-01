@@ -16,7 +16,7 @@
   font-family: Poppins-Regular;
   .wrapper {
     min-width: 358px;
-    height: 192px;
+    height: max-content;
     padding: functions.get-vw(32px);
     box-sizing: border-box;
     display: flex;
@@ -25,14 +25,49 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    .otpBoxParent {
+      display: flex;
+      margin-top: 20px;
+      .otpBox {
+        display: flex;
+        width: 67px;
+        height: 63px;
+        margin-right: 5px;
+        background: #ffffff33;
+        border-radius: 8px;
+        font-family: Inter;
+        font-size: 32px;
+        font-weight: 500;
+        line-height: 24px;
+        text-align: center;
+        text-underline-position: from-font;
+        text-decoration-skip-ink: none;
+        justify-content: center;
+        align-items: center;
+        border: 1.5px solid transparent;
+        position: relative;
+        &.focused {
+          border: 1.5px solid white;
+        }
+        .errorBox{
+          position: absolute;
+          top: -4%;
+          left: -4%;
+          width: 105%;
+          height: 105%;
+          border-radius: 8px;
+          border: 1px solid red;
+        }
+      }
+    }
     .title {
       font-size: 24px;
       font-weight: 700;
       line-height: 24px;
       text-align: center;
       text-underline-position: from-font;
-      text-decoration-skip-ink: none;      
-      color:  #DA513D;;
+      text-decoration-skip-ink: none;
+      color: #da513d;
       text-transform: capitalize;
     }
     .message {
@@ -42,9 +77,39 @@
       line-height: 24px;
       text-align: center;
       text-underline-position: from-font;
-      text-decoration-skip-ink: none;      
+      text-decoration-skip-ink: none;
       font-family: Poppins-SemiBold;
       color: #ffffff;
+    }
+    .btnWrap {
+      display: flex;
+      width: 87%;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      .btn {
+        padding: functions.get-vw(10px) functions.get-vw(36px)
+          functions.get-vw(10px) functions.get-vw(36px);
+        font-family: Poppins-Regular;
+        font-style: normal;
+        font-weight: 600;
+        font-size: functions.get-vw(26.8801px);
+        line-height: 150%;
+        color: variables.$black-color;
+        background: #a9a9a9;
+        border-radius: 4px;
+        border: 1.5px solid transparent;
+        &:nth-child(2) {
+          margin-left: functions.get-vw(20px);
+        }
+        
+        &.button-focused {
+          background: #da513d;
+          color: variables.$white-color;
+          border: 1.5px solid #ffffff;
+        }
+      }
     }
     .btn {
       width: 87%;
@@ -55,7 +120,8 @@
       list-style: none;
       padding: 0;
       li {
-        padding: functions.get-vw(10px) functions.get-vw(36px) functions.get-vw(10px) functions.get-vw(36px);
+        padding: functions.get-vw(10px) functions.get-vw(36px)
+          functions.get-vw(10px) functions.get-vw(36px);
         font-family: Poppins-Regular;
         font-style: normal;
         font-weight: 600;
@@ -69,7 +135,7 @@
           margin-left: functions.get-vw(20px);
         }
         &:focus {
-          background: #DA513D;
+          background: #da513d;
           color: variables.$white-color;
           border: 1.5px solid #ffffff;
         }

@@ -8,8 +8,8 @@ export function mimeType(url) {
   if (url?.includes(".mp4")) {
     return "video/mp4";
   }
-  if(url?.includes(".ts")){
-    return'video/mp2t'
+  if (url?.includes(".ts")) {
+    return "video/mp2t";
   }
   return "application/vnd.apple.mpegURL";
 }
@@ -46,7 +46,7 @@ export function throttle(func, wait) {
   return function (...args) {
     lastArgs = args;
     lastThis = this;
-    
+
     const now = Date.now();
     const timeSinceLastCall = now - lastCallTime;
     const timeRemaining = wait - timeSinceLastCall;
@@ -64,37 +64,31 @@ export function throttle(func, wait) {
     return result;
   };
 }
-export const oldESscrollTo= (element, toX, toY, duration=300) =>{
-  try{
+export const oldESscrollTo = (element, toX, toY, duration = 300) => {
+  try {
     element.scrollTo({
       top: toY,
       left: toX,
-      behavior: 'smooth'
+      behavior: "smooth",
     });
-  }catch(e){
-  //   if(element){
-  //     if (duration <= 0) return;
-  //     var startX = element.scrollLeft;
-  //     var startY = element.scrollTop;
-  
-  //     var deltaX = toX - startX;
-  //     var deltaY = toY - startY;
-  
-  //     var perTickX = deltaX / duration * 10;
-  //     var perTickY = deltaY / duration * 10;
-  
-  //     setTimeout(function() {
-  //         element.scrollLeft = element.scrollLeft + perTickX;
-  //         element.scrollTop = element.scrollTop + perTickY;
-  
-  //         if (element.scrollLeft === toX && element.scrollTop === toY) return;
-  
-  //         throttleScrollTo(element, toX, toY, duration - 10);
-  //     }, 10);
-  // }
+  } catch (e) {
+    //   if(element){
+    //     if (duration <= 0) return;
+    //     var startX = element.scrollLeft;
+    //     var startY = element.scrollTop;
+    //     var deltaX = toX - startX;
+    //     var deltaY = toY - startY;
+    //     var perTickX = deltaX / duration * 10;
+    //     var perTickY = deltaY / duration * 10;
+    //     setTimeout(function() {
+    //         element.scrollLeft = element.scrollLeft + perTickX;
+    //         element.scrollTop = element.scrollTop + perTickY;
+    //         if (element.scrollLeft === toX && element.scrollTop === toY) return;
+    //         throttleScrollTo(element, toX, toY, duration - 10);
+    //     }, 10);
+    // }
   }
- 
-}
+};
 export const scrollVWithoutAnimation = function (
   index,
   height,
@@ -181,20 +175,20 @@ export function getOrientationHeight(orientation) {
       return 312;
   }
 }
-export const typeMapper = ( type ) => {
-    switch(type){
-      case 1:
-        return "live";
-      case 2:
-       return "movie";
-      case 3:
-        return "series";
-      case 4:
-        return "season";
-      case 5:
-        return "episode";
-    }
+export const typeMapper = (type) => {
+  switch (type) {
+    case 1:
+      return "live";
+    case 2:
+      return "movie";
+    case 3:
+      return "series";
+    case 4:
+      return "season";
+    case 5:
+      return "episode";
   }
+};
 export function getOrientationWidth(orientation) {
   switch (orientation) {
     case "portrait":
@@ -280,7 +274,7 @@ export function toFormatedDate(t) {
 }
 
 document.addEventListener("mousewheel", mouseWheelCallback);
-export function generateUUID() {
+function generateUUID() {
   // Fallback UUID generator for older browsers
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
       const r = Math.random() * 16 | 0;
@@ -297,3 +291,51 @@ export const uuid = () => {
     }
     return deviceId;
 };
+let languageCache = (() => {
+  let cachedLanguage = null;
+  let cachedParentalLock = null;
+  let cachedParentalLockNum = null;
+
+  return {
+    setLanguage: (language) => {
+      localStorage.setItem("ShowTv_app_language", language);
+      cachedLanguage = language; // Update the cached language
+    },
+    getLanguage: () => {
+      let gotTheLSData = localStorage.getItem("ShowTv_app_language");
+      if (!cachedLanguage && gotTheLSData) {
+        cachedLanguage = gotTheLSData; // default to 'en' if not set
+      }
+      return cachedLanguage || "en";
+    },
+    setParentalLock: (lock) => {
+      localStorage.setItem("ShowTv_parental_lock", lock);
+      cachedParentalLock = lock; // Update the cached parental lock
+    },
+    getParentalLock: () => {
+      let gotTheLSData = localStorage.getItem("ShowTv_parental_lock");
+      if (!cachedParentalLock && gotTheLSData) {
+        cachedParentalLock = gotTheLSData; // default to 'off' if not set
+      }
+      return cachedParentalLock || 'false';
+    },
+    setParentalLockNumber: (lock) => {
+      localStorage.setItem("ShowTv_parental_key", lock);
+      cachedParentalLockNum = lock; // Update the cached parental lock
+    },
+    getParentalLockNumber: () => {
+      let gotTheLSData = localStorage.getItem("ShowTv_parental_key");
+      if (!cachedParentalLockNum && gotTheLSData) {
+        cachedParentalLockNum = gotTheLSData; // default to 'off' if not set
+      }
+      return cachedParentalLockNum || "";
+    },
+  };
+})();
+
+export const setLanguage = languageCache.setLanguage;
+export const getLanguage = languageCache.getLanguage;
+export const setParentalLock = languageCache.setParentalLock;
+export const getParentalLock = languageCache.getParentalLock;
+export const setParentalLockNumber = languageCache.setParentalLockNumber;
+export const getParentalLockNumber = languageCache.getParentalLockNumber;

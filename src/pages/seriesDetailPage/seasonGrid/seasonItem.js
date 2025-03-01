@@ -3,6 +3,7 @@ import {
   useFocusable,
 } from "@noriginmedia/norigin-spatial-navigation";
 import React, { memo, useEffect } from "react";
+import { getlocaliseText } from "../../../utils/localisation";
 
 const SeasonBox = ({ item,selectedSeasonIndex,itemIndex, focusHandler,setSelectedSeason, isFocused ,...props}) => {
   const { ref, focusKey, focused, focusSelf } = useFocusable({
@@ -28,7 +29,7 @@ const SeasonBox = ({ item,selectedSeasonIndex,itemIndex, focusHandler,setSelecte
         onClick={clickHandler}
         className={`seasonBox ${focused ? " focused " : ""} ${selectedSeasonIndex==itemIndex?"selected":""} `}
       >
-        S{itemIndex+1}
+        {getlocaliseText("SeariesSeasonText","S")}{itemIndex+1}
       </div>
     </FocusContext.Provider>
   );

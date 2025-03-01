@@ -1,4 +1,5 @@
 import store from "../modules/root-reducer";
+import { getLanguage } from "../utils/util";
 export const get = (url, header = {}) => {
   const { token } = header;
   const requestOptions = {
@@ -9,6 +10,7 @@ export const get = (url, header = {}) => {
   };
   if (token) {
     requestOptions.headers["Authorization"] = `Bearer ${token}`;
+    requestOptions.headers["Accept-Language"] = getLanguage();
   }
   return fetch(url, requestOptions)
     .then((response) => response.json())
@@ -26,6 +28,7 @@ export const post = (url, data, header = {}) => {
   };
   if (token) {
     requestOptions.headers["Authorization"] = `Bearer ${token}`;
+    requestOptions.headers["Accept-Language"] = getLanguage();
   }
   return fetch(url, requestOptions)
     .then((response) => response.json())

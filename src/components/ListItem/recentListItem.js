@@ -51,10 +51,7 @@ const RecentListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
       <img
         width={cardWidth}
         height={280}
-        src={
-          videoData?.image ||
-          "https://s3-alpha-sig.figma.com/img/3267/8dc2/7b5e762f2f606216c312d39d07dc8542?Expires=1736726400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=YZcMcTAHD5eBD1J~YQ-V0rSMBl2sLOSIS7is7aKi-xnbrA2z8C07IQpVo8F9gZkqwNAtsRChGWdzSi2YMoj2DxJ~CYO1drmE-yEimCCoNImaSiMWjMPfzctQJ7u4ihT33fjAbN6fYhaDjXzGXgqondcV0n1e1EQq0MkQRJ16bbGlmeah1tFuy-VxbyK1CMBvRtBhzCNCf6Qfj-0vi0krvIJ6kamY~t-U8OYSpNO9gIZGU8QB2r9YCDxmaaLZSiciZFfgPLotk0Ilurec0aIVsygAaY30J27iw7Umxgi8LrH65Fz6tIG4mGUI8dEfpdS6vMPRFSj1ubTu87Iy0E4t3w__"
-        }
+        src={videoData?.poster_image || placeholder}
         onError={({ currentTarget }) => {
           currentTarget.onerror = null; // prevents looping
           currentTarget.src = placeholder;
@@ -72,7 +69,7 @@ const RecentListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
 export const FavMovieListItem = memo(
   ({ listData, focusHandler, isFocused, itemIndex }) => {
     let videoData = listData;
-    let videoType = "movie"
+    let videoType = "movie";
     let cardWidth = 193;
     let watchedTime = videoData.seconds;
     let totalTime = videoData?.duration;
@@ -115,10 +112,7 @@ export const FavMovieListItem = memo(
         <img
           width={cardWidth}
           height={280}
-          src={
-            videoData?.poster_image ||
-            "https://s3-alpha-sig.figma.com/img/3267/8dc2/7b5e762f2f606216c312d39d07dc8542?Expires=1736726400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=YZcMcTAHD5eBD1J~YQ-V0rSMBl2sLOSIS7is7aKi-xnbrA2z8C07IQpVo8F9gZkqwNAtsRChGWdzSi2YMoj2DxJ~CYO1drmE-yEimCCoNImaSiMWjMPfzctQJ7u4ihT33fjAbN6fYhaDjXzGXgqondcV0n1e1EQq0MkQRJ16bbGlmeah1tFuy-VxbyK1CMBvRtBhzCNCf6Qfj-0vi0krvIJ6kamY~t-U8OYSpNO9gIZGU8QB2r9YCDxmaaLZSiciZFfgPLotk0Ilurec0aIVsygAaY30J27iw7Umxgi8LrH65Fz6tIG4mGUI8dEfpdS6vMPRFSj1ubTu87Iy0E4t3w__"
-          }
+          src={videoData?.image || placeholder}
           onError={({ currentTarget }) => {
             currentTarget.onerror = null; // prevents looping
             currentTarget.src = placeholder;
@@ -137,7 +131,7 @@ export const FavMovieListItem = memo(
 export const FavSeriesListItem = memo(
   ({ listData, focusHandler, isFocused, itemIndex }) => {
     let videoData = listData;
-    let videoType =  "series";
+    let videoType = "series";
     let cardWidth = 193;
     let watchedTime = listData.seconds;
     let totalTime = videoData?.duration;
@@ -180,10 +174,7 @@ export const FavSeriesListItem = memo(
         <img
           width={cardWidth}
           height={280}
-          src={
-            videoData?.image ||
-            "https://s3-alpha-sig.figma.com/img/3267/8dc2/7b5e762f2f606216c312d39d07dc8542?Expires=1736726400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=YZcMcTAHD5eBD1J~YQ-V0rSMBl2sLOSIS7is7aKi-xnbrA2z8C07IQpVo8F9gZkqwNAtsRChGWdzSi2YMoj2DxJ~CYO1drmE-yEimCCoNImaSiMWjMPfzctQJ7u4ihT33fjAbN6fYhaDjXzGXgqondcV0n1e1EQq0MkQRJ16bbGlmeah1tFuy-VxbyK1CMBvRtBhzCNCf6Qfj-0vi0krvIJ6kamY~t-U8OYSpNO9gIZGU8QB2r9YCDxmaaLZSiciZFfgPLotk0Ilurec0aIVsygAaY30J27iw7Umxgi8LrH65Fz6tIG4mGUI8dEfpdS6vMPRFSj1ubTu87Iy0E4t3w__"
-          }
+          src={videoData?.image || placeholder}
           onError={({ currentTarget }) => {
             currentTarget.onerror = null; // prevents looping
             currentTarget.src = placeholder;
@@ -201,7 +192,7 @@ export const FavSeriesListItem = memo(
 );
 export const FavLiveListItem = memo(
   ({ listData, focusHandler, isFocused, itemIndex }) => {
-    let videoData =listData;
+    let videoData = listData;
     let cardWidth = 193;
     let watchedTime = videoData.seconds;
     let totalTime = videoData?.duration;
@@ -221,12 +212,14 @@ export const FavLiveListItem = memo(
     });
     const clickHandler = () => {
       console.log(listData, "this data");
-      // navigate(`/live`, {
-      //   state: {
-      //     id: videoData.id,
-      //     type: 'live',
-      //   },
-      // });
+      navigate(`/live`, {
+        state: {
+          id: videoData.id,
+          code_id: videoData.code_id,
+          type: "live",
+          channelName: videoData?.channel?.name,
+        },
+      });
     };
     useEffect(() => {
       if (isFocused) {
@@ -244,10 +237,7 @@ export const FavLiveListItem = memo(
         <img
           width={cardWidth}
           height={280}
-          src={
-            videoData?.channel?.logoLink ||
-            "https://s3-alpha-sig.figma.com/img/3267/8dc2/7b5e762f2f606216c312d39d07dc8542?Expires=1736726400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=YZcMcTAHD5eBD1J~YQ-V0rSMBl2sLOSIS7is7aKi-xnbrA2z8C07IQpVo8F9gZkqwNAtsRChGWdzSi2YMoj2DxJ~CYO1drmE-yEimCCoNImaSiMWjMPfzctQJ7u4ihT33fjAbN6fYhaDjXzGXgqondcV0n1e1EQq0MkQRJ16bbGlmeah1tFuy-VxbyK1CMBvRtBhzCNCf6Qfj-0vi0krvIJ6kamY~t-U8OYSpNO9gIZGU8QB2r9YCDxmaaLZSiciZFfgPLotk0Ilurec0aIVsygAaY30J27iw7Umxgi8LrH65Fz6tIG4mGUI8dEfpdS6vMPRFSj1ubTu87Iy0E4t3w__"
-          }
+          src={videoData?.channel?.logoLink || placeholder}
           onError={({ currentTarget }) => {
             currentTarget.onerror = null; // prevents looping
             currentTarget.src = placeholder;

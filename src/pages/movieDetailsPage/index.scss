@@ -15,7 +15,7 @@
     height: 360px;
     .imageCover {
       position: relative;
-      img{
+      img {
         object-fit: contain;
       }
       .resumeTimeLine {
@@ -30,21 +30,32 @@
     .Information {
       display: flex;
       width: 912px;
-      height: 296px;
-
+      height: max-content;
+      max-height: 360px;
       .basicInfo {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         flex: 1;
-        .title {
-          font-family: Inter;
-          font-size: 40px;
-          font-weight: 700;
-          line-height: 48.41px;
-          text-align: left;
-          text-underline-position: from-font;
-          text-decoration-skip-ink: none;
+        .header {
+          .title {
+            font-family: Inter;
+            font-size: 40px;
+            font-weight: 700;
+            line-height: 48.41px;
+            text-align: left;
+            text-underline-position: from-font;
+            text-decoration-skip-ink: none;
+
+            display: -webkit-box;
+            -webkit-line-clamp: 2; /* Limit to 2 lines */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            word-break: break-word; /* Ensures words break properly */
+            max-width: 100%; 
+
+          }
           .subtitle {
             font-family: Inter;
             font-size: 16px;
@@ -57,13 +68,20 @@
         }
 
         .description {
+          display: -webkit-box;
+          -webkit-line-clamp: 6; 
+          -webkit-box-orient: vertical;
+          text-overflow: ellipsis;
+          word-break: break-word; 
           font-family: Inter;
           font-size: 16px;
           font-weight: 400;
           line-height: 24px;
+          overflow: hidden;
           text-align: left;
           text-underline-position: from-font;
           text-decoration-skip-ink: none;
+      
         }
         .buttonsContainer {
           display: flex;
@@ -116,7 +134,7 @@
               }
               font-size: 13px;
             }
-            &.Liked{
+            &.Liked {
               background: #da513d;
             }
           }
