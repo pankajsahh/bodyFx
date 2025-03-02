@@ -6,7 +6,6 @@ import KEY from "../../utils/key";
 import { setAuthInfo } from "../../modules/auth/auth.action";
 import { showMenu, setSelectedMenu } from "../../modules/menu/menu.action";
 import logo from "../../assets/image/BrandLogo.svg";
-import { setAppConfig } from "../../modules/common/common.actions";
 import { TextBox } from "../../components/textBox";
 import {
   useFocusable,
@@ -26,8 +25,6 @@ const Login = (props) => {
   const { ref, focusKey, focusSelf } = useFocusable({
     trackChildren: true,
   });
-  const [loginCode, setLoginCode] = useState("");
-  const [Error, setError] = useState(null);
   useEffect(() => {
     focusSelf();
     if (menu.showMenu) {
@@ -48,86 +45,44 @@ const Login = (props) => {
         break;
     }
   };
-  const qrCodeWrapperRef = useRef();
-  const subscriptionUrl = "https://pankajsahh.netlify.app";
+
   useEffect(() => {
-    const qrcode = new window.QRCode(qrCodeWrapperRef.current);
-    qrcode.makeCode(`${subscriptionUrl}`);
     document.addEventListener("keydown", onkeydownOnthisPage);
     return () => {
       document.removeEventListener("keydown", onkeydownOnthisPage);
     };
   }, []);
-  const validateCode = async () => {
-    let url = `${CONSTANTS.BASE_URL}/check`;
-    let response = getApi(url, {
-      uuid: uuid(),
-      code: loginCode,
-    });
-    response = await response;
-    response = JSON.parse(response);
-    if (response?.status == true) {
-      let data = { ...response, isLogin: true };
-      localStorage.setItem("show_tv_login_data", JSON.stringify(data));
-      dispatch(setAuthInfo(data));
-      navigate("/home");
-    } else {
-      setError(response?.message);
-    }
-  };
-  const popupCallback = (type) => {
-    switch (type) {
-      case "retry":
-        setFocus("CodeInput");
-        setError(null);
-        break;
-    }
-  };
+
   return (
     <div className="login-container" ref={ref}>
-      <img
-        src={logo}
-        style={{ marginTop: "40px" }}
-        alt="logo"
-        width={"716"}
-        height={"214"}
-      />
-
+      <div className="TagLineDiv">
+        <div className="title">Start watching Body FX Home Fỳ ness</div>
+        <div className="sub-title">
+          Try Body FX Home Fitness free for 7 do per month. Create an account or
+          log, or subscribe from $18.99 to get started
+        </div>
+      </div>
       <FocusContext.Provider value={focusKey}>
         <div
           style={{ display: "flex", flexDirection: "column", gap: "20px" }}
           className="input-wrapper"
         >
-          <TextBox
-            focusKey={"CodeInput"}
-            className="CodeInput"
-            placeholder={"Please insert the 10 digit code to login"}
-            isFocused={true}
-            value={loginCode}
-            onChange={setLoginCode}
-            type="text"
-          /> 
           <FocusableButton
-            className="CodeSubmit"
-            focusKey={"submitBtn"}
-            onClick={validateCode}
+            className="AuthBtn"
+            focusKey={"Login"}
+            onClick={() => {}}
           >
-            Submit
+            Login
+          </FocusableButton>
+          <FocusableButton
+            className="AuthBtn"
+            focusKey={"Register"}
+            onClick={() => {}}
+          >
+            Register
           </FocusableButton>
         </div>
       </FocusContext.Provider>
-
-      <div className="qrcode-container">
-        <div className="qrcode-wrapper" ref={qrCodeWrapperRef}></div>
-      </div>
-      {Error != null && (
-        <Popup
-          message={Error}
-          title="Error"
-          retry="retry"
-          keyDownHandler={popupCallback}
-        />
-      )}
     </div>
   );
 };
