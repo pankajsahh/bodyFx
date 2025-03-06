@@ -84,6 +84,7 @@
         }
       }
     .btnList{
+      width: 100%;
       .AuthBtn {
         width: 200px;
         height: 56px;
@@ -97,7 +98,7 @@
         border-radius: 4px;
         margin-top: 20px;
         text-align: start;
-        margin-left: 50px;
+        margin-left: 36px;
         &.button-focused{
           background: white;
           color: #000000;

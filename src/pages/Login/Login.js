@@ -312,7 +312,7 @@ const RegisterForm = (props) => {
       <div className="btnList">
         <FocusableButton
           className="AuthBtn"
-          focusKey={"Login"}
+          focusKey={"Register"}
           onClick={handleRegister}
         >
           Register
