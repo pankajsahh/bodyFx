@@ -16,6 +16,7 @@
     height: 720px;
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
     background: rgba(0, 0, 0, 0.217);
     .AuthBtn {
@@ -24,15 +25,84 @@
       background: #DA513D;
       font-style: normal;
       font-weight: 600;
-      font-size: 12px;
+      font-size: 16px;
       line-height: 16px;
       color: #ffffff;
       border-radius: 4px;
       margin-top: 20px;
       margin-left: 50px;
+      border: none;
     }
-    .logInForm{
-      
+   
+      .Email {
+        width: 346px;
+        height: 56px;
+        background: #ffffff;
+        font-style: normal;
+        font-weight: 600;
+        font-size: 20px;
+        padding-left: 8px;
+        line-height: 16px;
+        color: #000000;
+        border-radius: 4px;
+        
+        &.textBox-focused{
+          background: red;
+          box-shadow: none;
+        }
+       &::placeholder {
+          color: #000000;
+          font-style: normal;
+          font-weight: 400;
+          text-align: start;
+          font-size: 24px;
+        }
+      }
+      .Password {
+        width: 346px;
+        height: 56px;
+        background:  #ffffff;
+        font-style: normal;
+        font-weight: 600;
+        font-size: 20px;
+        padding-left: 8px;
+        line-height: 16px;
+        color: #000000;
+        border-radius: 4px;
+        
+        &.textBox-focused{
+          box-shadow: none;
+          background: red;
+        }
+        &::placeholder {
+          color: #000000;
+          font-style: normal;
+          font-weight: 400;
+          text-align: start;
+          font-size: 24px;
+
+        }
+      }
+    .btnList{
+      .AuthBtn {
+        width: 200px;
+        height: 56px;
+        background: none;
+        color: #000000;
+        font-style: normal;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 16px;
+        border: none;
+        border-radius: 4px;
+        margin-top: 20px;
+        text-align: start;
+        margin-left: 50px;
+        &.button-focused{
+          background: white;
+          color: #000000;
+        }
+      }
     }
  
   }

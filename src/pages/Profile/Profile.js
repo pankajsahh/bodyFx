@@ -21,6 +21,7 @@ import {
   setFocus,
   useFocusable,
 } from "@noriginmedia/norigin-spatial-navigation";
+import { appConfig } from "../../utils/appConfig";
 const LanguageSetter = () => {
   const onTagChange = (option) => {
     setLanguage(option.value);
@@ -280,10 +281,10 @@ const Profile = (props) => {
   };
 
   const logoutPopupCallback = (type) => {
+    console.log(type,"type");
     switch (type) {
       case "done":
-        localStorage.removeItem("show_tv_login_data");
-        localStorage.removeItem("isLogin");
+        localStorage.removeItem(appConfig.siteName+"loginData");
         dispatch(setAuthInfo(null));
         break;
       case "cancel":
@@ -298,7 +299,7 @@ const Profile = (props) => {
       <div className="profile-container">
         <div className="page-content">
           <div className="SubMenuContainer">
-            <FocusableButton
+            {/* <FocusableButton
               className="login-btn"
               onClick={() => setSelectedMenu("language")}
             >
@@ -312,7 +313,7 @@ const Profile = (props) => {
             </FocusableButton>
             <FocusableButton className="login-btn" onClick={()=>{}}>
               {getlocaliseText("settingsPageAUTO_INTRO", "Auto Intro")}
-            </FocusableButton>
+            </FocusableButton> */}
             <FocusableButton
               className="login-btn"
               focusKey={"LogoutBtn"}
@@ -322,8 +323,8 @@ const Profile = (props) => {
             </FocusableButton>
           </div>
           <div className="SelectedMenuViewer">
-            {selectedMenu == "parentalLock" && <ParentalLock />}
-            {selectedMenu == "language" && <LanguageSetter />}
+            {/* {selectedMenu == "parentalLock" && <ParentalLock />}
+            {selectedMenu == "language" && <LanguageSetter />} */}
           </div>
         </div>
       </div>

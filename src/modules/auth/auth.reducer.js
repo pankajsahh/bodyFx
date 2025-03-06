@@ -1,19 +1,12 @@
-let authInfo = localStorage.getItem("show_tv_login_data");
+import { appConfig } from "../../utils/appConfig";
+
+let authInfo = localStorage.getItem(appConfig.siteName+"loginData");
 // let isLogin = localStorage.getItem("isLogin") || false;
 // console.log("authInfo=== ", authInfo);
 // isLogin = isLogin === "true" || isLogin === true;
 authInfo = authInfo ? JSON.parse(authInfo) : {};
 const initialState = {
-  token: authInfo.token || "",
-  refresh_token: authInfo.refresh_token || "",
-  status: authInfo.status || false,
-  email: authInfo.email || "",
-  image: authInfo.image || "",
-  phone: authInfo.phone || "",
-  name: authInfo.name || "",
-  id: authInfo.id || "",
-  user_name: authInfo.user_name || "",
-  expired_at: authInfo.days || "",
+  ...authInfo
 };
 const derivedState = {
   token:  "",
@@ -34,10 +27,10 @@ export default (state = initialState, action) => {
     case "SET_TOKEN":
       return { ...state, ...action.data };
     case "SET_AUTH_INFO":
-      if (action.data) {
+      if (action.data!==null) {
         return { ...state, ...action.data };
       } else {
-        return { ...state, ...derivedState };
+        return { ...derivedState };
       }
     case "SET_LOGIN_STATUS":
       return { ...state, ...action.data };

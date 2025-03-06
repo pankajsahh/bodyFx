@@ -85,7 +85,7 @@ let genericArabTexts = {
 };
 
 export function getlocaliseText(id, defaultText) {
-  let language = getLanguage();
+  let language = "en";
   let FoundGenricText = defaultText;
   if (language == "ar") {
     FoundGenricText = genericArabTexts?.[id];

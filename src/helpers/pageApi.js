@@ -31,7 +31,7 @@ const usePageData = (url) => {
       if (err?.response?.status === 401) {
         // Token has expired, attempt to refresh
         console.log("Token expired, refreshing...");
-        await refreshTokenAndRetry();
+        // await refreshTokenAndRetry();
       } else {
         setError(err);
         console.error("Error fetching home data:", err);
@@ -40,37 +40,37 @@ const usePageData = (url) => {
       setLoading(false);
     }
   };
-  const refreshTokenAndRetry = async () => {
-    if (requested_refresh_token) {
-      localStorage.removeItem("show_tv_login_data");
-      localStorage.removeItem("isLogin");
-      dispatch(setAuthInfo(null));
-      navigate("/login");
-      return;
-    }
-    try {
-      const refreshResponse = await axios.post(
-        `${CONSTANTS.BASE_URL}/refresh_token`,
-        { refresh_token: refresh_token }
-      );
-      const newToken = refreshResponse.data.message;
-      console.log("New token:", refreshResponse);
-      dispatch(setToken({ token: newToken }));
-      let UpdateAuthData = {
-        ...JSON.parse(localStorage.getItem("show_tv_login_data")),
-        token: newToken,
-      };
-      localStorage.setItem(
-        "show_tv_login_data",
-        JSON.stringify(UpdateAuthData)
-      );
-      requested_refresh_token = true;
-      fetchData(newToken);
-    } catch (err) {
-      console.error("Error refreshing token:", err);
-      return logoutAndRedirect();
-    }
-  };
+  // const refreshTokenAndRetry = async () => {
+  //   if (requested_refresh_token) {
+  //     localStorage.removeItem("show_tv_login_data");
+
+  //     dispatch(setAuthInfo(null));
+  //     // navigate("/login");
+  //     return;
+  //   }
+  //   try {
+  //     const refreshResponse = await axios.post(
+  //       `${CONSTANTS.BASE_URL}/refresh_token`,
+  //       { refresh_token: refresh_token }
+  //     );
+  //     const newToken = refreshResponse.data.message;
+  //     console.log("New token:", refreshResponse);
+  //     dispatch(setToken({ token: newToken }));
+  //     let UpdateAuthData = {
+  //       ...JSON.parse(localStorage.getItem("show_tv_login_data")),
+  //       token: newToken,
+  //     };
+  //     localStorage.setItem(
+  //       "show_tv_login_data",
+  //       JSON.stringify(UpdateAuthData)
+  //     );
+  //     requested_refresh_token = true;
+  //     fetchData(newToken);
+  //   } catch (err) {
+  //     console.error("Error refreshing token:", err);
+  //     return logoutAndRedirect();
+  //   }
+  // };
   useEffect(() => {
     if (noMenuRoute.includes(location.pathname)) {
       dispatch(showMenu({ showMenu: false }));
