@@ -1,27 +1,24 @@
-import React, { Fragment, useState, useEffect, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import "./index.scss";
 import KEY from "../../utils/key";
-import { setAuthInfo } from "../../modules/auth/auth.action";
 import { showMenu, setSelectedMenu } from "../../modules/menu/menu.action";
-import logo from "../../assets/image/BrandLogo.svg";
-import { TextBox } from "../../components/textBox";
 import {
   useFocusable,
   FocusContext,
-  setFocus,
 } from "@noriginmedia/norigin-spatial-navigation";
 import { FocusableButton } from "../../components/button";
-import { getApi } from "../../utils/api";
-import { uuid } from "../../utils/util";
-import CONSTANTS from "../../utils/constant";
-import Popup from "../../components/Popup";
+import splashIcon from "../../assets/bodyFx/splash/splash_hd.png";
+import { TextBox } from "../../components/textBox";
+
 const Login = (props) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { token } = useSelector((state) => state.auth);
   const menu = useSelector((state) => state.menu);
+  const [selectedForm, setSelectedForm] = useState("");
+ 
   const { ref, focusKey, focusSelf } = useFocusable({
     trackChildren: true,
   });
@@ -54,7 +51,15 @@ const Login = (props) => {
   }, []);
 
   return (
-    <div className="login-container" ref={ref}>
+    <div
+      className="login-container"
+      style={{
+        backgroundImage: `url(${splashIcon})`,
+        backgroundRepeat: "no-repeat",
+        backgroundSize: "cover",
+      }}
+      ref={ref}
+    >
       <div className="TagLineDiv">
         <div className="title">Start watching Body FX Home Fỳ ness</div>
         <div className="sub-title">
@@ -67,24 +72,62 @@ const Login = (props) => {
           style={{ display: "flex", flexDirection: "column", gap: "20px" }}
           className="input-wrapper"
         >
-          <FocusableButton
-            className="AuthBtn"
-            focusKey={"Login"}
-            onClick={() => {}}
-          >
-            Login
-          </FocusableButton>
-          <FocusableButton
-            className="AuthBtn"
-            focusKey={"Register"}
-            onClick={() => {}}
-          >
-            Register
-          </FocusableButton>
+          {selectedForm === "Register" && <RegisterForm />}
+          {selectedForm === "Login" && <LoginForm />}
+
+          {selectedForm == "" && (
+            <>
+              <FocusableButton
+                className="AuthBtn"
+                focusKey={"Login"}
+                onClick={() => setSelectedForm("Login")}
+              >
+                Login
+              </FocusableButton>
+              <FocusableButton
+                className="AuthBtn"
+                focusKey={"Register"}
+                onClick={() => setSelectedForm("Register")}
+              >
+                Register
+              </FocusableButton>
+            </>
+          )}
         </div>
       </FocusContext.Provider>
     </div>
   );
+};
+
+const LoginForm = (props) => {
+  const [Email, setEmail] = useState("");
+  const [Password, setPassword] = useState("");
+  return (
+    <div className="logInForm">
+      <TextBox
+        focusKey={"Email"}
+        className="Email"
+        placeholder={"Email"}
+        isFocused={true}
+        value={Email}
+        onChange={setEmail}
+        type="text"
+      />
+       <TextBox
+        focusKey={"Password"}
+        className="Password"
+        placeholder={"Password"}
+        isFocused={true}
+        value={Password}
+        onChange={setPassword}
+        type="text"
+      />
+    </div>
+  );
+};
+
+const RegisterForm = (props) => {
+  return <div className="logInForm"></div>;
 };
 
 export default Login;

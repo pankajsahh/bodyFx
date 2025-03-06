@@ -11,8 +11,7 @@ import {
   setAppConfig,
   setAppLanguage,
 } from "../../modules/common/common.actions";
-import splashIcon from "../../assets/image/cover.svg";
-import CONSTANTS from "../../utils/constant";
+import splashIcon from "../../assets/bodyFx/splash/splash_sd.png";
 import "./index.scss";
 import { getlocaliseText } from "../../utils/localisation";
 

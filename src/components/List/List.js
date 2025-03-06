@@ -9,6 +9,7 @@ import RecentListItem, {
   FavLiveListItem,
   FavMovieListItem,
   FavSeriesListItem,
+  NEWItems,
 } from "../ListItem/recentListItem";
 import BannerListItem from "../ListItem/ListItem";
 
@@ -22,6 +23,11 @@ const List = (props) => {
     trayItemType,
     trayClassName,
   } = props;
+
+
+
+
+
   const { ref, focusKey, focusSelf } = useFocusable({
     focusable: listData && listData.length > 0,
     trackChildren: true,
@@ -30,6 +36,12 @@ const List = (props) => {
       focusHandler(props, trayindex);
     },
   });
+
+
+
+
+
+
   let scrollingRef = useRef();
   const onRowFocus = useCallback(
     ({ x }, props) => {
@@ -99,6 +111,17 @@ const List = (props) => {
                 return (
                   <Fragment key={index}>
                     <FavSeriesListItem
+                      itemIndex={index}
+                      listData={item}
+                      focusHandler={onRowFocus}
+                      isFocused={isFocused && index == 0 ? true : false}
+                    />
+                  </Fragment>
+                );
+              } else if(trayItemType == "newItems") {
+                return (
+                  <Fragment key={index}>
+                    <NEWItems
                       itemIndex={index}
                       listData={item}
                       focusHandler={onRowFocus}

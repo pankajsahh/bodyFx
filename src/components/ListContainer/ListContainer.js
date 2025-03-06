@@ -52,6 +52,17 @@ const ListContainer = (props) => {
             )
           );
         })}
+         <Fragment key={index}>
+                <List
+                  trayName={Object.keys(listData)[index]==="banner"?null:getlocaliseText('recentlyViewedTrayText',"Recently Viewed")}
+                  trayClassName={Object.keys(listData)[index]==="banner"?"banner":""}
+                  listData={item}
+                  focusHandler={onRowFocus}
+                  isFocused={index == 0 ? true : false}
+                  trayindex={0}
+                  trayItemType = {"newItems"}
+                />
+              </Fragment>
       </div>
     </FocusContext.Provider>
   );

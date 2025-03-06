@@ -8,6 +8,9 @@ import { useNavigate } from "react-router-dom";
 import { getlocaliseText } from "../../utils/localisation";
 const BannerListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
   const navigate = useNavigate();
+
+
+  
   const { ref, focused, focusSelf } = useFocusable({
     onFocus: (props) => {
       focusHandler(props);
@@ -16,6 +19,8 @@ const BannerListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
       clickHandler();
     },
   });
+
+
   useEffect(() => {
     if (isFocused) {
       focusSelf();

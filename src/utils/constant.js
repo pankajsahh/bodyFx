@@ -64,7 +64,7 @@ CONSTANTS.SETTING_MENUS = [
     code: "privacy-policy",
   },
 ];
-
+CONSTANTS.ENV = "PROD"// PROD, DEV, STAGE
 CONSTANTS.COUNTRY_CODE = [91];
 
 export default CONSTANTS;

@@ -339,3 +339,11 @@ export const setParentalLock = languageCache.setParentalLock;
 export const getParentalLock = languageCache.getParentalLock;
 export const setParentalLockNumber = languageCache.setParentalLockNumber;
 export const getParentalLockNumber = languageCache.getParentalLockNumber;
+export function getBaseURL(){ 
+  if(CONSTANTS.ENV = "PROD")
+      return "https://bodyfx.myclickdigital.com/api/"
+  else if (CONSTANTS.ENV = "DEV")
+      return "https://bfxdev.bodyfx.com/api/"
+  else if (CONSTANTS.ENV = "STAGE")
+      return ""
+}
