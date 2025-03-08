@@ -13,5 +13,5 @@ export const appConfig = {
     siteName: "bodyfx",
     env: "PROD",
     baseURL: getBaseURL(),
-
+    device:'lgTv'
 }

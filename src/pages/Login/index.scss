@@ -22,7 +22,7 @@
     .AuthBtn {
       width: 200px;
       height: 56px;
-      background: #DA513D;
+      background: none;
       font-style: normal;
       font-weight: 600;
       font-size: 16px;
@@ -32,6 +32,9 @@
       margin-top: 20px;
       margin-left: 50px;
       border: none;
+      align-self: flex-start;
+      text-align: start;
+      padding-left: 18px;
     }
    
       .Email {

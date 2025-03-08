@@ -321,7 +321,7 @@ const RegisterForm = (props) => {
       {errorMessage ? (
         <Popup
           message={errorMessage}
-          okBtn={"ok"}
+          okBtn={"okay"}
           keyDownHandler={errorPopUp}
         />
       ) : null}

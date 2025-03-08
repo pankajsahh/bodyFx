@@ -1,3 +1,4 @@
+import { appConfig } from "./appConfig";
 import CONSTANTS from "./constant";
 
 export function mimeType(url) {
@@ -284,12 +285,12 @@ function generateUUID() {
       return v.toString(16);
   });
 }
-export const uuid = () => {
-    let deviceId = localStorage.getItem('showTv_device_id');
+export const getDeviceId = () => {
+    let deviceId = localStorage.getItem(appConfig.siteName + '_deviceId');
     if (!deviceId) {
         // Generate a UUID (Version 4)
         deviceId = generateUUID(); // Modern browsers support this
-        localStorage.setItem('showTv_device_id', deviceId);
+        localStorage.setItem(appConfig.siteName + '_deviceId', deviceId);
     }
     return deviceId;
 };
