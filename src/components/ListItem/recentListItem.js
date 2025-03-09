@@ -3,7 +3,7 @@ import "./index.scss";
 import placeholder from "../../assets/image/placeholder.svg";
 import { useFocusable } from "@noriginmedia/norigin-spatial-navigation";
 import { useNavigate } from "react-router-dom";
-const RecentListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
+export const RecentListItem = memo(({ listData, focusHandler, isFocused, itemIndex }) => {
   let videoData = listData?.episode || listData?.movie;
   let videoType = listData?.episode
     ? "series"
@@ -65,7 +65,7 @@ const RecentListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
       ></div>
     </div>
   );
-};
+});
 export const FavMovieListItem = memo(
   ({ listData, focusHandler, isFocused, itemIndex }) => {
     let videoData = listData;
@@ -253,11 +253,6 @@ export const FavLiveListItem = memo(
     );
   }
 );
-export default memo(RecentListItem);
-
-
-
-
 export const NEWItems = ({ listData, focusHandler, isFocused, itemIndex }) => {
   let videoData = listData?.episode || listData?.movie;
   let videoType = listData?.episode

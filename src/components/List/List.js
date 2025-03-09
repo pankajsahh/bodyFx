@@ -5,13 +5,16 @@ import {
   useFocusable,
 } from "@noriginmedia/norigin-spatial-navigation";
 import { oldESscrollTo } from "../../utils/util";
-import RecentListItem, {
+import {
+  RecentListItem,
   FavLiveListItem,
   FavMovieListItem,
   FavSeriesListItem,
   NEWItems,
 } from "../ListItem/recentListItem";
 import BannerListItem from "../ListItem/ListItem";
+import { SliderItem } from "../ListItem/Slider";
+import { PersonalChallage } from "../ListItem/personalChallange";
 
 const List = (props) => {
   const {
@@ -24,10 +27,6 @@ const List = (props) => {
     trayClassName,
   } = props;
 
-
-
-
-
   const { ref, focusKey, focusSelf } = useFocusable({
     focusable: listData && listData.length > 0,
     trackChildren: true,
@@ -37,17 +36,18 @@ const List = (props) => {
     },
   });
 
-
-
-
-
-
   let scrollingRef = useRef();
+  let ScrollValue = 0;
   const onRowFocus = useCallback(
     ({ x }, props) => {
       if (scrollingRef && scrollingRef?.current) {
         try {
-          oldESscrollTo(scrollingRef.current, x, 0);
+          if (trayItemType == "slider") {
+            ScrollValue = 100;
+          } else {
+            ScrollValue = 0;
+          }
+          oldESscrollTo(scrollingRef.current, x - ScrollValue, 0);
         } catch (e) {
           console.log("Error in scrolling", e);
         }
@@ -61,14 +61,24 @@ const List = (props) => {
       focusSelf();
     }
   }, [focusSelf]);
+
+  const customiseCssCW = (trayItemType) => {
+    let TrayCss = {};
+    if (trayindex > 0) {
+      TrayCss.paddingBottom = "20px";
+      TrayCss.marginRight = "2px";
+    }
+    return TrayCss;
+  };
+
   return (
     <FocusContext.Provider value={focusKey}>
       <div
-        style={trayindex > 0 ? { paddingBottom: "20px" } : {}}
+        style={customiseCssCW(trayItemType)}
         className={`trayModule`}
         ref={ref}
       >
-        {trayName && trayName != "banner" && (
+        {trayName && trayItemType != "slider" && trayName != "banner" && (
           <div className="tray-title">{trayName}</div>
         )}
         <div ref={scrollingRef} className={`list-wrapper ${trayClassName}`}>
@@ -118,10 +128,33 @@ const List = (props) => {
                     />
                   </Fragment>
                 );
-              } else if(trayItemType == "newItems") {
+              } else if (trayItemType == "newItems") {
                 return (
                   <Fragment key={index}>
                     <NEWItems
+                      itemIndex={index}
+                      listData={item}
+                      focusHandler={onRowFocus}
+                      isFocused={isFocused && index == 0 ? true : false}
+                    />
+                  </Fragment>
+                );
+              } else if (trayItemType == "slider") {
+                return (
+                  <Fragment key={index}>
+                    <SliderItem
+                      itemIndex={index}
+                      listData={item}
+                      focusHandler={onRowFocus}
+                      isFocused={isFocused && index == 0 ? true : false}
+                    />
+                  </Fragment>
+                );
+              
+              } else if (trayItemType == "personal_challenge") {
+                return (
+                  <Fragment key={index}>
+                    <PersonalChallage
                       itemIndex={index}
                       listData={item}
                       focusHandler={onRowFocus}

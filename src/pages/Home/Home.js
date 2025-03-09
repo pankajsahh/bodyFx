@@ -8,9 +8,13 @@ import Loader from "../../components/Loader";
 import usePageData from "../../helpers/pageApi";
 import { FocusContext, useFocusable } from "@noriginmedia/norigin-spatial-navigation";
 import ListContainer from "../../components/ListContainer/ListContainer";
+import { appConfig } from "../../utils/appConfig";
 
 const Home = () => {
-  const { pageData, loading, error } = usePageData(`${CONSTANTS.BASE_URL}/common/home`);
+  const { pageData, loading, error } = usePageData(`${appConfig.baseURL}dashboard`);
+  // const { pageData: getUserProgramChallenge} = usePageData(`${appConfig.baseURL}v1/program-list`); // program list
+  // const { pageData: getUserProgramChallenge} = usePageData(`${appConfig.baseURL}get-user-video-progress-list`); //recent view list
+  // console.log(getUserProgramChallenge);
   const [exitPopup, setExitPopup] = useState(false);
   const { ref, focusKey } = useFocusable({})
   const listItemRef = useRef();

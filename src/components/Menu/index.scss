@@ -66,21 +66,79 @@
   }
 
   .logo {
-    position: relative;
+    position: absolute;
     top: functions.get-vw(50px);
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
     height: functions.get-vw(60px);
     width: functions.get-vw(60px);
+    
   }
+.menuFooter{
 
+  position:absolute;
+  bottom: 50px;
+  .menu-item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    font-size: functions.get-vw(16px);
+    position: relative;
+    .LogoCover {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      img {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    .title {
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 15px;
+      text-align: center;
+      color: #bbbbbb;
+      margin-top: 5px;
+    }
+
+    &:focus {
+      .title {
+        font-weight: 700;
+        font-family: Poppins-Bold;
+      }
+    }
+
+    &.active:not(:focus) {
+      // border-left: functions.get-vw(6px) solid #ff0000;
+      .title {
+        font-weight: 700;
+        font-family: Poppins-Bold;
+      }
+    }
+
+    &:hover {
+      // border-left: functions.get-vw(6px) solid #f2f2f2;
+      .title {
+        font-weight: 700;
+        font-family: Poppins-Bold;
+      }
+    }
+  }
+}
   .menu-list {
     list-style: none;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-evenly;
+    justify-content: center;
     width: 60px;
     height: 598px;
     padding: 0;

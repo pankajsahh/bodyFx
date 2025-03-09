@@ -19,9 +19,6 @@ import {
   useFocusable,
 } from "@noriginmedia/norigin-spatial-navigation";
 import { useLocation, useNavigate } from "react-router-dom";
-import SubMenu from "./SubMenu";
-
-// import { tveIcon } from "../../assets/image/navIcons/tve";
 
 function MenuItems({ menuClick, isFocused, item }) {
   const { ref, focusSelf, focused } = useFocusable({
@@ -73,7 +70,6 @@ function MenuItems({ menuClick, isFocused, item }) {
       </div>
       <span className="title">{item.name}</span>
       </li>
-      {item.type_id=='live' && location.pathname=='/live' && <SubMenu  />}
       </>
   );
 }
@@ -111,6 +107,9 @@ function Menu() {
   return (
     <FocusContext.Provider value={focusKey}>
       <div ref={ref} className={`menu-container ${mode}`}>
+        <div className="logo">
+          img
+        </div>
         <ul
           className="menu-list"
           style={{ top: isKeyboardOpen ? "200px" : "0px" }}
@@ -128,6 +127,21 @@ function Menu() {
               );
             })}
         </ul>
+         <div className="menuFooter">
+         <MenuItems
+                  key={"auth"}
+                  item={{
+                    id: 6,
+                    name: "Profile",
+                    icon: "profileIcon",
+                    type_id: "auth",
+                  }}
+                  isFocused={location.pathname == `/${"auth"}`}
+                  isActive={isActive}
+                  menuClick={clickHandler}
+                />
+        
+         </div>
       </div>
     </FocusContext.Provider>
   );

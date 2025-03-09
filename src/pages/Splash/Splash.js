@@ -23,28 +23,16 @@ const Splash = (props) => {
   const fetchData = async () => {
     let arr = getlocaliseText("menu", [
       {
+        id: 5,
+        name: "Search",
+        icon: "searchIcon",
+        type_id: "search",
+      },
+      {
         id: 1,
         name: "Home",
         icon: "homeIcon",
         type_id: "home",
-      },
-      {
-        id: 2,
-        name: "Live",
-        icon: "liveIcon",
-        type_id: "live",
-      },
-      {
-        id: 3,
-        name: "Movies",
-        icon: "movieIcon",
-        type_id: "movies",
-      },
-      {
-        id: 3,
-        name: "Series",
-        icon: "SeriesIcon",
-        type_id: "series",
       },
       {
         id: 4,
@@ -52,18 +40,7 @@ const Splash = (props) => {
         icon: "loveIcon",
         type_id: "favorites",
       },
-      {
-        id: 5,
-        name: "Search",
-        icon: "searchIcon",
-        type_id: "search",
-      },
-      {
-        id: 6,
-        name: "Profile",
-        icon: "profileIcon",
-        type_id: "auth",
-      },
+     
     ]);
     dispatch(setMenuData({ menuData: arr }));
     dispatch(showMenu({ showMenu: true }));
