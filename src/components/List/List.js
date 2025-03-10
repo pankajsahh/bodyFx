@@ -5,16 +5,11 @@ import {
   useFocusable,
 } from "@noriginmedia/norigin-spatial-navigation";
 import { oldESscrollTo } from "../../utils/util";
-import {
-  RecentListItem,
-  FavLiveListItem,
-  FavMovieListItem,
-  FavSeriesListItem,
-  NEWItems,
-} from "../ListItem/recentListItem";
+import { RecentListItem, NEWItems } from "../ListItem/recentListItem";
 import BannerListItem from "../ListItem/ListItem";
 import { SliderItem } from "../ListItem/Slider";
 import { PersonalChallage } from "../ListItem/personalChallange";
+import { LiveArchive } from "../ListItem/LiveArchive";
 
 const List = (props) => {
   const {
@@ -22,7 +17,6 @@ const List = (props) => {
     listData,
     trayName,
     focusHandler,
-    trayindex = 0,
     trayItemType,
     trayClassName,
   } = props;
@@ -32,7 +26,7 @@ const List = (props) => {
     trackChildren: true,
     saveLastFocusedChild: true,
     onFocus: (props) => {
-      focusHandler(props, trayindex);
+      focusHandler(props);
     },
   });
 
@@ -62,117 +56,93 @@ const List = (props) => {
     }
   }, [focusSelf]);
 
-  const customiseCssCW = (trayItemType) => {
-    let TrayCss = {};
-    if (trayindex > 0) {
-      TrayCss.paddingBottom = "20px";
-      TrayCss.marginRight = "2px";
+  const renderListItem = (trayItemType, item, index) => {
+    switch (trayItemType) {
+      case "newItems":
+        return (
+          <Fragment key={index + item?.title}>
+            <NEWItems
+              itemIndex={index}
+              listData={item}
+              focusHandler={onRowFocus}
+              isFocused={isFocused && index == 0 ? true : false}
+            />
+          </Fragment>
+        );
+      case "slider":
+        return (
+          <Fragment key={index + item?.title}>
+            <SliderItem
+              itemIndex={index}
+              listData={item}
+              focusHandler={onRowFocus}
+              isFocused={isFocused && index == 0 ? true : false}
+            />
+          </Fragment>
+        );
+      case "personal_challenge":
+        return (
+          <Fragment key={index + item?.title}>
+            <PersonalChallage
+              itemIndex={index}
+              listData={item}
+              focusHandler={onRowFocus}
+              isFocused={isFocused && index == 0 ? true : false}
+            />
+          </Fragment>
+        );
+      case "live-archive":
+        return (
+          <LiveArchive
+            key={index + item?.title}
+            itemIndex={index}
+            listData={item}
+            imgUrl={
+              item.subcategory_tv_app_image
+                ? item.subcategory_tv_app_image
+                : item.thumbnail_large
+            }
+            focusHandler={onRowFocus}
+            isFocused={isFocused && index == 0 ? true : false}
+          />
+        );
+      case "program-list":
+        return (
+          <LiveArchive
+            key={index + item?.title}
+            itemIndex={index}
+            listData={item}
+            imgUrl={
+              item.program_image
+            }
+            focusHandler={onRowFocus}
+            isFocused={isFocused && index == 0 ? true : false}
+          />
+        );
+      default:
+        return (
+          <Fragment key={index + item?.title}>
+            <RecentListItem
+              itemIndex={index}
+              listData={item}
+              focusHandler={onRowFocus}
+              isFocused={isFocused && index == 0 ? true : false}
+            />
+          </Fragment>
+        );
     }
-    return TrayCss;
   };
 
   return (
     <FocusContext.Provider value={focusKey}>
-      <div
-        style={customiseCssCW(trayItemType)}
-        className={`trayModule`}
-        ref={ref}
-      >
+      <div style={{ marginRight: "2px" }} className={`trayModule`} ref={ref}>
         {trayName && trayItemType != "slider" && trayName != "banner" && (
           <div className="tray-title">{trayName}</div>
         )}
         <div ref={scrollingRef} className={`list-wrapper ${trayClassName}`}>
           {listData?.length &&
             listData?.map((item, index) => {
-              if (trayItemType == "banner") {
-                return (
-                  <Fragment key={index}>
-                    <BannerListItem
-                      itemIndex={index}
-                      listData={item}
-                      focusHandler={onRowFocus}
-                      isFocused={isFocused && index == 0 ? true : false}
-                    />
-                  </Fragment>
-                );
-              } else if (trayItemType == "FavLive") {
-                return (
-                  <Fragment key={index}>
-                    <FavLiveListItem
-                      itemIndex={index}
-                      listData={item}
-                      focusHandler={onRowFocus}
-                      isFocused={isFocused && index == 0 ? true : false}
-                    />
-                  </Fragment>
-                );
-              } else if (trayItemType == "FavMovies") {
-                return (
-                  <Fragment key={index}>
-                    <FavMovieListItem
-                      itemIndex={index}
-                      listData={item}
-                      focusHandler={onRowFocus}
-                      isFocused={isFocused && index == 0 ? true : false}
-                    />
-                  </Fragment>
-                );
-              } else if (trayItemType == "FavSeries") {
-                return (
-                  <Fragment key={index}>
-                    <FavSeriesListItem
-                      itemIndex={index}
-                      listData={item}
-                      focusHandler={onRowFocus}
-                      isFocused={isFocused && index == 0 ? true : false}
-                    />
-                  </Fragment>
-                );
-              } else if (trayItemType == "newItems") {
-                return (
-                  <Fragment key={index}>
-                    <NEWItems
-                      itemIndex={index}
-                      listData={item}
-                      focusHandler={onRowFocus}
-                      isFocused={isFocused && index == 0 ? true : false}
-                    />
-                  </Fragment>
-                );
-              } else if (trayItemType == "slider") {
-                return (
-                  <Fragment key={index}>
-                    <SliderItem
-                      itemIndex={index}
-                      listData={item}
-                      focusHandler={onRowFocus}
-                      isFocused={isFocused && index == 0 ? true : false}
-                    />
-                  </Fragment>
-                );
-              
-              } else if (trayItemType == "personal_challenge") {
-                return (
-                  <Fragment key={index}>
-                    <PersonalChallage
-                      itemIndex={index}
-                      listData={item}
-                      focusHandler={onRowFocus}
-                      isFocused={isFocused && index == 0 ? true : false}
-                    />
-                  </Fragment>
-                );
-              }
-              return (
-                <Fragment key={index}>
-                  <RecentListItem
-                    itemIndex={index}
-                    listData={item}
-                    focusHandler={onRowFocus}
-                    isFocused={isFocused && index == 0 ? true : false}
-                  />
-                </Fragment>
-              );
+              return renderListItem(trayItemType, item, index);
             })}
         </div>
       </div>

@@ -34,6 +34,10 @@ export const setMenuMode = (data) => ({
   type: "SET_MENU_MODE",
   ...data,
 });
+export const setMenuWidth = (data) => ({
+  type: "SET_MENU_WIDTH",
+  ...data,
+});
 
 export const setLastActiveItem = (data) => ({
   type: "SET_LAST_ACTIVE",

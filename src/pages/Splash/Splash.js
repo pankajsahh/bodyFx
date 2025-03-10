@@ -30,15 +30,15 @@ const Splash = (props) => {
       },
       {
         id: 1,
-        name: "Home",
+        name: "Explorer",
         icon: "homeIcon",
         type_id: "home",
       },
       {
         id: 4,
-        name: "Favorites",
+        name: "Library",
         icon: "loveIcon",
-        type_id: "favorites",
+        type_id: "library",
       },
      
     ]);

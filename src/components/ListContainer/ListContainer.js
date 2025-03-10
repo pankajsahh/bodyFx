@@ -7,7 +7,6 @@ import {
 } from "@noriginmedia/norigin-spatial-navigation";
 import { oldESscrollTo } from "../../utils/util";
 import MonthGoal from "../monthGoal/monthGoal";
-
 import CategoryMapper from "./CategoryMapper";
 const ListContainer = (props) => {
   const { ref, focusKey, focusSelf } = useFocusable({
@@ -15,8 +14,6 @@ const ListContainer = (props) => {
     saveLastFocusedChild: true,
   });
   const { listData, isFocused } = props;
-  // const homeCatagories = listData["home_screen_category"]
-  console.log(listData["home_screen_category"][0].slug, "homeCatagories");
 
   useEffect(() => {
     if (isFocused) {
@@ -25,7 +22,7 @@ const ListContainer = (props) => {
   }, []);
 
   const onRowFocus = useCallback(
-    ({ y, height }, trayIndex) => {
+    ({ y, height }) => {
       oldESscrollTo(ref.current, 0, y);
     },
     [ref]
@@ -35,25 +32,20 @@ const ListContainer = (props) => {
     <FocusContext.Provider value={focusKey}>
       <div ref={ref} className="list-container">
         {/*  slider */}
-        <Fragment>
           <List
             trayName={""}
             trayClassName={"slider"}
             listData={listData["slider"]}
             focusHandler={onRowFocus}
             isFocused={true}
-            trayindex={0}
             trayItemType={"slider"}
           />
-        </Fragment>
         {/* challange graph */}
         <MonthGoal
-          trayindex={1}
           focusHandler={onRowFocus}
           GoalData={listData["challenge_graph"]}
         />
         {/* ? personal challenge */}
-        <Fragment>
           <List
             trayName={"Personal Challenge"}
             trayClassName={"personal_challenge"}
@@ -63,29 +55,50 @@ const ListContainer = (props) => {
                 : [{}]
             }
             focusHandler={onRowFocus}
-            isFocused={true}
-            trayindex={0}
+            isFocused={false}
             trayItemType={"personal_challenge"}
           />
-        </Fragment>
+        {/* live archive */}
+
+          <CategoryMapper
+            categorie={"live-archive"}
+            trayName={"Body FX Live Archive"}
+            trayClassName={"catagoriesTray"}
+            listData={[]}
+            focusHandler={onRowFocus}
+            isFocused={false}
+            trayItemType={"live-archive"}
+          />
+        {/* program */}
+
+          <CategoryMapper
+            categorie={"program-list"}
+            trayName={"Program"}
+            trayClassName={"catagoriesTray"}
+            listData={[]}
+            focusHandler={onRowFocus}
+            isFocused={false}
+            trayItemType={"program-list"}
+          />
+
+
         {/* ? catagories trays */}
-        {listData["home_screen_category"] &&
-          listData["home_screen_category"].map((item, index) => {
-            return (
-              <Fragment key={item.title}>
-                <CategoryMapper
-                  categorie={item.slug}
-                  trayName={item.title}
-                  trayClassName={"catagoriesTray"}
-                  listData={item}
-                  focusHandler={onRowFocus}
-                  isFocused={true}
-                  trayindex={0}
-                  trayItemType={"catagoriesTray"}
-                />
-              </Fragment>
-            );
-          })}
+        {listData["home_screen_category"]?.map((item, index) => {
+          if (item.slug === "sliders") return <></>;
+          return (
+            <Fragment key={item.title + index}>
+              <CategoryMapper
+                categorie={item.slug}
+                trayName={item.title}
+                trayClassName={"catagoriesTray"}
+                listData={item}
+                focusHandler={onRowFocus}
+                isFocused={false}
+                trayItemType={"live-archive"}
+              />
+            </Fragment>
+          );
+        })}
       </div>
     </FocusContext.Provider>
   );

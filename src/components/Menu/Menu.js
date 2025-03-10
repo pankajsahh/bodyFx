@@ -6,6 +6,8 @@ import { setPagedata } from "../../modules/page/page.actions";
 import {
   setSelectedMenu,
   setLastActiveListItem,
+  setMenuMode,
+  setMenuWidth,
 } from "../../modules/menu/menu.action";
 import homeIcon from "../../assets/image/navIcons/home.svg";
 import liveIcon from "../../assets/image/navIcons/live.svg";
@@ -19,32 +21,33 @@ import {
   useFocusable,
 } from "@noriginmedia/norigin-spatial-navigation";
 import { useLocation, useNavigate } from "react-router-dom";
-
-function MenuItems({ menuClick, isFocused, item }) {
+import BFXLogo from '../../assets/bodyFx/logo.png';
+function MenuItems({ menuClick,showMenu, isFocused, item }) {
   const { ref, focusSelf, focused } = useFocusable({
     onEnterPress: () => {
       menuClick(item.type_id);
     },
   });
+  console.log(showMenu)
   const location = useLocation();
   const findIcons = (menuName) => {
     switch (menuName) {
       case "home":
-      return homeIcon;
+        return homeIcon;
       case "live":
-      return liveIcon;
+        return liveIcon;
       case "movies":
-      return movieIcon;
+        return movieIcon;
       case "series":
-      return Series;
+        return Series;
       case "favorites":
-      return loveIcon;
+        return loveIcon;
       case "search":
-      return searchIcon;
+        return searchIcon;
       case "auth":
-      return profileIcon;
+        return profileIcon;
       default:
-      return null;
+        return null;
     }
   };
   useEffect(() => {
@@ -54,34 +57,44 @@ function MenuItems({ menuClick, isFocused, item }) {
   }, [focusSelf]);
   return (
     <>
-    <li
-      role="none"
-      key={item.type_id}
-      className={`menu-item ${focused ? "active" : ""}`}
-      ref={ref}
-      tabIndex={0}
-      onClick={() => menuClick(item.type_id)}
-    >
-      <div
-        style={focused ? { background: "#DA513D" } : {}}
-        className="LogoCover"
+      <li
+        role="none"
+        key={item.type_id}
+        className={`menu-item ${focused ? "active" : ""}`}
+        ref={ref}
+        style={{visibility: showMenu}}
+        tabIndex={0}
+        onClick={() => menuClick(item.type_id)}
       >
-        <img src={findIcons(item.type_id)} alt={item.type_id} />
-      </div>
-      <span className="title">{item.name}</span>
+        {/* <div
+          style={focused ? { background: "#DA513D" } : {}}
+          className="LogoCover"
+        >
+          <img src={findIcons(item.type_id)} alt={item.type_id} />
+        </div> */}
+        <span className="title">{item.name}</span>
       </li>
-      </>
+    </>
   );
 }
 
 function Menu() {
+  const dispatch = useDispatch();
+  const [showMenu, setShowMenu] = useState(false);
   const { ref, focusKey } = useFocusable({
-    focusKey:"MENU"
+    focusKey: "MENU",
+    onFocus: () => {
+      setShowMenu(true);
+      dispatch(setMenuWidth({menuWidth:"250"}))
+    },
+    onBlur: () => {
+      setShowMenu(false);
+      dispatch(setMenuWidth({menuWidth:"10"}))
+    },
   });
-  const { mode, isKeyboardOpen, menuData, selectedMenu } = useSelector(
+  const { menuWidth, mode, isKeyboardOpen, menuData, selectedMenu } = useSelector(
     (state) => state.menu
   );
-  const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
   const clickHandler = (menu) => {
@@ -89,7 +102,7 @@ function Menu() {
       dispatch(setSelectedMenu({ selectedMenu: menu }));
       dispatch(setLastActiveListItem({ item: "" }));
       dispatch(setPagedata([]));
-      navigate(`/${menu}`,{
+      navigate(`/${menu}`, {
         state: {
           PageType: menu,
         },
@@ -103,21 +116,22 @@ function Menu() {
     }
     return false;
   };
-
+  
   return (
     <FocusContext.Provider value={focusKey}>
-      <div ref={ref} className={`menu-container ${mode}`}>
+      <div ref={ref} style={{width: menuWidth+"px"}} className={`menu-container ${showMenu?"show":"hide"}`}>
         <div className="logo">
-          img
+          <img height={(151*menuWidth)/1000} width={`${(Number(menuWidth)-15)}px`} src={BFXLogo} alt="" />
         </div>
         <ul
           className="menu-list"
-          style={{ top: isKeyboardOpen ? "200px" : "0px" }}
+          style={{  top: isKeyboardOpen ? "200px" : "0px" }}
         >
           {menuData?.length &&
             menuData.map((item, index) => {
               return (
                 <MenuItems
+                  showMenu={showMenu?"visible":"hidden"}
                   key={item.type_id}
                   item={item}
                   isFocused={location.pathname == `/${item.type_id}`}
@@ -127,21 +141,21 @@ function Menu() {
               );
             })}
         </ul>
-         <div className="menuFooter">
-         <MenuItems
-                  key={"auth"}
-                  item={{
-                    id: 6,
-                    name: "Profile",
-                    icon: "profileIcon",
-                    type_id: "auth",
-                  }}
-                  isFocused={location.pathname == `/${"auth"}`}
-                  isActive={isActive}
-                  menuClick={clickHandler}
-                />
-        
-         </div>
+        <div  className="menuFooter">
+          <MenuItems
+            showMenu={showMenu?"visible":"hidden"}
+            key={"auth"}
+            item={{
+              id: 6,
+              name: "Settings",
+              icon: "profileIcon",
+              type_id: "auth",
+            }}
+            isFocused={location.pathname == `/${"auth"}`}
+            isActive={isActive}
+            menuClick={clickHandler}
+          />
+        </div>
       </div>
     </FocusContext.Provider>
   );

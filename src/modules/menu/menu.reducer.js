@@ -4,6 +4,7 @@ const initialState = {
   selectedMenu: "",
   mode: "small",
   menuData: [],
+  menuWidth:"10",
   menuRef: null,
   lastActive: null,
   lastActiveList: null,
@@ -74,6 +75,11 @@ export default (state = initialState, action) => {
       return {
         ...state,
         isKeyboardOpen: action.open,
+      };
+    case "SET_MENU_WIDTH":
+      return {
+        ...state,
+        menuWidth: action.menuWidth,
       };
     default:
       return state;
