@@ -3,7 +3,7 @@
   padding-top: 18px;
   font-size: 0.8333333333vw;
   color: #fff;
-  font-family: sans-serif;
+ font-family: "Poppins-Regular";
   display: flex;
   flex-direction: column;
   background-color: #151515;
@@ -39,7 +39,7 @@
         flex: 1;
         .header {
           .title {
-            font-family: Inter;
+             font-family: Poppins-Regular;
             font-size: 40px;
             font-weight: 700;
             line-height: 48.41px;
@@ -56,7 +56,7 @@
             max-width: 100%;
           }
           .subtitle {
-            font-family: Inter;
+             font-family: Poppins-Regular;
             font-size: 16px;
             font-weight: 500;
             line-height: 24px;
@@ -72,7 +72,7 @@
           -webkit-box-orient: vertical;
           text-overflow: ellipsis;
           word-break: break-word;
-          font-family: Inter;
+           font-family: Poppins-Regular;
           font-size: 16px;
           font-weight: 400;
           line-height: 24px;
@@ -167,7 +167,7 @@
         align-items: flex-end;
         flex: 1;
         .imdbRating {
-          font-family: Inter;
+           font-family: Poppins-Regular;
           font-size: 20px;
           font-weight: 700;
           line-height: 24.2px;
@@ -178,12 +178,12 @@
             background: #f6c700;
             color: black;
             padding: 3px 5px 3px 6px;
-            font-family: sans-serif;
+           font-family: "Poppins-Regular";
             border-radius: 4px;
           }
         }
         .translatedDescription {
-          font-family: Inter;
+           font-family: Poppins-Regular;
           font-size: 16px;
           font-weight: 400;
           line-height: 24px;
@@ -201,7 +201,7 @@
     overflow: scroll;
     width: 1200px;
     .seasonListContainer .title {
-      font-family: Inter;
+       font-family: Poppins-Regular;
       font-size: 24px;
       font-weight: 700;
       line-height: 24px;
@@ -223,7 +223,7 @@
         justify-content: center;
         align-items: center;
         margin-right: 5px;
-        font-family: Inter;
+         font-family: Poppins-Regular;
         font-size: 24px;
         font-weight: 700;
         line-height: 24px;
@@ -260,7 +260,7 @@
         justify-content: center;
         align-items: center;
         padding-bottom: 5px;
-        font-family: Inter;
+         font-family: Poppins-Regular;
         font-size: 24px;
         font-weight: 700;
         line-height: 24px;

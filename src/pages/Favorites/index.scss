@@ -3,7 +3,7 @@
   padding: 0;
   font-size: 0.8333333333vw;
   color: #fff;
-  font-family: sans-serif;
+ font-family: "Poppins-Regular";
   display: flex;
   flex-direction: column;
   background-color: #151515;
@@ -12,7 +12,7 @@
   margin-top: 26px;
   overflow: scroll;
   .Title {
-    font-family: Inter;
+     font-family: Poppins-Regular;
     font-size: 24px;
     font-weight: 700;
     line-height: 24px;
@@ -25,7 +25,7 @@
     .trayModule {
       padding-top: 0px;
       .tray-title {
-        font-family: Inter;
+         font-family: Poppins-Regular;
         font-size: 22px;
         font-weight: 700;
         line-height: 24px;
@@ -51,7 +51,7 @@
     .trayModule {
       padding-top: 0px;
       .tray-title {
-        font-family: Inter;
+         font-family: Poppins-Regular;
         font-size: 22px;
         font-weight: 700;
         line-height: 24px;
@@ -76,7 +76,7 @@
       padding-top: 0px;
       .tray-title {
         margin: 5px 0;
-        font-family: Inter;
+         font-family: Poppins-Regular;
         font-size: 22px;
         font-weight: 700;
         line-height: 24px;
