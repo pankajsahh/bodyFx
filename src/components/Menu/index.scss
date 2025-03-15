@@ -62,7 +62,8 @@
 
       &:focus {
         .title {
-          font-weight: 700;
+          font-size: 22px;
+          font-weight:  800;
           font-family: Poppins-Bold;
         }
       }
@@ -70,7 +71,8 @@
       &.active:not(:focus) {
         // border-left: functions.get-vw(6px) solid #ff0000;
         .title {
-          font-weight: 700;
+          font-size: 22px;
+          font-weight:  800;
           font-family: Poppins-Bold;
         }
       }
@@ -78,6 +80,7 @@
       &:hover {
         // border-left: functions.get-vw(6px) solid #f2f2f2;
         .title {
+          font-size: 22px;
           font-weight: 700;
           font-family: Poppins-Bold;
         }
@@ -169,7 +172,8 @@
 
       &:focus {
         .title {
-          font-weight: 700;
+          font-size: 22px;
+          font-weight:  800;
           font-family: Poppins-Bold;
         }
       }
@@ -177,7 +181,8 @@
       &.active:not(:focus) {
         // border-left: functions.get-vw(6px) solid #ff0000;
         .title {
-          font-weight: 700;
+          font-size: 22px;
+          font-weight: 800;
           font-family: Poppins-Bold;
         }
       }
@@ -185,6 +190,7 @@
       &:hover {
         // border-left: functions.get-vw(6px) solid #f2f2f2;
         .title {
+          font-size: 22px;
           font-weight: 700;
           font-family: Poppins-Bold;
         }
