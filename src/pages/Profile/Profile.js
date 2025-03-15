@@ -7,17 +7,20 @@ import Popup from "../../components/Popup";
 import { FocusableButton } from "../../components/button";
 import { appConfig } from "../../utils/appConfig";
 import KEY from "../../utils/key";
-import {
-  FocusContext,
-  useFocusable,
-} from "@noriginmedia/norigin-spatial-navigation";
 import { getDeviceId } from "../../utils/util";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const Profile = (props) => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const location = useLocation();
+  let PageTitle = "Settings";
+  if (location?.state?.PageTitle) {
+    PageTitle = location.state.PageTitle;
+  }
   const [showPopup, setShowPopup] = useState(false);
   const { menuWidth } = useSelector((state) => state.menu);
-  const [PageTitle, setPageTitle] = useState("Settings");
+
   const clickHandler = (e) => {
     try {
       e.preventDefault();
@@ -40,7 +43,11 @@ const Profile = (props) => {
     }
   };
   const onHelpClick = () => {
-    setPageTitle("Help");
+    navigate(`/auth`, {
+      state: {
+        PageTitle: "Help",
+      },
+    });
   };
   const onBackBtn = (event) => {
     if (event.keyCode === KEY.BACK) {
@@ -53,7 +60,11 @@ const Profile = (props) => {
         try {
           event.preventDefault();
         } catch (E) {}
-        setPageTitle("Settings");
+        navigate(`/auth`, {
+          state: {
+            PageTitle: "Settings",
+          },
+        });
       }
     }
   };
@@ -102,7 +113,13 @@ const Profile = (props) => {
                 <FocusableButton
                   className="login-btn"
                   focusKey={"LegalBtn"}
-                  onClick={() => setPageTitle("Legal")}
+                  onClick={() =>
+                    navigate(`/auth`, {
+                      state: {
+                        PageTitle: "Legal",
+                      },
+                    })
+                  }
                   isFocused={false}
                 >
                   <p> Legal</p>
@@ -119,9 +136,7 @@ const Profile = (props) => {
                 </FocusableButton>
               </>
             )}
-            {PageTitle === "Help" && (
-              <ProfileHelpPage setPageTitle={setPageTitle} />
-            )}
+            {PageTitle === "Help" && <ProfileHelpPage />}
             {PageTitle === "Legal" && (
               <div className="centerInfo">
                 <p>Review our Term of services and privacy policy at : </p>
@@ -129,7 +144,13 @@ const Profile = (props) => {
                 <p> https://app.bodyFx.tv/privacy</p>
                 <FocusableButton
                   className="legalOk"
-                  onClick={() => setPageTitle("Settings")}
+                  onClick={() =>
+                    navigate(`/auth`, {
+                      state: {
+                        PageTitle: "Settings",
+                      },
+                    })
+                  }
                   isFocused={true}
                 >
                   ok
@@ -147,7 +168,13 @@ const Profile = (props) => {
 
                   <FocusableButton
                     className="legalOk"
-                    onClick={() => setPageTitle("Settings")}
+                    onClick={() =>
+                      navigate(`/auth`, {
+                        state: {
+                          PageTitle: "Settings",
+                        },
+                      })
+                    }
                     isFocused={true}
                   >
                     ok
@@ -197,13 +224,20 @@ const Profile = (props) => {
   );
 };
 
-const ProfileHelpPage = ({ setPageTitle }) => {
+const ProfileHelpPage = () => {
+  const navigate = useNavigate();
   return (
     <>
       <FocusableButton
         className="login-btn"
         focusKey={"ContactSupportBtn"}
-        onClick={() => setPageTitle("ContactSupport")}
+        onClick={() =>
+          navigate(`/auth`, {
+            state: {
+              PageTitle: "ContactSupport",
+            },
+          })
+        }
         isFocused={true}
       >
         <p>Contact Support</p>
@@ -211,7 +245,13 @@ const ProfileHelpPage = ({ setPageTitle }) => {
       </FocusableButton>
       <FocusableButton
         className="login-btn"
-        onClick={() => setPageTitle("Diagnostics")}
+        onClick={() =>
+          navigate(`/auth`, {
+            state: {
+              PageTitle: "Diagnostics",
+            },
+          })
+        }
         isFocused={false}
       >
         <p> Diagnostics</p>

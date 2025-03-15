@@ -1,7 +1,7 @@
 import { appConfig } from "./appConfig";
 
 const KEY = {};
-if(appConfig.device === 'lgTv'){
+if(appConfig.device == 'lgTv'){
     KEY.LEFT = 37;
     KEY.UP = 38;
     KEY.RIGHT = 39;
@@ -12,7 +12,7 @@ if(appConfig.device === 'lgTv'){
     KEY.PAUSE = 19;
     KEY.PLAY = 415;
     KEY.STOP = 413;
-}else if(appConfig.device === 'samsungTv'){
+}else if(appConfig.device == 'samsungTv'){
     try {
         if (tizen) {
           tizen.tvinputdevice.registerKey("1");

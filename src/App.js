@@ -105,21 +105,6 @@ export default () => {
                 key="home"
               />
             <Route
-              path="/live"
-              element={<ModuleMapperWithBack moduleName="LivePlayer" />}
-              key="live"
-            />
-            <Route
-              path="/movies"
-              element={<ModuleMapperWithBack moduleName="MoviePage" />}
-              key="movies"
-            />
-            <Route
-              path="/series"
-              element={<ModuleMapperWithBack moduleName="SeriesPage" />}
-              key="movies"
-            />
-            <Route
               path="/favorites"
               element={<ModuleMapperWithBack moduleName="Favorites" />}
               key="favorites"

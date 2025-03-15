@@ -27,39 +27,6 @@ module.exports = merge(common, {
       { copyUnmodified: true }
     ),
   ],
-   plugins: [
-      new CopyWebpackPlugin(
-        {
-          patterns: [
-            {
-              context: "./src/",
-              from: "./assets/**/*",
-              to: path.resolve(__dirname, "./dist/"),
-              force: true,
-            },
-            {
-              context: "./src/",
-              from: "./font.css",
-              to: path.resolve(__dirname, "./dist/"),
-              force: true,
-            },
-            {
-              context: "./src/",
-              from: "./splash.mp4",
-              to: path.resolve(__dirname, "./dist/"),
-              force: true,
-            },
-            {
-              context: "./src/",
-              from: "./lib/**.*",
-              to: path.resolve(__dirname, "./dist/"),
-              force: true,
-            },
-          ],
-        },
-        { copyUnmodified: true }
-      ),
-    ],
   optimization: {
     minimizer: [ new TerserPlugin()],
   },

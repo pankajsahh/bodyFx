@@ -7,10 +7,6 @@ import {
   setMenuData,
   setSelectedMenu,
 } from "../../modules/menu/menu.action";
-import {
-  setAppConfig,
-  setAppLanguage,
-} from "../../modules/common/common.actions";
 import splashIcon from "../../assets/bodyFx/splash/splash_sd.png";
 import "./index.scss";
 import { getlocaliseText } from "../../utils/localisation";
