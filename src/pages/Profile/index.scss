@@ -10,18 +10,122 @@
   width: 1216px;
   .page-content {
     display: flex;
-
     width: 100%;
+
     .SubMenuContainer {
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      // justify-content: center;
       align-items: center;
       height: 100%;
-      background-color: #000000;
+      background-color: rgb(32, 32, 32);
+      .description {
+        font-family: Inter;
+        font-size: 22px;
+        font-weight: 400;
+        line-height: 28.73px;
+        text-align: center;
+        margin-bottom: 8px;
+        text-underline-position: from-font;
+        text-decoration-skip-ink: none;
+        margin-bottom: 32px;
+      }
+      .partInfo{
+        display: flex;
+        width: 90%;
+       
+        .partone{
+          flex: 1;
+          .item{
+            margin-left: 0px;
+            margin-top: 15px;
+            .key{
+              font-size: 18px;
+              font-weight: 600;
+            }
+            .value{
+              font-size: 16px;
+              font-weight: 400;
+              margin-top: 15px;
+              color: rgb(202, 202, 202);
+            }
+          }
+        }
+        .line{
+          display: flex;
+          width: 2px;
+          height: 500px;
+          background: white;
+        }
+        .parttwo{
+          flex:1;
+          .item{
+            margin-left: 50px;
+            .key{
+              font-size: 18px;
+              font-weight: 600;
+            }
+            .value{
+              font-size: 16px;
+              font-weight: 400;
+              margin-top: 15px;
+              color: rgb(202, 202, 202);
+            }
+          }
+        }
+      }
+      .centerInfo {
+        max-width: 70%;
+        font-family: Inter;
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 20.73px;
+        text-align: center;
+        margin-bottom: 8px;
+        text-underline-position: from-font;
+        text-decoration-skip-ink: none;
+        margin-top: 55px;
+        margin-bottom: 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        p {
+          margin: 5px 0;
+        }
+        .legalOk {
+          width: 151px;
+          height: 56px;
+          background: transparent;
+          font-family: Inter;
+          font-size: 24px;
+          font-weight: 400;
+          margin-top: 15px;
+          color: white;
+          border: 1.5px solid transparent;
+          border-radius: 8px;
+          &.button-focused {
+            box-shadow: 1px 1px 8px rgba(255, 255, 255, 0.6509803922);
+            background: white;
+            color: black;
+          }
+        }
+      
+      }
+      .PageTitle {
+        font-family: Inter;
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 38.73px;
+        text-align: center;
+        margin-bottom: 8px;
+        text-underline-position: from-font;
+        text-decoration-skip-ink: none;
+        margin-top: 55px;
+        margin-bottom: 32px;
+      }
       .login-btn {
-        width: 311px;
+        width: 451px;
         height: 56px;
         background: transparent;
         font-family: Inter;
@@ -31,13 +135,18 @@
         text-align: left;
         text-underline-position: from-font;
         text-decoration-skip-ink: none;
-        margin-bottom: 55px;
         color: white;
         border: 1.5px solid transparent;
         border-radius: 8px;
         padding-left: 22px;
+        padding-right: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         &.button-focused {
           box-shadow: 1px 1px 8px rgba(255, 255, 255, 0.6509803922);
+          background: white;
+          color: black;
         }
       }
     }
@@ -204,8 +313,8 @@
             text-align: left;
             text-underline-position: from-font;
             text-decoration-skip-ink: none;
-           
-            padding: 3px 8px;     
+
+            padding: 3px 8px;
             border-radius: 4px;
           }
         }

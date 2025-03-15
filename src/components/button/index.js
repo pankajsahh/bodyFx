@@ -14,16 +14,19 @@ export const FocusableButton = ({
   if (className == null || className == "") {
     className = "button-style-default";
   }
-  const { ref, focusSelf, focused } = useFocusable({
+  const focusSetting={
     focusable: focusable,
-    focusKey: focusKey,
     onBlur: () => {
         ref?.current?.blur();
     },
     onEnterPress: () => {
       onClick();
     },
-  });
+  }
+  if(focusKey){
+    focusSetting.focusKey=focusKey;
+  }
+  const { ref, focusSelf, focused } = useFocusable(focusSetting);
 
   useEffect(() => {
     if (isFocused) {

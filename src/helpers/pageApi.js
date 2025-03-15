@@ -23,15 +23,14 @@ const usePageData = (url) => {
       });
       setData(response.data);
     } catch (err) {
-      if (err?.response?.status === 401) {
-
+      if (err?.response?.status === 401||err?.response==undefined) {
         console.log("Token expired, refreshing...");
-        if(!Atuhtoken){
+        // if(!Atuhtoken){
           localStorage.removeItem(appConfig.siteName+"loginData");
           dispatch(setAuthInfo(null));
           navigate("/auth");
           return;
-        }
+        // }
        
       } else {
         setError(err);
