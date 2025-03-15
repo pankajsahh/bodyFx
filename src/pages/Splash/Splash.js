@@ -11,8 +11,7 @@ import {
   setAppConfig,
   setAppLanguage,
 } from "../../modules/common/common.actions";
-import splashIcon from "../../assets/image/cover.svg";
-import CONSTANTS from "../../utils/constant";
+import splashIcon from "../../assets/bodyFx/splash/splash_sd.png";
 import "./index.scss";
 import { getlocaliseText } from "../../utils/localisation";
 
@@ -24,47 +23,24 @@ const Splash = (props) => {
   const fetchData = async () => {
     let arr = getlocaliseText("menu", [
       {
-        id: 1,
-        name: "Home",
-        icon: "homeIcon",
-        type_id: "home",
-      },
-      {
-        id: 2,
-        name: "Live",
-        icon: "liveIcon",
-        type_id: "live",
-      },
-      {
-        id: 3,
-        name: "Movies",
-        icon: "movieIcon",
-        type_id: "movies",
-      },
-      {
-        id: 3,
-        name: "Series",
-        icon: "SeriesIcon",
-        type_id: "series",
-      },
-      {
-        id: 4,
-        name: "Favorites",
-        icon: "loveIcon",
-        type_id: "favorites",
-      },
-      {
         id: 5,
         name: "Search",
         icon: "searchIcon",
         type_id: "search",
       },
       {
-        id: 6,
-        name: "Profile",
-        icon: "profileIcon",
-        type_id: "auth",
+        id: 1,
+        name: "Explorer",
+        icon: "homeIcon",
+        type_id: "home",
       },
+      {
+        id: 4,
+        name: "Library",
+        icon: "loveIcon",
+        type_id: "library",
+      },
+     
     ]);
     dispatch(setMenuData({ menuData: arr }));
     dispatch(showMenu({ showMenu: true }));

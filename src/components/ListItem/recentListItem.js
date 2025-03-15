@@ -3,7 +3,7 @@ import "./index.scss";
 import placeholder from "../../assets/image/placeholder.svg";
 import { useFocusable } from "@noriginmedia/norigin-spatial-navigation";
 import { useNavigate } from "react-router-dom";
-const RecentListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
+export const RecentListItem = memo(({ listData, focusHandler, isFocused, itemIndex }) => {
   let videoData = listData?.episode || listData?.movie;
   let videoType = listData?.episode
     ? "series"
@@ -65,7 +65,7 @@ const RecentListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
       ></div>
     </div>
   );
-};
+});
 export const FavMovieListItem = memo(
   ({ listData, focusHandler, isFocused, itemIndex }) => {
     let videoData = listData;
@@ -253,4 +253,67 @@ export const FavLiveListItem = memo(
     );
   }
 );
-export default memo(RecentListItem);
+export const NEWItems = ({ listData, focusHandler, isFocused, itemIndex }) => {
+  let videoData = listData?.episode || listData?.movie;
+  let videoType = listData?.episode
+    ? "series"
+    : listData?.movie
+    ? "movie"
+    : null;
+  let cardWidth = 193;
+  let watchedTime = listData.seconds;
+  let totalTime = videoData?.duration;
+  let watchPercentage =
+    isNaN(watchedTime) || isNaN(totalTime) || totalTime === 0
+      ? 0
+      : watchedTime / totalTime;
+  watchPercentage = Math.min(Math.max(watchPercentage, 0), 1);
+  const navigate = useNavigate();
+  const { ref, focused, focusSelf } = useFocusable({
+    onFocus: (props) => {
+      focusHandler(props);
+    },
+    onEnterPress: () => {
+      clickHandler();
+    },
+  });
+  const clickHandler = () => {
+    navigate(`/${videoType}Details`, {
+      state: {
+        id: videoData.id,
+        type: videoType,
+      },
+    });
+  };
+  useEffect(() => {
+    if (isFocused) {
+      focusSelf();
+    }
+  }, [focusSelf]);
+
+  return (
+    <div
+      ref={ref}
+      className={`list-item recent ${focused ? "focused" : ""}`}
+      onClick={clickHandler}
+      style={{ marginLeft: itemIndex !== 0 ? "10px" : "0px" }}
+    >
+      <img
+        width={cardWidth}
+        height={280}
+        src={videoData?.poster_image || placeholder}
+        onError={({ currentTarget }) => {
+          currentTarget.onerror = null; // prevents looping
+          currentTarget.src = placeholder;
+        }}
+        loading="lazy"
+        alt="..."
+      />
+      <div
+        style={{ width: cardWidth * watchPercentage + "px" }}
+        className="watchedLine"
+      ></div>
+    </div>
+  );
+};
+

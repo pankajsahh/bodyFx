@@ -1,5 +1,12 @@
+import { appConfig } from "./appConfig";
+
 export const exit = () => {
-  window.close();
+  if(appConfig.device === 'lgTv'){
+    window.close();
+  }else if(appConfig.device === 'samsungTv'){
+    tizen.application.getCurrentApplication().exit();
+  }
+ 
 };
 
 export const getNetworkStatus = () => {
@@ -7,6 +14,7 @@ export const getNetworkStatus = () => {
 };
 
 export const getDeviceLanguage = () => {
+  if(appConfig.device === 'lgTv'){
   return new Promise((resolve, reject) => {
     webOS.service.request("luna://com.webos.settingsservice", {
       method: "getSystemSettings",
@@ -23,58 +31,24 @@ export const getDeviceLanguage = () => {
       },
     });
   });
-};
-export const platform = () => {
-  return "webos";
-};
-export const getDeviceType = () => {
-  return "lg";
-};
-
-export const deviceUID = () => {
-  return new Promise((fulfill, reject) => {
-    if (localStorage.getItem("deviceId")) {
-      fulfill(localStorage.getItem("deviceId"));
-      return;
-    }
-    const UUID = uuid();
-    try {
-      window.webOS.service.request("luna://com.webos.service.sm", {
-        method: "deviceid/getIDs",
-        parameters: {
-          idType: ["LGUDID"],
+}else if(appConfig.device === 'samsungTv'){
+  return new Promise((resolve, reject) => {
+    if (tizen) {
+      tizen.systeminfo.getPropertyValue(
+        "LOCALE",
+        function (locale) {
+          var lang = locale.language;
+          resolve(lang.slice(0, 2) || "en");
         },
-        onSuccess(inResponse) {
-          if (inResponse && inResponse.returnValue) {
-            const deviceList = inResponse.idList;
-            if (deviceList && deviceList.length) {
-              const deviceData = deviceList[0];
-              if (deviceData && deviceData.idValue) {
-                localStorage.setItem("deviceId", deviceData.idValue);
-                fulfill(deviceData.idValue);
-              } else {
-                localStorage.setItem("deviceId", UUID);
-                fulfill(UUID);
-              }
-            } else {
-              localStorage.setItem("deviceId", UUID);
-              fulfill(UUID);
-            }
-          } else {
-            localStorage.setItem("deviceId", UUID);
-            fulfill(UUID);
-          }
-        },
-        onFailure(inError) {
-          localStorage.setItem("deviceId", UUID);
-          fulfill(UUID);
-        },
-      });
-    } catch (e) {
-      localStorage.setItem("deviceId", UUID);
-      fulfill(UUID);
+        function (error) {
+          resolve("en");
+        }
+      );
+    } else {
+      resolve("en");
     }
   });
+}
 };
 
 export const getDevicePlatformVersion = () => {
@@ -89,20 +63,12 @@ export const getDevicePlatformVersion = () => {
   });
 };
 
-function generateUUID() {
-  // Fallback UUID generator for older browsers
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-      const r = Math.random() * 16 | 0;
-      const v = c === 'x' ? r : (r & 0x3 | 0x8);
-      return v.toString(16);
-  });
-}
-export const uuid = () => {
-    let deviceId = localStorage.getItem('showTv_device_id');
-    if (!deviceId) {
-        // Generate a UUID (Version 4)
-        deviceId = generateUUID(); // Modern browsers support this
-        localStorage.setItem('showTv_device_id', deviceId);
-    }
-    return deviceId;
+
+export const platform = () => {
+  if(appConfig.device === 'lgTv'){
+    return "webos";
+  }if(appConfig.device === 'samsungTv'){
+    return "tizen";
+  }
 };
+

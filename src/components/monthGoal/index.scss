@@ -1,0 +1,49 @@
+.month-goal {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 30px;
+  padding-left: 20px;
+  .title {
+    text-align: center;
+    font-size: 1.25vw;
+    font-weight: 700;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 1vw;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  .boxes {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    .box{
+      margin-right: 10px;
+
+      .number {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 150px;
+        height: 50px;
+        background-color: #1f1f1f;
+        border-radius: 2px;
+        background: grey;
+        font-size: 16px;
+      }
+      .box-title{
+        text-align: center;
+        font-size: 1.25vw;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+    }
+   
+  }
+}

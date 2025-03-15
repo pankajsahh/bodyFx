@@ -6,13 +6,24 @@ import Popup from "../../components/Popup";
 import { exit } from "../../utils/generic";
 import Loader from "../../components/Loader";
 import usePageData from "../../helpers/pageApi";
-import { FocusContext, useFocusable } from "@noriginmedia/norigin-spatial-navigation";
+import {
+  FocusContext,
+  useFocusable,
+} from "@noriginmedia/norigin-spatial-navigation";
 import ListContainer from "../../components/ListContainer/ListContainer";
+import { appConfig } from "../../utils/appConfig";
+import { useSelector } from "react-redux";
 
 const Home = () => {
-  const { pageData, loading, error } = usePageData(`${CONSTANTS.BASE_URL}/common/home`);
+  const { menuWidth } = useSelector((state) => state.menu);
+  const { pageData, loading, error } = usePageData(
+    `${appConfig.baseURL}dashboard`
+  );
+  // const { pageData: getUserProgramChallenge} = usePageData(`${appConfig.baseURL}v1/program-list`); // program list
+  // const { pageData: getUserProgramChallenge} = usePageData(`${appConfig.baseURL}get-user-video-progress-list`); //recent view list
+  // console.log(getUserProgramChallenge);
   const [exitPopup, setExitPopup] = useState(false);
-  const { ref, focusKey } = useFocusable({})
+  const { ref, focusKey } = useFocusable({});
   const listItemRef = useRef();
   const popupCallback = (type) => {
     switch (type) {
@@ -31,39 +42,40 @@ const Home = () => {
     if (event.keyCode === KEY.BACK) {
       setExitPopup(true);
     }
-  }
+  };
 
   useEffect(() => {
-    document.addEventListener("keydown",  onBackBtn);
+    document.addEventListener("keydown", onBackBtn);
     return () => {
       document.removeEventListener("keydown", onBackBtn);
-    }
+    };
   }, []);
 
   return (
     <Fragment>
       <FocusContext.Provider value={focusKey}>
-        <div ref={ref} className={`home-page`}>
-          {pageData && (
-            <ListContainer
-            listData={pageData}
-            isFocused={true}
-            />
-          )}
-          {error != null && <div className="home-page">
-            <div className={`list-section`}>
-              <div
-                className="error-message"
-                ref={listItemRef}
-                data-col={0}
-                id="no-data"
-                onKeyDown={(e) => keydownHandler(e, null, 0, 0)}
-              >
-                {" "}
-                No data found
+        <div
+          ref={ref}
+          style={{ width: `${1280 - Number(menuWidth)}px` }}
+          className={`home-page`}
+        >
+          {pageData && <ListContainer listData={pageData} isFocused={true} />}
+          {error != null && (
+            <div className="home-page">
+              <div className={`list-section`}>
+                <div
+                  className="error-message"
+                  ref={listItemRef}
+                  data-col={0}
+                  id="no-data"
+                  onKeyDown={(e) => keydownHandler(e, null, 0, 0)}
+                >
+                  {" "}
+                  No data found
+                </div>
               </div>
             </div>
-          </div>}
+          )}
           {loading && <Loader />}
         </div>
       </FocusContext.Provider>
@@ -78,6 +90,5 @@ const Home = () => {
     </Fragment>
   );
 };
-
 
 export default memo(Home);

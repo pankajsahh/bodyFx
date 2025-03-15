@@ -22,7 +22,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useSelector } from "react-redux";
 import { getlocaliseText } from "../../utils/localisation";
-import Popup from "../../components/Popup";
 import RestrictedContentPopup from "../../components/Popup/RestrictedContentPopup";
 
 const MovieDetailsPage = () => {
