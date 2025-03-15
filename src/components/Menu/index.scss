@@ -52,7 +52,7 @@
 
       .title {
         font-weight: 500;
-        font-size: 12px;
+        font-size: 24px;
         line-height: 15px;
         text-align: center;
         color: #bbbbbb;
@@ -60,31 +60,15 @@
         flex: 1;
       }
 
-      &:focus {
-        .title {
-          font-size: 22px;
-          font-weight:  800;
-          font-family: Poppins-Bold;
-        }
-      }
-
-      &.active:not(:focus) {
+      &.active {
         // border-left: functions.get-vw(6px) solid #ff0000;
         .title {
-          font-size: 22px;
+          font-size: 26px!important;
           font-weight:  800;
           font-family: Poppins-Bold;
         }
       }
 
-      &:hover {
-        // border-left: functions.get-vw(6px) solid #f2f2f2;
-        .title {
-          font-size: 22px;
-          font-weight: 700;
-          font-family: Poppins-Bold;
-        }
-      }
     }
   }
   &.show {
@@ -96,7 +80,7 @@
         justify-content: center;
         .title {
           margin: 0 30px;
-          font-size: 20px;
+          font-size: 24px;
           line-height: 16px;
           text-align: start;
           color: white;
@@ -164,37 +148,21 @@
 
       .title {
         margin: 0 35px;
-        font-size: 20px;
+        font-size: 24px;
         line-height: 16px;
         text-align: start;
         color: white;
       }
 
-      &:focus {
-        .title {
-          font-size: 22px;
-          font-weight:  800;
-          font-family: Poppins-Bold;
-        }
-      }
-
-      &.active:not(:focus) {
+      &.active {
         // border-left: functions.get-vw(6px) solid #ff0000;
         .title {
-          font-size: 22px;
+          font-size: 26px!important;
           font-weight: 800;
           font-family: Poppins-Bold;
         }
       }
 
-      &:hover {
-        // border-left: functions.get-vw(6px) solid #f2f2f2;
-        .title {
-          font-size: 22px;
-          font-weight: 700;
-          font-family: Poppins-Bold;
-        }
-      }
     }
     &.show {
       background-color: red;
