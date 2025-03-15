@@ -145,11 +145,7 @@ const Profile = (props) => {
                 <FocusableButton
                   className="legalOk"
                   onClick={() =>
-                    navigate(`/auth`, {
-                      state: {
-                        PageTitle: "Settings",
-                      },
-                    })
+                    navigate(-1)
                   }
                   isFocused={true}
                 >
@@ -169,11 +165,7 @@ const Profile = (props) => {
                   <FocusableButton
                     className="legalOk"
                     onClick={() =>
-                      navigate(`/auth`, {
-                        state: {
-                          PageTitle: "Settings",
-                        },
-                      })
+                      navigate(-1)
                     }
                     isFocused={true}
                   >
