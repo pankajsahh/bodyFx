@@ -25,7 +25,7 @@
       text-align: left;
       font-size: functions.get-vw(56px);
       font-weight: 400;
-       font-family: Poppins-Regular;
+       font-family: "Poppins";
       color: #ffffff;
       letter-spacing: 0.13px;
       position: absolute;
@@ -36,7 +36,7 @@
       text-align: left;
       font-size: functions.get-vw(36px);
       font-weight: 700;
-       font-family: Poppins-Regular;
+       font-family: "Poppins";
       color: #ffffff;
       letter-spacing: 0.13px;
       position: absolute;
@@ -97,7 +97,7 @@
           position: absolute;
           left: 15%;
           top: 0;
-           font-family: Poppins-Regular;
+           font-family: "Poppins";
           font-style: normal;
           font-weight: 500;
           font-size: functions.get-vw(34px);
@@ -130,7 +130,7 @@
         padding: functions.get-vw(12px) functions.get-vw(32px);
         background: #4a5050;
         border-radius: functions.get-vw(3.725px);
-         font-family: Poppins-Regular;
+         font-family: "Poppins";
         font-style: normal;
         font-weight: 700;
         font-size: functions.get-vw(19.8667px);
@@ -149,7 +149,7 @@
       }
 
       .forget-password {
-         font-family: Poppins-Regular;
+         font-family: "Poppins";
         font-style: normal;
         font-weight: 500;
         font-size: functions.get-vw(34px);
@@ -166,7 +166,7 @@
       }
 
       .forget-password-link {
-         font-family: Poppins-Regular;
+         font-family: "Poppins";
         font-style: normal;
         font-weight: 500;
         font-size: functions.get-vw(24px);
@@ -176,7 +176,7 @@
         margin-top: functions.get-vw(20px);
 
         .link {
-           font-family: Poppins-Regular;
+           font-family: "Poppins";
           font-style: normal;
           font-size: functions.get-vw(24px);
           color: #ffffff;
