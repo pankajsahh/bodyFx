@@ -35,7 +35,7 @@ const MonthGoal = ({ GoalData, focusHandler, trayindex }) => {
           </div>
           <div className="box">
             <div className="number">
-              {GoalData?.weekly_checkins_total}/{GoalData?.weekly_checkins}
+             {GoalData?.weekly_checkins}/ {GoalData?.weekly_checkins_total}
             </div>
             <div className="box-title">Weekly Checkins</div>
           </div>
