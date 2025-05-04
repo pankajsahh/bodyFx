@@ -1,22 +1,21 @@
-import { createStore, applyMiddleware, compose } from "redux";
-import { routerMiddleware } from "connected-react-router";
-import thunk from "redux-thunk";
+import { createStore, applyMiddleware } from "redux";
+// import thunk from "redux-thunk";
 import logger from "redux-logger";
 import createRootReducer from "./root-reducer";
 
-const isClient = typeof window !== "undefined";
+// const isClient = typeof window !== "undefined";
 
 export default (history, initialState = {}) => {
-  const middlewares = [thunk, routerMiddleware(history)];
+  // const middlewares = [thunk];
 
-  if (isClient && process.env.NODE_ENV !== "production") {
-    middlewares.push(logger);
-  }
+  // if (isClient && process.env.NODE_ENV !== "production") {
+  //   middlewares.push(logger);
+  // }
 
   const store = createStore(
     createRootReducer(history),
     initialState,
-    applyMiddleware(...middlewares)
+    applyMiddleware(logger)
   );
   return store;
 };
