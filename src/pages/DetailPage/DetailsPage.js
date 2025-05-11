@@ -22,7 +22,6 @@ const DetailsPage = () => {
     saveLastFocusedChild: true,
   });
   const location = useLocation();
-  const dispatch = useDispatch();
   const contentItem = location?.state?.videoData || {};
   const isViewMore = contentItem?.isViewMorePage || false;
   const page = 1; // assuming pageIndex = 1 by default
@@ -32,10 +31,10 @@ const DetailsPage = () => {
     url = contentItem?.url;
   }else if (contentItem?.content_id) {
     url = `${appConfig.baseURL}video-detail?id=${contentItem.content_id}`;
-  } else if (contentItem?.id && contentItem?.is_parent_program) {
-    url = `${appConfig.baseURL}v1/program-list?parent_program_id=${contentItem.id}&per_page=18&page=${page}`;
-  } else if (contentItem?.program_id) {
-    url = `${appConfig.baseURL}v1/program-detail?id=${contentItem.program_id}&days_per_page=4&per_page=18&page=${page}`;
+  } else if (contentItem?.program_image && contentItem?.is_parent_program) {
+    url = `${appConfig.baseURL}v1/program-list?parent_program_id=${contentItem.program_id?contentItem.program_id:contentItem.id}&per_page=18&page=${page}`;
+  } else if (contentItem?.program_image||contentItem?.program_id) {
+    url = `${appConfig.baseURL}v1/program-detail?id=${contentItem.program_id?contentItem.program_id:contentItem.id}&days_per_page=4&per_page=18&page=${page}`;
   } else if (contentItem?.category_id) {
     url = `${appConfig.baseURL}video-list?subcategory_ids=${contentItem.id}&order=desc&orderby=video_created_at&page=${page}&per_page=18`;
   } else if (contentItem?.programViewMore && contentItem?.isArchiveDetail) {
@@ -47,13 +46,7 @@ const DetailsPage = () => {
   }
   const { pageData, loading, error } = usePageData(url);
   
-  useEffect(() => {
-    if (noMenuRoute.includes(location.pathname)) {
-      dispatch(showMenu({ showMenu: false }));
-    } else {
-      dispatch(showMenu({ showMenu: true }));
-    }
-  }, []);
+  
   console.log(pageData, "pageData");
   return (
     <FocusContext.Provider value={focusKey}>
@@ -70,12 +63,12 @@ const DetailsPage = () => {
               <CatItemList listUrl ={url} isFocused ={false} GridHeight={"330px"} pageData={pageData?.program_video} />
             )}
 
-              {!isViewMore && contentItem && !pageData?.program_data && (
+              {!isViewMore && !contentItem?.is_parent_program && contentItem && !pageData?.program_data && (
               <ProgramPage pageData={contentItem} />
               )}
 
             {pageData && pageData?.data && pageData?.data?.length > 0 && (
-              <CatItemList listUrl ={url} isFocused ={isViewMore?true:false} GridHeight={isViewMore?"660px":"330px"} pageData={pageData?.data} />
+              <CatItemList listUrl ={url} isFocused ={(isViewMore||contentItem?.is_parent_program)?true:false} GridHeight={(isViewMore||contentItem?.is_parent_program)?"660px":"330px"} pageData={pageData?.data} />
             )}
           </>
         )}
@@ -109,7 +102,7 @@ const ProgramPage = ({ pageData }) => {
       console.error("Watchlist error:", error);
     }
   };
-
+  console.log(pageData, "programData");
   return (
     <div  className="movie-details-container">
       <div className="Information">
@@ -153,7 +146,7 @@ const ProgramPage = ({ pageData }) => {
               focusKey="LikeBtn"
               onClick={likedSeries}
             >
-              {bookMarked ? " In My List" : " Add to Bookmark"}
+              {bookMarked ? " In My List" : "Add to Bookmark" }
             </FocusableButton>
           </div>
         </div>

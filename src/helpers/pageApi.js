@@ -7,9 +7,7 @@ import { noMenuRoute } from "../App";
 import { showMenu } from "../modules/menu/menu.action";
 import { appConfig } from "../utils/appConfig";
 const usePageData = (url) => {
-  if (!url || typeof url !== "string") {
-    return { pageData: null, loading: false, error: null };
-  }
+  
   const [pageData, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -18,6 +16,11 @@ const usePageData = (url) => {
   const location = useLocation();
   const dispatch = useDispatch();
   const fetchData = async (Atuhtoken) => {
+    if (!url || typeof url !== "string") {
+      setData(null);
+      setLoading(false);
+    return ;
+  }
     try {
       const response = await axios.get(url, {
         headers: {

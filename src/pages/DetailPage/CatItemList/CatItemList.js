@@ -106,10 +106,10 @@ const CatItemList = memo(({ pageData, isFocused, GridHeight, listUrl }) => {
           Authorization: `Bearer ${api_token}`,
         },
       });
-      const newItems = response?.data?.data || [];
+      const newItems = response?.data?.data ||response?.data?.program_video|| [];
       const pagination = response?.data?.pagination || {};
-      totalPages = pagination?.totalPages;
-      currentPage = pagination?.currentPage;
+      totalPages = pagination?.totalPages||null;
+      currentPage = pagination?.currentPage|| currentPage;
       setPageData((prev) => [...prev, ...newItems]);
     } catch (error) {
       console.error("Failed to fetch more data:", error);

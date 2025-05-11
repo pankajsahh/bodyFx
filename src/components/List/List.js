@@ -121,9 +121,11 @@ const List = (props) => {
         <LiveArchive
             key={index + item?.title}
             itemIndex={index}
-            listData={item}
+            listData={{...item,trayItemType}}
             imgUrl={
-              item.program_image
+              item.subcategory_image
+                ? item.subcategory_image
+                : item.thumbnail_large
             }
             focusHandler={onRowFocus}
             isFocused={isFocused && index == 0 ? true : false}
