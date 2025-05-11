@@ -56,7 +56,6 @@ const Home = () => {
       <FocusContext.Provider value={focusKey}>
         <div
           ref={ref}
-          style={{ width: `${1280 - Number(menuWidth)}px` }}
           className={`home-page`}
         >
           {pageData && <ListContainer listData={pageData} isFocused={true} />}

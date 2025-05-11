@@ -5,8 +5,6 @@ import {
   useFocusable,
 } from "@noriginmedia/norigin-spatial-navigation";
 import { oldESscrollTo } from "../../utils/util";
-import { RecentListItem, NEWItems } from "../ListItem/recentListItem";
-import BannerListItem from "../ListItem/ListItem";
 import { SliderItem } from "../ListItem/Slider";
 import { PersonalChallage } from "../ListItem/personalChallange";
 import { LiveArchive } from "../ListItem/LiveArchive";
@@ -45,7 +43,6 @@ const List = (props) => {
         } catch (e) {
           console.log("Error in scrolling", e);
         }
-        // }
       }
     },
     [scrollingRef]

@@ -13,30 +13,137 @@
   justify-content: center;
   align-items: center;
   height: 100%;
-  background: red;
   z-index: 999;
-  .menu-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    margin: 0;
-    background: transparent;
-    border-radius: 35px;
+  background-color: red;
+  &.small {
+    width: 15px;
+    .menu-list {
+       background-color: red;
+      .menu-item {
+        width: 40%;
+        justify-content: center;
+        .title {
+          // display: none;
+        }
+      }
+    }
+
+    .logo {
+      background-image: url("../../assets/images/mahua-menu.png");
+      width: functions.get-vw(80px);
+      height: functions.get-vw(80px);
+    }
+  }
+
+  &.fullmenu {
+    width: functions.get-vw(398px);
+    background: linear-gradient(
+      to right,
+      rgba(21, 21, 21, 1) 0%,
+      rgba(21, 21, 21, 1) 35%,
+      rgba(21, 21, 21, 1) 50%,
+      rgba(21, 21, 21, 0.8) 75%,
+      rgba(21, 21, 21, 0.4) 90%,
+      rgba(21, 21, 21, 0.1) 100%
+    );
+
+    .menu-list {
+      .menu-item {
+        justify-content: flex-start;
+        margin-left: functions.get-vw(50px);
+        .title {
+          display: block;
+        }
+      }
+    }
+
+    .logo {
+      background-image: url("../../assets/images/mahua-menu.png");
+      width: functions.get-vw(80px);
+      height: functions.get-vw(80px);
+      // width: functions.get-vw(150px);
+      // height: functions.get-vw(150px);
+    }
+  }
+
+  .logo {
+    position: relative;
+    top: functions.get-vw(50px);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: functions.get-vw(60px);
+    width: functions.get-vw(60px);
+  }
+ .menuFooter {
     position: absolute;
-    margin: auto 4px;
-    bottom: 0;
-    left: 4px;
+    bottom: 70px;
+    width: 285px;
+    left: 0px;
+    &.large {
+      width: 285px;
+      height: 720px;
+      border-radius: 0px;
+      margin: 0px;
+      left: 0px;
+      .menu-item {
+        width: 100%;
+        border-radius: 0px;
+        margin: 0px;
+        margin-top: 20px;
+        
+        flex-direction: row;
+      
+        .LogoCover {
+          flex: 0.6;
+        }
+        .title {
+          flex: 1;
+          text-align: center;
+          font-family: Noto Sans;
+          font-weight: 400;
+          font-size: 25px;
+          line-height: 21px;
+          letter-spacing: 0%;
+          &.active {
+            color: #ffffff;
+          }
+        }
+      }
+      .BrandLogo {
+        position: absolute;
+        top: 68px;
+        left: 56px;
+      }
+   
+    }
+ 
+
+    &.small {
+      // background: red;
+      border-radius: 0px;
+      .menu-item {
+        margin-top: 20px;
+        .title {
+          display: none;
+        }
+      }
+      .BrandLogo {
+        position: absolute;
+        top: 30px;
+        left: 35px;
+      }
+    }
+
     .menu-item {
       width: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
       box-sizing: border-box;
       font-size: functions.get-vw(16px);
       position: relative;
-      margin-top: 30px;
+
       .LogoCover {
         width: 48px;
         height: 48px;
@@ -52,87 +159,106 @@
 
       .title {
         font-weight: 500;
-        font-size: 24px;
+        font-size: 20px;
         line-height: 15px;
         text-align: center;
         color: #bbbbbb;
         margin-top: 5px;
-        flex: 1;
       }
 
-      &.active {
+      &.active:not(:focus) {
         // border-left: functions.get-vw(6px) solid #ff0000;
         .title {
-          font-size: 26px!important;
-          font-weight:  800;
-          font-family: Poppins-Bold;
+          font-weight: 700;
+          font-family: "Poppins";
         }
-      }
-
+      
     }
   }
-  &.show {
-    background-color: red;
-    .menu-list {
-      width: 100%;
+ }
+  .menu-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 10px;
+    height: 720px;
+    padding: 0;
+    margin: 0;
+    background: #151515;
+    border-radius: 35px;
+    position: absolute;
+    margin: auto 4px;
+    bottom: 0;
+    left: 4px;
+    overflow: hidden;
+    // larege smalll css
+
+    &.large {
+      width: 285px;
+      height: 720px;
+      border-radius: 0px;
+      margin: 0px;
+      left: 0px;
       .menu-item {
         width: 100%;
-        justify-content: center;
+        border-radius: 0px;
+        margin: 0px;
+        margin-top: 20px;
+        
+        flex-direction: row;
+      
+        .LogoCover {
+          flex: 0.6;
+        }
         .title {
-          margin: 0 30px;
-          font-size: 24px;
-          line-height: 16px;
-          text-align: start;
-          color: white;
+          flex: 1;
+          text-align: center;
+          font-family: Noto Sans;
+          font-weight: 400;
+          font-size: 25px;
+          line-height: 21px;
+          letter-spacing: 0%;
+          &.active {
+            color: #ffffff;
+          }
         }
       }
+      .BrandLogo {
+        position: absolute;
+        top: 68px;
+        left: 56px;
+      }
+   
     }
+ 
 
-    .logo {
-      position: absolute;
-      top: functions.get-vw(50px);
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-  }
-  &.hide {
-    width: 64px;
-    .menu-list {
+    &.small {
+      // background: red;
+      border-radius: 0px;
       .menu-item {
-        display: none;
-        width: 40%;
-        justify-content: center;
+        margin-top: 20px;
         .title {
-          margin: 0px;
-          font-size: 16px;
-          line-height: 16px;
-          text-align: start;
+          display: none;
         }
       }
+      .BrandLogo {
+        position: absolute;
+        top: 30px;
+        left: 35px;
+      }
     }
-
-    .logo {
-      position: absolute;
-      top: functions.get-vw(50px);
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-  }
-
-  .menuFooter {
-    position: absolute;
-    bottom: 70px;
-    width: 100%;
 
     .menu-item {
       width: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
       box-sizing: border-box;
       font-size: functions.get-vw(16px);
       position: relative;
+
       .LogoCover {
         width: 48px;
         height: 48px;
@@ -147,69 +273,24 @@
       }
 
       .title {
-        margin: 0 35px;
-        font-size: 24px;
-        line-height: 16px;
-        text-align: start;
-        color: white;
+        font-weight: 500;
+        font-size: 20px;
+        line-height: 15px;
+        text-align: center;
+        color: #bbbbbb;
+        margin-top: 5px;
       }
 
-      &.active {
+      &.active:not(:focus) {
         // border-left: functions.get-vw(6px) solid #ff0000;
         .title {
-          font-size: 26px!important;
-          font-weight: 800;
-          font-family: Poppins-Bold;
+          font-weight: 700;
+          font-family: "Poppins";
         }
       }
-
     }
-    &.show {
-      background-color: red;
-      .menu-list {
-        width: 100%;
-        .menu-item {
-          justify-content: center;
-          .title {
-            margin: 0 30px;
-            font-size: 20px;
-            line-height: 16px;
-            text-align: start;
-            color: white;
-          }
-        }
-      }
-
-      .logo {
-        position: absolute;
-        top: functions.get-vw(50px);
-        background-size: contain;
-        background-position: center;
-        background-repeat: no-repeat;
-      }
-    }
-    &.hide {
-      width: 64px;
-      .menu-list {
-        .menu-item {
-          width: 40%;
-          justify-content: center;
-          .title {
-            margin: 0px;
-            font-size: 16px;
-            line-height: 16px;
-            text-align: start;
-          }
-        }
-      }
-
-      .logo {
-        position: absolute;
-        top: functions.get-vw(50px);
-        background-size: contain;
-        background-position: center;
-        background-repeat: no-repeat;
-      }
-    }
+  }
+  .version {
+    font-size: 30px;
   }
 }

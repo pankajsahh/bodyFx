@@ -1,0 +1,25 @@
+.CatItemListContainer {
+  display: flex;
+  margin-top: 10px;
+  margin-left: 55px;
+
+  .CatList {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: scroll;
+    scroll-behavior: smooth;
+    .list-item {
+      height: max-content;
+      overflow: hidden;
+      margin: 0 0 10px 10px;
+      display: flex;
+      border: 1.5px solid transparent;
+      display: flex;
+      &.focused {
+        img {
+          border: 1.5px solid white;
+        }
+      }
+    }
+  }
+}

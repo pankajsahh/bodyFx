@@ -4,13 +4,7 @@ import placeholder from "../../assets/image/placeholder.svg";
 import { useFocusable } from "@noriginmedia/norigin-spatial-navigation";
 import { useNavigate } from "react-router-dom";
 
-export const SliderItem = memo(({ listData, focusHandler, isFocused, itemIndex }) => {
-  let videoData = listData?.episode || listData?.movie;
-  let videoType = listData?.episode
-    ? "series"
-    : listData?.movie
-    ? "movie"
-    : null;
+export const SliderItem = memo(({ listData, focusHandler, isFocused }) => {
   let cardWidth = 1000;
 
   const navigate = useNavigate();
@@ -24,10 +18,9 @@ export const SliderItem = memo(({ listData, focusHandler, isFocused, itemIndex }
     },
   });
   const clickHandler = () => {
-    navigate(`/${videoType}Details`, {
+    navigate(`/detailsPage`, {
       state: {
-        id: videoData.id,
-        type: videoType,
+         videoData:listData,
       },
     });
   };

@@ -16,10 +16,9 @@ export const LiveArchive = memo(({ listData, focusHandler, isFocused, itemIndex,
     },
   });
   const clickHandler = () => {
-    navigate(`/${videoType}Details`, {
+    navigate(`/detailsPage`, {
       state: {
-        id: videoData.id,
-        type: videoType,
+         videoData:listData,
       },
     });
   };

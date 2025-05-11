@@ -1,5 +1,5 @@
 {
-  "name": "poc",
+  "name": "bodyfx",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -12,6 +12,7 @@
   "dependencies": {
     "@babel/plugin-transform-react-jsx": "^7.27.1",
     "@noriginmedia/norigin-spatial-navigation": "^2.3.0",
+    "@vitejs/plugin-legacy": "^6.1.1",
     "@vitejs/plugin-react": "^4.4.1",
     "axios": "^1.9.0",
     "react": "^19.0.0",

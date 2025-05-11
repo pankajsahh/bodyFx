@@ -1,20 +1,15 @@
 import React, { useEffect } from "react";
 import { HashRouter, Route, Routes, useNavigate } from "react-router-dom";
-import Menu from "./components/Menu";
+import Menu from "./components/Menu/Menu";
 import { useSelector } from "react-redux";
 import Auth from "./pages/Auth";
-import MovieDetailsPage from "./pages/movieDetailsPage";
 import Search from "./pages/Search";
 import Home from "./pages/Home";
 import Splash from "./pages/Splash/Splash";
-import SeriesDetailPage from "./pages/seriesDetailPage";
 import Player from "./pages/hlsPlayer/hlsplayer";
-import LivePlayer from "./pages/LivePlayer/livePlayer";
 import KEY from "./utils/key";
-import MoviePage from "./pages/gridPage";
-import SeriesPage from "./pages/gridPage";
-import Favorites from "./pages/Favorites";
 import { setParentalLock, setParentalLockNumber } from "./utils/util";
+import DetailsPage from "./pages/DetailPage/DetailsPage";
 
 export const noMenuRoute = [
   "/auth",
@@ -50,26 +45,16 @@ const ModuleMapper = ({ moduleName }) => {
   switch (moduleName) {
     case "Auth":
       return <Auth />;
-    case "MovieDetailsPage":
-      return <MovieDetailsPage />;
+    case "DetailPage":
+      return <DetailsPage />;
     case "Search":
       return <Search />;
     case "Home":
       return <Home />;
     case "Splash":
       return <Splash />;
-    case "SeriesDetailPage":
-      return <SeriesDetailPage />;
     case "Player":
       return <Player />;
-    case "LivePlayer":
-      return <LivePlayer />;
-    case "MoviePage":
-      return <MoviePage />;
-    case "SeriesPage":
-      return <SeriesPage />;
-    case "Favorites":
-      return <Favorites />;
     default:
       return null;
   }
@@ -90,9 +75,9 @@ export default () => {
           {menu?.showMenu && <Menu />}
           <Routes>
             <Route
-              path="/seriesDetails"
-              element={<ModuleMapperWithBack moduleName="SeriesDetailPage" />}
-              key="series"
+              path="/detailsPage"
+              element={<ModuleMapperWithBack moduleName="DetailPage" />}
+              key="details"
             />
             <Route
               path="/movieDetails"

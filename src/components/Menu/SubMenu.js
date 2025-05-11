@@ -5,7 +5,7 @@ import {
   setFocus,
   useFocusable,
 } from "@noriginmedia/norigin-spatial-navigation";
-import { oldESscrollTo, getLanguage } from "../../utils/util";
+import { oldESscrollTo, generateUUID, getLanguage } from "../../utils/util";
 import usePageData from "../../helpers/pageApi";
 import CONSTANTS from "../../utils/constant";
 import { useDispatch, useSelector } from "react-redux";

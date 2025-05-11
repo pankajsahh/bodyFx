@@ -1,0 +1,165 @@
+import React, { useEffect, useState } from "react";
+import "./index.scss";
+import Loader from "../../components/Loader";
+import placeholder from "../../assets/image/placeholder.svg";
+import {
+  FocusContext,
+  useFocusable,
+} from "@noriginmedia/norigin-spatial-navigation";
+import { FocusableButton } from "../../components/button";
+import { useLocation, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { useDispatch, useSelector } from "react-redux";
+import { noMenuRoute } from "../../App";
+import { showMenu } from "../../modules/menu/menu.action";
+import { appConfig } from "../../utils/appConfig";
+import usePageData from "../../helpers/pageApi";
+import CatItemList from "./CatItemList/CatItemList";
+
+const DetailsPage = () => {
+  const { ref, focusKey } = useFocusable({
+    trackChildren: true,
+    saveLastFocusedChild: true,
+  });
+  const location = useLocation();
+  const dispatch = useDispatch();
+  const contentItem = location?.state.videoData || {};
+  const page = 1; // assuming pageIndex = 1 by default
+  let url = "";
+
+  if (contentItem?.content_id) {
+    url = `${appConfig.baseURL}video-detail?id=${contentItem.content_id}`;
+  } else if (contentItem?.program_id && contentItem?.isParentProgram) {
+    url = `${appConfig.baseURL}v1/program-list?parent_program_id=${contentItem.program_id}&per_page=12&page=${page}`;
+  } else if (contentItem?.program_id) {
+    url = `${appConfig.baseURL}v1/program-detail?id=${contentItem.program_id}&days_per_page=4&per_page=12&page=${page}`;
+  } else if (contentItem?.category_id) {
+    url = `${appConfig.baseURL}video-list?subcategory_ids=${contentItem.category_id}&order=desc&orderby=video_created_at&page=${page}&per_page=12`;
+  } else if (contentItem?.programViewMore && contentItem?.isArchiveDetail) {
+    url = `${appConfig.baseURL}subcategory-list?category_slug=body-fx-live-archive&per_page=12&page=${page}`;
+  } else if (contentItem?.programViewMore) {
+    url = `${appConfig.baseURL}v1/program-list?per_page=12&page=${page}`;
+  }
+  const { pageData, loading, error } = usePageData(url);
+
+  useEffect(() => {
+    if (noMenuRoute.includes(location.pathname)) {
+      dispatch(showMenu({ showMenu: false }));
+    } else {
+      dispatch(showMenu({ showMenu: true }));
+    }
+  }, []);
+  console.log(pageData, "pageData");
+  return (
+    <FocusContext.Provider value={focusKey}>
+      <div ref={ref} className="movie-details-page">
+        {loading ? (
+          <Loader />
+        ) : (
+          <>
+            {pageData?.program_data && (
+              <ProgramPage pageData={pageData.program_data} />
+            )}
+
+            {pageData?.program_video && pageData?.program_video?.length > 0 && (
+              <CatItemList isFocused ={false} GridHeight={"330px"} pageData={pageData?.program_video} />
+            )}
+            {pageData?.data && pageData?.data?.length > 0 && (
+              <CatItemList isFocused ={true} GridHeight={"700px"} pageData={pageData?.data} />
+            )}
+          </>
+        )}
+      </div>
+    </FocusContext.Provider>
+  );
+};
+
+const ProgramPage = ({ pageData }) => {
+  const [bookMarked, setBookmarked] = useState(false);
+  let ContentMetadata = [];
+  const userAutherisedToPlay = () => {
+    return true; // Add actual logic if needed
+  };
+  const likedSeries = async () => {
+    let userId = auth?.user_id;
+    let data = new FormData();
+    data.append("movieid", location?.state?.id);
+    data.append("userid", userId || "");
+
+    const url = !bookMarked
+      ? `${appConfig.baseURL}addwatchlist`
+      : `${appConfig.baseURL}removewatchlist`;
+
+    try {
+      const response = await axios.post(url, data);
+      if (response.data.status) {
+        setBookmarked(!bookMarked);
+      }
+    } catch (error) {
+      console.error("Watchlist error:", error);
+    }
+  };
+
+  return (
+    <div  className="movie-details-container">
+      <div className="Information">
+        <div className="basicInfo">
+          <div className="header">
+            <div className="title">{pageData?.title}</div>
+            <div
+              className="description"
+              dangerouslySetInnerHTML={{ __html: pageData?.description }}
+            ></div>
+            <div className="subtitle">
+              {ContentMetadata.map((item, index) => (
+                <span key={index}>
+                  {index !== 0 && " | "}
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="buttonsContainer">
+            <FocusableButton
+              isFocused={true}
+              className="programPageWatchBtn"
+              focusKey="watchNow"
+              onClick={() => {
+                navigate("/player", {
+                  state: {
+                    playerType: "movie",
+                    playerData: pageData,
+                    resumeFrom: pageData?.watch_time,
+                  },
+                });
+              }}
+            >
+              {userAutherisedToPlay() ? "Start Watching" : "Subscribe Now"}
+            </FocusableButton>
+
+            <FocusableButton
+              isFocused={false}
+              className={`programPageLikeBtn ${bookMarked ? "Liked" : ""}`}
+              focusKey="LikeBtn"
+              onClick={likedSeries}
+            >
+              {bookMarked ? " In My List" : " Add to Bookmark"}
+            </FocusableButton>
+          </div>
+        </div>
+        <div className="imdbInfo">
+          <div className="Poster">
+            <img
+              src={
+                pageData?.program_image ? pageData?.program_image : placeholder
+              }
+              alt="imdb"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default DetailsPage;

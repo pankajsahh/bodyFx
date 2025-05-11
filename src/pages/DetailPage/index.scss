@@ -3,21 +3,27 @@
   padding-top: 18px;
   font-size: 0.8333333333vw;
   color: #fff;
- font-family: "Poppins";
+  font-family: sans-serif;
   display: flex;
   flex-direction: column;
   background-color: #151515;
-  width: 1280px;
+  width: 1265px;
 
+
+  
   .movie-details-container {
     display: flex;
-    justify-content: space-around;
     height: 360px;
+    // margin-top: 70px;
+    margin-left: 70px;
+
     .imageCover {
       position: relative;
+
       img {
         object-fit: contain;
       }
+
       .resumeTimeLine {
         background: #da513d;
         height: 5px;
@@ -29,141 +35,186 @@
 
     .Information {
       display: flex;
-      width: 912px;
+      width: 90%;
       height: max-content;
-      max-height: 360px;
+
       .basicInfo {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         flex: 1;
+
         .header {
           .title {
-             font-family: "Poppins";
-            font-size: 40px;
-            font-weight: 700;
-            line-height: 48.41px;
-            text-align: left;
-            text-underline-position: from-font;
-            text-decoration-skip-ink: none;
+            font-family: "Poppins";
+            font-weight: 600;
+            font-size: 35px;
+            line-height: 100%;
 
             display: -webkit-box;
-            -webkit-line-clamp: 2; /* Limit to 2 lines */
+            -webkit-line-clamp: 2;
+            /* Limit to 2 lines */
             -webkit-box-orient: vertical;
             overflow: hidden;
             text-overflow: ellipsis;
-            word-break: break-word; /* Ensures words break properly */
-            max-width: 100%; 
-
+            word-break: break-word;
+            /* Ensures words break properly */
+            max-width: 100%;
           }
+
           .subtitle {
-             font-family: "Poppins";
-            font-size: 16px;
+            font-family: "Poppins";
             font-weight: 500;
-            line-height: 24px;
-            text-align: left;
-            text-underline-position: from-font;
-            text-decoration-skip-ink: none;
+            margin-top: 20px;
+            font-size: 21px;
+            line-height: 100%;
           }
         }
 
         .description {
           display: -webkit-box;
-          -webkit-line-clamp: 6; 
+          -webkit-line-clamp: 6;
+          margin-top: 20px;
           -webkit-box-orient: vertical;
           text-overflow: ellipsis;
-          word-break: break-word; 
-           font-family: "Poppins";
-          font-size: 16px;
+          word-break: break-word;
+          font-family: "Poppins";
           font-weight: 400;
-          line-height: 24px;
+          font-size: 16px;
+          line-height: 21px;
           overflow: hidden;
           text-align: left;
           text-underline-position: from-font;
           text-decoration-skip-ink: none;
-      
         }
+
+        .metadata {
+          display: flex;
+          font-family: "Poppins";
+          font-weight: 700;
+          font-size: 16px;
+          margin-top: 20px;
+          font-weight: normal;
+          line-height: 21px;
+
+          .seprator {
+            margin: 0px 5px;
+            color: #ffffff;
+          }
+
+          .key {
+            font-weight: bold;
+          }
+        }
+
         .buttonsContainer {
           display: flex;
-          .watchNowBtn {
-            width: 191px;
-            height: 56px;
-            border: none;
-            background: #da513d;
-            font-style: normal;
-            // font-weight: 600;
-            font-size: 12px;
-            line-height: 16px;
-            color: #ffffff;
-            border-radius: 4px;
-            margin-top: 15px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            &.focused {
-              // font-weight: 600;
-              font-size: 13px;
-            }
-          }
-          .LikeBtn {
-            width: 54px;
-            height: 54px;
+          flex-direction: column;
+          margin-top: 15px;
+
+          .programPageWatchBtn {
+            width: 340px;
+            height: 50px;
             border: none;
             background: transparent;
-            font-style: normal;
-            // font-weight: 600;
-            font-size: 12px;
-            line-height: 16px;
+            font-family: "Poppins";
+            font-weight: 600;
+            font-size: 21px;
+            line-height: 100%;
             color: #ffffff;
             border-radius: 4px;
             margin-top: 15px;
             display: flex;
-            justify-content: center;
             align-items: center;
-            margin-left: 10px;
-            border: 0.5px solid white;
+
+            &.button-focused {
+              border: 2px solid transparent;
+              background: #ffffff;
+              color: #000000;
+            }
+          }
+
+          .programPageLikeBtn {
+            width: 340px;
+            height: 50px;
+            border: none;
+            background: transparent;
+            font-family: "Poppins";
+            font-weight: 600;
+            font-size: 21px;
+            line-height: 100%;
+            color: #ffffff;
+            border-radius: 4px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+
             img {
               width: 16px;
               height: 16px;
             }
+
             &.button-focused {
+              border: 2px solid transparent;
+              background: #ffffff;
+              color: #000000;
+
               // font-weight: 600;
               img {
                 width: 20px;
                 height: 20px;
               }
-              font-size: 13px;
             }
+
             &.Liked {
               background: #da513d;
             }
           }
         }
       }
+
       .imdbInfo {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         align-items: flex-end;
         flex: 1;
+        .Poster{
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 450px;
+          border-radius: 8px;
+          background-color: #151515;
+          margin-left: 20px;
+
+          img {
+            object-fit: contain;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+          }
+        }
         .imdbRating {
-           font-family: "Poppins";
+          font-family: Inter;
           font-size: 20px;
           font-weight: 700;
           line-height: 24.2px;
           text-align: left;
           text-underline-position: from-font;
           text-decoration-skip-ink: none;
+
           .imdblogo {
             background: #f6c700;
             color: black;
             padding: 3px 5px 3px 6px;
-           font-family: "Poppins";
+            font-family: sans-serif;
             border-radius: 4px;
           }
         }
+
         .translatedDescription {
-           font-family: "Poppins";
+          font-family: Inter;
           font-size: 16px;
           font-weight: 400;
           line-height: 24px;
@@ -173,16 +224,20 @@
         }
       }
     }
+
   }
+  
+
   .you-may-like-container {
     display: flex;
     flex-direction: column;
-    background: #151515;
     overflow: scroll;
+
     .trayModule {
       padding-top: 10px;
       padding-left: 30px;
     }
+
     .you-may-like-list .list-item {
       border-radius: 8px;
     }
