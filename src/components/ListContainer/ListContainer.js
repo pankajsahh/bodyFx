@@ -80,6 +80,17 @@ const ListContainer = (props) => {
             isFocused={false}
             trayItemType={"program-list"}
           />
+        {/* levels */}
+
+          <List
+            categorie={"level"}
+            trayName={"levels"}
+            trayClassName={"catagoriesTray"}
+            listData={listData["level"]}
+            focusHandler={onRowFocus}
+            isFocused={false}
+            trayItemType={"level"}
+          />
 
 
         {/* ? catagories trays */}

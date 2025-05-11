@@ -24,21 +24,24 @@ const DetailsPage = () => {
   const location = useLocation();
   const dispatch = useDispatch();
   const contentItem = location?.state?.videoData || {};
+  const isViewMore = contentItem?.isViewMorePage || false;
   const page = 1; // assuming pageIndex = 1 by default
   let url = "";
 
-  if (contentItem?.content_id) {
+  if(isViewMore){
+    url = contentItem?.url;
+  }else if (contentItem?.content_id) {
     url = `${appConfig.baseURL}video-detail?id=${contentItem.content_id}`;
   } else if (contentItem?.id && contentItem?.is_parent_program) {
-    url = `${appConfig.baseURL}v1/program-list?parent_program_id=${contentItem.id}&per_page=12&page=${page}`;
+    url = `${appConfig.baseURL}v1/program-list?parent_program_id=${contentItem.id}&per_page=18&page=${page}`;
   } else if (contentItem?.program_id) {
-    url = `${appConfig.baseURL}v1/program-detail?id=${contentItem.program_id}&days_per_page=4&per_page=12&page=${page}`;
+    url = `${appConfig.baseURL}v1/program-detail?id=${contentItem.program_id}&days_per_page=4&per_page=18&page=${page}`;
   } else if (contentItem?.category_id) {
-    url = `${appConfig.baseURL}video-list?subcategory_ids=${contentItem.id}&order=desc&orderby=video_created_at&page=${page}&per_page=12`;
+    url = `${appConfig.baseURL}video-list?subcategory_ids=${contentItem.id}&order=desc&orderby=video_created_at&page=${page}&per_page=18`;
   } else if (contentItem?.programViewMore && contentItem?.isArchiveDetail) {
-    url = `${appConfig.baseURL}subcategory-list?category_slug=body-fx-live-archive&per_page=12&page=${page}`;
+    url = `${appConfig.baseURL}subcategory-list?category_slug=body-fx-live-archive&per_page=18&page=${page}`;
   } else if (contentItem?.programViewMore) {
-    url = `${appConfig.baseURL}v1/program-list?per_page=12&page=${page}`;
+    url = `${appConfig.baseURL}v1/program-list?per_page=18&page=${page}`;
   }else{
     console.log(url, "url not found",contentItem);
   }
@@ -67,12 +70,12 @@ const DetailsPage = () => {
               <CatItemList listUrl ={url} isFocused ={false} GridHeight={"330px"} pageData={pageData?.program_video} />
             )}
 
-              {contentItem && !pageData?.program_data && (
+              {!isViewMore && contentItem && !pageData?.program_data && (
               <ProgramPage pageData={contentItem} />
               )}
 
             {pageData && pageData?.data && pageData?.data?.length > 0 && (
-              <CatItemList listUrl ={url} isFocused ={false} GridHeight={"330px"} pageData={pageData?.data} />
+              <CatItemList listUrl ={url} isFocused ={isViewMore?true:false} GridHeight={isViewMore?"660px":"330px"} pageData={pageData?.data} />
             )}
           </>
         )}

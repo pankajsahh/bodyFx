@@ -118,14 +118,16 @@ const List = (props) => {
         );
       default:
         return (
-          <Fragment key={index + item?.title}>
-            <RecentListItem
-              itemIndex={index}
-              listData={item}
-              focusHandler={onRowFocus}
-              isFocused={isFocused && index == 0 ? true : false}
-            />
-          </Fragment>
+        <LiveArchive
+            key={index + item?.title}
+            itemIndex={index}
+            listData={item}
+            imgUrl={
+              item.program_image
+            }
+            focusHandler={onRowFocus}
+            isFocused={isFocused && index == 0 ? true : false}
+          />
         );
     }
   };

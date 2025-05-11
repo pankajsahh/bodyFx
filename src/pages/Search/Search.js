@@ -48,9 +48,9 @@ const Search = (props) => {
       clearTimeout(searchTimeout);
     }
     searchTimeout = setTimeout(async () => {
-      const movieResults = await FindMovieResults(sTag, sDesc, sTitle);
-      const seriesResults = await FindSeriesResults(sTag, sDesc, sTitle);
-      setSearchResults([...movieResults, ...seriesResults]);
+      // const movieResults = await FindMovieResults(sTag, sDesc, sTitle);
+      // const seriesResults = await FindSeriesResults(sTag, sDesc, sTitle);
+      // setSearchResults([...movieResults, ...seriesResults]);
       setLoader(false);
     }, 1000);
   };
@@ -130,57 +130,7 @@ const Search = (props) => {
     }
   };
 
-  const FindSeriesResults = async (sTag, sDesc, stitle) => {
-    try {
-      let promises = [];
-      if (stitle?.length > 3) {
-        promises.push(
-          axios.get(`${CONSTANTS.BASE_URL}/series/search/title/${stitle}`, {
-            headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
-          })
-        );
-      }
-      if (sTag?.length > 3) {
-        promises.push(
-          axios.get(`${CONSTANTS.BASE_URL}/series/search/tag/${sTag}`, {
-            headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
-          })
-        );
-      }
-      if (sDesc?.length > 3) {
-        promises.push(
-          axios.get(
-            `${CONSTANTS.BASE_URL}/series/search/description/${sDesc}`,
-            {
-              headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
-            }
-          )
-        );
-      }
 
-      const [titleResponse, tagResponse, descriptionResponse] =
-        await Promise.allSettled(promises);
-
-      const titleResults =
-        titleResponse?.status === "fulfilled" ? titleResponse.value.data : [];
-      const tagResults =
-        tagResponse?.status === "fulfilled" ? tagResponse.value.data : [];
-      const descriptionResults =
-        descriptionResponse?.status === "fulfilled"
-          ? descriptionResponse.value.data
-          : [];
-
-      const combinedResults = [
-        ...titleResults,
-        ...tagResults,
-        ...descriptionResults,
-      ];
-      return combinedResults.map((item) => ({ ...item, itemType: "series" }));
-    } catch (error) {
-      console.error(error);
-      return [];
-    }
-  };
 
   const focustOnOneInputClearALL = (selectedItem) => {
     setSelectedEdit(selectedItem);
@@ -196,15 +146,10 @@ const Search = (props) => {
       dispatch(showMenu({ showMenu: true }));
     }
   }, []);
-  let Allcatagories = useAllCategories();
   return (
     <div className="search-page">
       <div className="PageTitle">
-        {getlocaliseText("SearchPageTitle", "Search")}
-      </div>
-      <div className="MainSerch">
-        <div className="SerchContainer">
-          <div className={`search-section `}>
+         <div className={`search-section `}>
             <div className="SearchByTitleContainer">
               <TextBox
                 focusKey={"SearchByTitle"}
@@ -225,38 +170,15 @@ const Search = (props) => {
               <img className="searchIcon" src={searchIcon} alt="searchIcon" />
             </div>
 
-            <div className="SearchByDescriptionContainer">
-              <TextBox
-                focusKey={"SearchByDescription"}
-                className="SearchByDescription"
-                placeholder={getlocaliseText(
-                  "SearchPageByDescText",
-                  "Search by Description"
-                )}
-                isFocused={false}
-                value={searchDescription}
-                isSearchPage={true}
-                onClick={() => {
-                  focustOnOneInputClearALL("searchDescription");
-                }}
-                onChange={setSearchDescription}
-                type="text"
-              />
-              <img className="searchIcon" src={searchIcon} alt="searchIcon" />
-            </div>
-
-            <div className="SearchByTagContainer">
-              <DropDown
-                focusKey={"SearchByTag"}
-                className="SearchByTag"
-                placeholder={getlocaliseText("SearchPageByTagText", "Tags")}
-                setSelectedTag={onTagChange}
-                isFocused={false}
-                Allcatagories={Allcatagories}
-              />
-              <img className="dropIcon" src={dropDown} alt="searchIcon" />
-            </div>
+         
           </div>
+      </div>
+      <div className="MainSerch">
+         <div className="keyBoardContainer">
+          <Keyboard focusablekey="KEYBOARD" onKeyPress={onKeyBoardKeyPress} />
+        </div>
+        <div className="SerchContainer">
+         
 
           <div className="Results">
             {searchResults.length > 0 && (
@@ -269,9 +191,7 @@ const Search = (props) => {
             {loader ? <Loader /> : null}
           </div>
         </div>
-        <div className="keyBoardContainer">
-          <Keyboard focusablekey="KEYBOARD" onKeyPress={onKeyBoardKeyPress} />
-        </div>
+       
       </div>
     </div>
   );

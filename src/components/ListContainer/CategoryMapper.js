@@ -17,9 +17,10 @@ const CategoryMapper = ({ categorie, listData, ...props }) => {
 
   const { pageData, loading, error } = usePageData(url);
   if (categorie === "program-list") console.log(pageData);
+  console.log(pageData);
   return (
     <Fragment>
-      {pageData && <List listData={pageData?.data} {...props} />}
+      {pageData && <List listData={[...pageData?.data,{ title:"view more",url,isViewMorePage:true}]} {...props} />}
     </Fragment>
   );
 };

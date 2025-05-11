@@ -87,7 +87,7 @@ const Keyboard = ({ onKeyPress, focusablekey }) => {
   const { ref, focusKey } = useFocusable({
     focusKey: focusablekey,
   });
-  let commonKeys = ["SPACE", "BACKSPACE", "SWITCH"];
+  let commonKeys = ["SPACE", "BACKSPACE"];
   const [keys, setKeys] = useState(Engkeys);
   const handleKeyPress = (key) => {
     if (key === "SWITCH") {
@@ -132,7 +132,7 @@ console.log(keyBoardType,"kv");
                 break;
               case "SWITCH":
                 displayKey =
-                  keyBoardType == "Eng"
+                  keyBoardType != "Eng"
                     ? "Switch to English"
                     : "Switch to Arabic";
                 break;

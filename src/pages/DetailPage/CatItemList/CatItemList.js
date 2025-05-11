@@ -1,5 +1,12 @@
 import "./index.scss";
-import React, { memo, use, useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  memo,
+  use,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   FocusContext,
   useFocusable,
@@ -56,7 +63,7 @@ const CatItem = ({ item, focusHandler, isFocused }) => {
         width={cardWidth}
         height={cardHeight}
         src={
-          videoData?.thumbnail_medium || videoData?.program_image || placeholder
+        videoData?.subcategory_tv_app_image||  videoData?.thumbnail_medium || videoData?.program_image || placeholder
         }
         onError={({ currentTarget }) => {
           currentTarget.onerror = null; // prevents looping
@@ -80,83 +87,81 @@ const CatItem = ({ item, focusHandler, isFocused }) => {
 let loading = false;
 let currentPage = 1;
 let totalPages = null;
-const CatItemList = memo(
-  ({ pageData, isFocused, GridHeight, listUrl }) => {
-    const { ref, focusKey } = useFocusable();
-    const scrollinRef = useRef(null);
-    const [contentData, setPageData] = useState(pageData);
-    const { api_token } = useSelector((state) => state.auth);
-     const fetchMoreData = async () => {
-      loading = true;
-      try {
-        // Replace this with your actual API call
-        const urlObj = new URL(listUrl);
-        urlObj.searchParams.set("page",(currentPage+1)); // 👈 Replace 5 with any page number
-        const finalUrl = urlObj.toString();
-        console.log(finalUrl, "finalUrl",currentPage+1);
-        currentPage = currentPage+1;
-        const response = await axios.get(finalUrl, {
-          headers: {
-            Authorization: `Bearer ${api_token}`,
-          },
-        });
-        const newItems = response?.data?.data || [];
-        const pagination = response?.data?.pagination || {};
-        totalPages =  pagination?.totalPages;
-        currentPage = pagination?.currentPage;
-        setPageData((prev) => [...prev, ...newItems]);
-      } catch (error) {
-        console.error("Failed to fetch more data:", error);
-      } finally {
-        loading = false;
-      }
-    };
-    const onRowFocus = useCallback(
-      ({ y }) => {
+const CatItemList = memo(({ pageData, isFocused, GridHeight, listUrl }) => {
+  const { ref, focusKey } = useFocusable();
+  const scrollinRef = useRef(null);
+  const [contentData, setPageData] = useState(pageData);
+  const { api_token } = useSelector((state) => state.auth);
+  const fetchMoreData = async () => {
+    loading = true;
+    try {
+      // Replace this with your actual API call
+      const urlObj = new URL(listUrl);
+      urlObj.searchParams.set("page", currentPage + 1); // 👈 Replace 5 with any page number
+      const finalUrl = urlObj.toString();
+      console.log(finalUrl, "finalUrl", currentPage + 1);
+      currentPage = currentPage + 1;
+      const response = await axios.get(finalUrl, {
+        headers: {
+          Authorization: `Bearer ${api_token}`,
+        },
+      });
+      const newItems = response?.data?.data || [];
+      const pagination = response?.data?.pagination || {};
+      totalPages = pagination?.totalPages;
+      currentPage = pagination?.currentPage;
+      setPageData((prev) => [...prev, ...newItems]);
+    } catch (error) {
+      console.error("Failed to fetch more data:", error);
+    } finally {
+      loading = false;
+    }
+  };
+  const onRowFocus = useCallback(
+    ({ y }) => {
       oldESscrollTo(scrollinRef.current, 0, y);
       const containerBottom = y + 330;
       const threshold = scrollinRef.current.scrollHeight - 300;
       if (totalPages == null || totalPages > currentPage) {
-        if (containerBottom >= threshold  && !loading) {
-        fetchMoreData();
+        if (containerBottom >= threshold && !loading) {
+          fetchMoreData();
         }
       }
-      },
-      [scrollinRef]
-    );
-    useEffect(() => {
-      return () => {
-        currentPage = 1;
-        totalPages = null;
-        loading = false;
-      };
-    },[]);
-    return (
-      <FocusContext.Provider value={focusKey}>
-        <div ref={ref} className="CatItemListContainer">
-          <div
-            ref={scrollinRef}
-            style={{ height: GridHeight }}
-            className="CatList"
-          >
-            {contentData?.length > 0 ? (
-              contentData?.map((item, index) => (
-                <CatItem
-                  isFocused={isFocused && index == 0 ? true : false}
-                  key={index}
-                  item={item}
-                  itemIndex={index}
-                  focusHandler={onRowFocus}
-                />
-              ))
-            ) : (
-              <Loader />
-            )}
-          </div>
+    },
+    [scrollinRef]
+  );
+  useEffect(() => {
+    return () => {
+      currentPage = 1;
+      totalPages = null;
+      loading = false;
+    };
+  }, []);
+  return (
+    <FocusContext.Provider value={focusKey}>
+      <div ref={ref} className="CatItemListContainer">
+        <div
+          ref={scrollinRef}
+          style={{ height: GridHeight }}
+          className="CatList"
+        >
+          {contentData?.length > 0 ? (
+            contentData?.map((item, index) => (
+              <CatItem
+                isFocused={isFocused && index == 0 ? true : false}
+                key={index}
+                item={item}
+                itemIndex={index}
+                focusHandler={onRowFocus}
+              />
+            ))
+          ) : (
+            <Loader />
+          )}
         </div>
-      </FocusContext.Provider>
-    );
-  }
-);
+      </div>
+    </FocusContext.Provider>
+  );
+});
 
 export default CatItemList;

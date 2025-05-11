@@ -25,27 +25,16 @@
     text-align: left;
     text-underline-position: from-font;
     text-decoration-skip-ink: none;
-    margin-left: 40px;
-  }
-  .MainSerch {
-    display: flex;
-    width: 1200px;
-    margin: 15px 0 0 0;
-    .SerchContainer {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
+    margin-left: 27px;
       .search-section {
         display: flex;
-        justify-content: space-evenly;
-        width: -webkit-fill-available;
+       
         margin-top: 10px;
         height: 64px;
         .SearchByTitleContainer {
-          width: 298px;
+          width: 334px;
           height: 64px;
           margin-right: 8px;
-          border-radius: 8px;
           position: relative;
           .searchIcon {
             display: flex;
@@ -58,54 +47,7 @@
           }
           .SearchByTitle {
             border: 1.5px solid transparent;
-            width: 290px;
-            height: 64px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 8px;
-             font-family: "Poppins";
-            font-size: 16px;
-            font-weight: 500;
-            line-height: 24px;
-            color: white;
-            padding: 0 10px;
-            text-underline-position: from-font;
-            text-decoration-skip-ink: none;
-
-            &::placeholder {
-               font-family: "Poppins";
-              font-size: 16px;
-              font-weight: 500;
-              line-height: 24px;
-              text-align: start;
-              padding: 0 10px;
-              text-underline-position: from-font;
-              text-decoration-skip-ink: none;
-            }
-            &.textBox-focused {
-              box-shadow: none;
-              border: 1.5px solid white;
-            }
-          }
-        }
-        .SearchByDescriptionContainer {
-          width: 298px;
-          height: 64px;
-          border-radius: 8px;
-          margin-right: 8px;
-          position: relative;
-          .searchIcon {
-            display: flex;
-            position: absolute;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            margin: auto 0;
-            margin-right: 10px;
-          }
-          .SearchByDescription {
-            border-radius: 8px;
-            border: 1.5px solid transparent;
-            width: 290px;
+            width: 334px;
             height: 64px;
             background: rgba(255, 255, 255, 0.2);
              font-family: "Poppins";
@@ -133,52 +75,18 @@
             }
           }
         }
-        .SearchByTagContainer {
-          width: 120px;
-          height: 64px;
-          border-radius: 8px;
-          margin-right: 8px;
-          position: relative;
-          .dropIcon {
-            display: flex;
-            position: absolute;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            margin: auto 0;
-          }
-          .SearchByTag {
-            border-radius: 8px;
-            border: 1.5px solid transparent;
-            width: 120px;
-            height: 64px;
-            background: rgba(255, 255, 255, 0.2);
-             font-family: "Poppins";
-            font-size: 16px;
-            font-weight: 500;
-            line-height: 24px;
-            color: white;
-            padding: 0 10px;
-            text-underline-position: from-font;
-            text-decoration-skip-ink: none;
-
-            &::placeholder {
-               font-family: "Poppins";
-              font-size: 16px;
-              font-weight: 500;
-              line-height: 24px;
-              text-align: start;
-              padding: 0 10px;
-              text-underline-position: from-font;
-              text-decoration-skip-ink: none;
-            }
-            &.textBox-focused {
-              box-shadow: none;
-              border: 1.5px solid white;
-            }
-          }
-        }
+     
       }
+  }
+  .MainSerch {
+    display: flex;
+    width: 1200px;
+    margin: 15px 0 0 0;
+    .SerchContainer {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    
       .Results{
         position: relative;
         width: 100%;
