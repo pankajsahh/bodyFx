@@ -73,7 +73,7 @@
 
         .description {
           display: -webkit-box;
-          -webkit-line-clamp: 6;
+          -webkit-line-clamp: 5;
           margin-top: 20px;
           -webkit-box-orient: vertical;
           text-overflow: ellipsis;
@@ -187,7 +187,7 @@
           border-radius: 8px;
           background-color: #151515;
           margin-left: 20px;
-
+          max-height: 300px;
           img {
             object-fit: contain;
             width: 100%;

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./index.scss";
 import Loader from "../../components/Loader";
-import placeholder from "../../assets/image/placeholder.svg";
+import placeholder from "../../assets/image/placeholder.png";
 import {
   FocusContext,
   useFocusable,
@@ -23,25 +23,27 @@ const DetailsPage = () => {
   });
   const location = useLocation();
   const dispatch = useDispatch();
-  const contentItem = location?.state.videoData || {};
+  const contentItem = location?.state?.videoData || {};
   const page = 1; // assuming pageIndex = 1 by default
   let url = "";
 
   if (contentItem?.content_id) {
     url = `${appConfig.baseURL}video-detail?id=${contentItem.content_id}`;
-  } else if (contentItem?.program_id && contentItem?.isParentProgram) {
-    url = `${appConfig.baseURL}v1/program-list?parent_program_id=${contentItem.program_id}&per_page=12&page=${page}`;
+  } else if (contentItem?.id && contentItem?.is_parent_program) {
+    url = `${appConfig.baseURL}v1/program-list?parent_program_id=${contentItem.id}&per_page=12&page=${page}`;
   } else if (contentItem?.program_id) {
     url = `${appConfig.baseURL}v1/program-detail?id=${contentItem.program_id}&days_per_page=4&per_page=12&page=${page}`;
   } else if (contentItem?.category_id) {
-    url = `${appConfig.baseURL}video-list?subcategory_ids=${contentItem.category_id}&order=desc&orderby=video_created_at&page=${page}&per_page=12`;
+    url = `${appConfig.baseURL}video-list?subcategory_ids=${contentItem.id}&order=desc&orderby=video_created_at&page=${page}&per_page=12`;
   } else if (contentItem?.programViewMore && contentItem?.isArchiveDetail) {
     url = `${appConfig.baseURL}subcategory-list?category_slug=body-fx-live-archive&per_page=12&page=${page}`;
   } else if (contentItem?.programViewMore) {
     url = `${appConfig.baseURL}v1/program-list?per_page=12&page=${page}`;
+  }else{
+    console.log(url, "url not found",contentItem);
   }
   const { pageData, loading, error } = usePageData(url);
-
+  
   useEffect(() => {
     if (noMenuRoute.includes(location.pathname)) {
       dispatch(showMenu({ showMenu: false }));
@@ -57,15 +59,20 @@ const DetailsPage = () => {
           <Loader />
         ) : (
           <>
-            {pageData?.program_data && (
+            {pageData && pageData?.program_data  && (
               <ProgramPage pageData={pageData.program_data} />
             )}
 
-            {pageData?.program_video && pageData?.program_video?.length > 0 && (
-              <CatItemList isFocused ={false} GridHeight={"330px"} pageData={pageData?.program_video} />
+            {pageData && pageData?.program_video && pageData?.program_video?.length > 0 && (
+              <CatItemList listUrl ={url} isFocused ={false} GridHeight={"330px"} pageData={pageData?.program_video} />
             )}
-            {pageData?.data && pageData?.data?.length > 0 && (
-              <CatItemList isFocused ={true} GridHeight={"700px"} pageData={pageData?.data} />
+
+              {contentItem && !pageData?.program_data && (
+              <ProgramPage pageData={contentItem} />
+              )}
+
+            {pageData && pageData?.data && pageData?.data?.length > 0 && (
+              <CatItemList listUrl ={url} isFocused ={false} GridHeight={"330px"} pageData={pageData?.data} />
             )}
           </>
         )}
@@ -151,7 +158,7 @@ const ProgramPage = ({ pageData }) => {
           <div className="Poster">
             <img
               src={
-                pageData?.program_image ? pageData?.program_image : placeholder
+                pageData?.program_image || pageData?.thumbnail_medium ||pageData?.subcategory_tv_app_image || placeholder
               }
               alt="imdb"
             />

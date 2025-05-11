@@ -7,6 +7,9 @@ import { noMenuRoute } from "../App";
 import { showMenu } from "../modules/menu/menu.action";
 import { appConfig } from "../utils/appConfig";
 const usePageData = (url) => {
+  if (!url) {
+    return { pageData: null, loading: false, error: null };
+  }
   const [pageData, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);

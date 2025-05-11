@@ -5,7 +5,7 @@ import {
   useFocusable,
 } from "@noriginmedia/norigin-spatial-navigation";
 import { useNavigate } from "react-router-dom";
-import placeholder from "../../../assets/image/placeholder.svg";
+import placeholder from "../../../assets/image/placeholder.png";
 import { oldESscrollTo } from "../../../utils/util";
 import Loader from "../../../components/Loader";
 const CatItem = ({

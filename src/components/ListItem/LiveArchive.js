@@ -1,6 +1,6 @@
 import React, { memo, useEffect } from "react";
 import "./index.scss";
-import placeholder from "../../assets/image/placeholder.svg";
+import placeholder from "../../assets/image/placeholder.png";
 import { useFocusable } from "@noriginmedia/norigin-spatial-navigation";
 import { useNavigate } from "react-router-dom";
 export const LiveArchive = memo(({ listData, focusHandler, isFocused, itemIndex,imgUrl }) => {

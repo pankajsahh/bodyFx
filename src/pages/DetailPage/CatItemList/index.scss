@@ -8,13 +8,19 @@
     flex-wrap: wrap;
     overflow: scroll;
     scroll-behavior: smooth;
+    // position: relative;
+  
     .list-item {
       height: max-content;
       overflow: hidden;
       margin: 0 0 10px 10px;
       display: flex;
       border: 1.5px solid transparent;
-      display: flex;
+      justify-content: center;
+      align-items: center;
+      .title{
+         line-height: 22px;
+      }
       &.focused {
         img {
           border: 1.5px solid white;

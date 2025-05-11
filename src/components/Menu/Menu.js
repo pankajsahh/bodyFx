@@ -152,7 +152,7 @@ function Menu() {
             })}
        
         </ul>
-        <div  className="menuFooter">
+        {mode == "large" && <div  className="menuFooter">
           <MenuItems
             key={"auth"}
             item={{
@@ -164,7 +164,7 @@ function Menu() {
             isFocused={location.pathname == `/${"auth"}`}
             menuClick={clickHandler}
           />
-        </div>
+        </div>}
       </div>
     </FocusContext.Provider>
   );
