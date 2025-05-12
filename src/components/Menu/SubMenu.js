@@ -94,7 +94,7 @@ const BoxItem = ({
 };
 const LiveFavList = async (auth) => {
   try {
-    const response = await axios.get(`${CONSTANTS.BASE_URL}/favorites/live`, {
+    const response = await axios.get(`${CONSTANTS.BASE_URL}/library/live`, {
       headers: {
         Authorization: `Bearer ${auth.token}`,
         'Accept-Language': getLanguage(), 
@@ -185,7 +185,7 @@ function ChannelMenu({ catagories }) {
     if (!(isLiked?.isFav == true ? true : false)) {
       try {
         const response = await axios.post(
-          `${CONSTANTS.BASE_URL}/favorites/live`,
+          `${CONSTANTS.BASE_URL}/library/live`,
           { channel: CurrentChannel },
           {
             headers: {
@@ -205,7 +205,7 @@ function ChannelMenu({ catagories }) {
         let config = {
           method: "DELETE",
           maxBodyLength: Infinity,
-          url: `${CONSTANTS.BASE_URL}/favorites/live?id=${isLiked?.FavId}`,
+          url: `${CONSTANTS.BASE_URL}/library/live?id=${isLiked?.FavId}`,
           headers: {
             Authorization: `Bearer ${auth.token}`,
             'Accept-Language': getLanguage(), 

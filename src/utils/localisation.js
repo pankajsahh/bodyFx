@@ -30,7 +30,7 @@ let genericArabTexts = {
       id: 4,
       name: "المفضلة",
       icon: "loveIcon",
-      type_id: "favorites",
+      type_id: "library",
     },
     {
       id: 5,

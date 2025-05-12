@@ -47,7 +47,7 @@ const DetailsPage = () => {
   const { pageData, loading, error } = usePageData(url);
   
   
-  console.log(pageData, "pageData");
+  console.log(pageData, "pageData final");
   return (
     <FocusContext.Provider value={focusKey}>
       <div ref={ref} className="movie-details-page">
@@ -62,11 +62,11 @@ const DetailsPage = () => {
             {pageData && pageData?.program_video && pageData?.program_video?.length > 0 && (
               <CatItemList listUrl ={url} isFocused ={false} GridHeight={"330px"} pageData={pageData?.program_video} />
             )}
+           
 
               {!isViewMore && !contentItem?.is_parent_program && contentItem && !pageData?.program_data && (
               <ProgramPage pageData={contentItem} />
               )}
-
             {pageData && pageData?.data && pageData?.data?.length > 0 && (
               <CatItemList listUrl ={url} isFocused ={(isViewMore||contentItem?.is_parent_program)?true:false} GridHeight={(isViewMore||contentItem?.is_parent_program)?"660px":"330px"} pageData={pageData?.data} />
             )}
@@ -78,24 +78,31 @@ const DetailsPage = () => {
 };
 
 const ProgramPage = ({ pageData }) => {
-  const [bookMarked, setBookmarked] = useState(false);
+  pageData = pageData?.video?.[0] || pageData;
+  const [bookMarked, setBookmarked] = useState(pageData?.is_bookmark);
   let ContentMetadata = [];
   const userAutherisedToPlay = () => {
     return true; // Add actual logic if needed
   };
+  const auth = useSelector((state) => state.auth);
   const likedSeries = async () => {
-    let userId = auth?.user_id;
     let data = new FormData();
-    data.append("movieid", location?.state?.id);
-    data.append("userid", userId || "");
-
-    const url = !bookMarked
-      ? `${appConfig.baseURL}addwatchlist`
-      : `${appConfig.baseURL}removewatchlist`;
+    if(pageData?.type=='video'){
+      data.append("video_id", pageData?.id);
+    }else{
+      data.append("program_id", pageData?.id);
+    }
+    const url = pageData?.type=='video'
+      ? `${appConfig.baseURL}set-bookmark-video`
+      : `${appConfig.baseURL}set-bookmark-program`;
 
     try {
-      const response = await axios.post(url, data);
-      if (response.data.status) {
+      const response = await axios.post(url, data, {
+            headers: {
+              Authorization: `Bearer ${auth.api_token}`
+            },
+          });
+      if (response.status==200) {
         setBookmarked(!bookMarked);
       }
     } catch (error) {
@@ -140,14 +147,16 @@ const ProgramPage = ({ pageData }) => {
               {userAutherisedToPlay() ? "Start Watching" : "Subscribe Now"}
             </FocusableButton>
 
-            <FocusableButton
+          {(bookMarked==0||bookMarked==1)&&
+          <FocusableButton
               isFocused={false}
-              className={`programPageLikeBtn ${bookMarked ? "Liked" : ""}`}
+              className={`programPageLikeBtn ${bookMarked ? "" : ""}`}
               focusKey="LikeBtn"
               onClick={likedSeries}
             >
               {bookMarked ? " In My List" : "Add to Bookmark" }
             </FocusableButton>
+          }  
           </div>
         </div>
         <div className="imdbInfo">

@@ -38,7 +38,7 @@ function MenuItems({ menuClick,showMenu,itemIndex, isFocused, item }) {
         return movieIcon;
       case "series":
         return Series;
-      case "favorites":
+      case "library":
         return loveIcon;
       case "search":
         return searchIcon;

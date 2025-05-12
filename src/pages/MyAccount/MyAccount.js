@@ -1,77 +1,47 @@
-import React, { useEffect } from "react";
-import KEY from "../../utils/key";
-import { toFormatedDate } from "../../utils/util";
+import React, { use, useEffect, useState } from "react";
+import axios from "axios";
 
 import "./index.scss";
-import { reportEvent } from "../../helpers/gaEvents";
+import { appConfig } from "../../utils/appConfig";
+import CatItemList from "../DetailPage/CatItemList/CatItemList";
+import { useSelector } from "react-redux";
 
-const MyAccount = (props) => {
+const MyAccount = () => {
+  const [pageData, setPageData] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  let url = `${appConfig.baseURL}get-bookmark-list?per_page=12&page=1`;
+  const {api_token} = useSelector((state) => state.auth);
   useEffect(() => {
-    reportEvent({
-      event_name: "screen_view",
-      params: {
-        screen_name: "Account page",
-      },
-    });
-  }, []);
-  const {
-    account: { subscriptionAccount, activeUserFreePass },
-    auth,
-  } = props;
-  // const keydownHandler = (event) => {
-  //   const key = event.keyCode;
-  //   switch (key) {
-  //     case KEY.LEFT:
-  //       if (props.refAccountBtn && props.refAccountBtn.current) {
-  //         props.refAccountBtn.current.focus();
-  //       }
-  //       break;
-  //     case KEY.BACK:
-  //       props.history.push("/home-page");
-  //       break;
-  //   }
-  // };
-  return (
-    <>
-      <div className="my-account-page">
-        <h2 className="title">My Details</h2>
-        <div className="field-wrapper">
-          <span className="field-name">Email:</span>
-          <span className="field-value">{auth.email}</span>
-        </div>
-        <div className="field-wrapper">
-          <span className="field-name">First Name:</span>
-          <span className="field-value">{auth.firstName}</span>
-        </div>
-        <div className="field-wrapper">
-          <span className="field-name">Second Name:</span>
-          <span className="field-value">{auth.lastName}</span>
-        </div>
-        {subscriptionAccount ? <h2 className="title">Subscription</h2> : null}
-        <div className="description">
-          {
-            subscriptionAccount?.currentSubscriptionPlan?.howToManage
-              ?.description
-          }
-        </div>
+    const fetchData = async () => {
+      try {
+        setIsLoading(true);
+        const response = await axios.get(url,{
+        headers: {
+          Authorization: `Bearer ${api_token}`,
+        },
+      }); // Replace with your API endpoint
+        setPageData(response.data);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
 
-        {/* <div
-        className="subscription-btn"
-        tabIndex={0}
-        ref={props.buttonRef}
-        onKeyDown={keydownHandler}
-      >
-        Change plan
-      </div> */}
-      </div>
-      {activeUserFreePass ? (
-        <div className="free-pass">
-          You currently have a free pass active on this account, valid
-          until:&nbsp;
-          <span>{toFormatedDate(activeUserFreePass?.toExpireAt)}</span>
-        </div>
-      ) : null}
-    </>
+    fetchData();
+  }, []);
+
+ 
+
+  return (
+    pageData && pageData.data && pageData.data.length > 0 && (
+      <CatItemList
+        listUrl={url} // Replace with the actual URL if needed
+        isFocused={true} // Adjust logic as needed
+        GridHeight={"660px"} // Adjust logic as needed
+        pageData={pageData.data}
+      />
+    )
   );
 };
 

@@ -11,13 +11,15 @@ import axios from "axios";
 import CONSTANTS from "../../utils/constant";
 import { noMenuRoute } from "../../App";
 import { showMenu } from "../../modules/menu/menu.action";
-import ResultsList from "./CatItemList/ResultsList";
 import { getlocaliseText } from "../../utils/localisation";
 import useAllCategories from "./AllCatList";
 import { getLanguage } from "../../utils/util";
+import { appConfig, getBaseURL } from "../../utils/appConfig";
+import CatItemList from "./CatItemList/CatItemList";
 let searchTimeout = null;
+let url = "";
 const Search = (props) => {
-  const { token } = useSelector((state) => state.auth);
+  const { api_token } = useSelector((state) => state.auth);
   let [searchTitle, setSearchTitle] = useState("");
   let [searchTag, setSearchTag] = useState("");
   let [searchDescription, setSearchDescription] = useState("");
@@ -48,9 +50,9 @@ const Search = (props) => {
       clearTimeout(searchTimeout);
     }
     searchTimeout = setTimeout(async () => {
-      // const movieResults = await FindMovieResults(sTag, sDesc, sTitle);
+      const movieResults = await FindMovieResults(sTag, sDesc, sTitle);
       // const seriesResults = await FindSeriesResults(sTag, sDesc, sTitle);
-      // setSearchResults([...movieResults, ...seriesResults]);
+      setSearchResults(movieResults);
       setLoader(false);
     }, 1000);
   };
@@ -82,55 +84,18 @@ const Search = (props) => {
 
   const FindMovieResults = async (sTag, sDesc, sTitle) => {
     try {
-      let promises = [];
-      if (sTitle?.length > 3) {
-        promises.push(
-          axios.get(`${CONSTANTS.BASE_URL}/movie/search/title/${sTitle}`, {
-            headers: { Authorization: `Bearer ${token}` , 'Accept-Language': getLanguage(),},
-            
-          })
-        );
-      }
-      if (sTag?.length > 3) {
-        promises.push(
-          axios.get(`${CONSTANTS.BASE_URL}/movie/search/tag/${sTag}`, {
-            headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
-          })
-        );
-      }
-      if (sDesc?.length > 3) {
-        promises.push(
-          axios.get(`${CONSTANTS.BASE_URL}/movie/search/description/${sDesc}`, {
-            headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
-          })
-        );
-      }
-
-      const [titleResponse, tagResponse, descriptionResponse] =
-        await Promise.allSettled(promises);
-
-      const titleResults =
-        titleResponse?.status === "fulfilled" ? titleResponse.value.data : [];
-      const tagResults =
-        tagResponse?.status === "fulfilled" ? tagResponse.value.data : [];
-      const descriptionResults =
-        descriptionResponse?.status === "fulfilled"
-          ? descriptionResponse.value.data
-          : [];
-
-      const combinedResults = [
-        ...titleResults,
-        ...tagResults,
-        ...descriptionResults,
-      ];
-      return combinedResults.map((item) => ({ ...item, itemType: "movie" }));
+      const encodedQuery = encodeURIComponent(sTitle);
+      url = `${getBaseURL()}video-list?title=${encodedQuery}&order=desc&orderby=video_created_at&page=0&per_page=30`;
+      const response = axios.get(url, {
+        headers: { Authorization: `Bearer ${api_token}` },
+      });
+      console.log(response, "response");
+      return response;
     } catch (error) {
       console.error(error);
       return [];
     }
   };
-
-
 
   const focustOnOneInputClearALL = (selectedItem) => {
     setSelectedEdit(selectedItem);
@@ -145,53 +110,53 @@ const Search = (props) => {
     } else {
       dispatch(showMenu({ showMenu: true }));
     }
+    return () => {
+      url = "";
+    };
   }, []);
+  console.log(searchResults, "searchResults");
   return (
     <div className="search-page">
       <div className="PageTitle">
-         <div className={`search-section `}>
-            <div className="SearchByTitleContainer">
-              <TextBox
-                focusKey={"SearchByTitle"}
-                className="SearchByTitle"
-                placeholder={getlocaliseText(
-                  "SearchPageBytitelText",
-                  "Search by Title"
-                )}
-                isFocused={true}
-                value={searchTitle}
-                onClick={() => {
-                  focustOnOneInputClearALL("searchTitle");
-                }}
-                onChange={setSearchTitle}
-                isSearchPage={true}
-                type="text"
-              />
-              <img className="searchIcon" src={searchIcon} alt="searchIcon" />
-            </div>
-
-         
+        <div className={`search-section `}>
+          <div className="SearchByTitleContainer">
+            <TextBox
+              focusKey={"SearchByTitle"}
+              className="SearchByTitle"
+              placeholder={getlocaliseText(
+                "SearchPageBytitelText",
+                "Search by Title"
+              )}
+              isFocused={true}
+              value={searchTitle}
+              onClick={() => {
+                focustOnOneInputClearALL("searchTitle");
+              }}
+              onChange={setSearchTitle}
+              isSearchPage={true}
+              type="text"
+            />
+            <img className="searchIcon" src={searchIcon} alt="searchIcon" />
           </div>
+        </div>
       </div>
       <div className="MainSerch">
-         <div className="keyBoardContainer">
+        <div className="keyBoardContainer">
           <Keyboard focusablekey="KEYBOARD" onKeyPress={onKeyBoardKeyPress} />
         </div>
         <div className="SerchContainer">
-         
-
           <div className="Results">
-            {searchResults.length > 0 && (
-              <ResultsList
-                searchResults={searchResults}
-                isFocused={false}
-                pageType={"movie"}
+            {searchResults?.data?.data.length > 0 && (
+              <CatItemList
+                listUrl={url} // Replace with the actual URL if needed
+                isFocused={true} // Adjust logic as needed
+                GridHeight={"590px"} // Adjust logic as needed
+                pageData={searchResults.data.data}
               />
             )}
             {loader ? <Loader /> : null}
           </div>
         </div>
-       
       </div>
     </div>
   );

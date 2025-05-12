@@ -9,7 +9,7 @@
     overflow: scroll;
     scroll-behavior: smooth;
     // position: relative;
-  
+    color: white;
     .list-item {
       height: max-content;
       overflow: hidden;
@@ -18,8 +18,8 @@
       border: 1.5px solid transparent;
       justify-content: center;
       align-items: center;
-      .title{
-         line-height: 22px;
+      .title {
+        line-height: 22px;
       }
       &.focused {
         img {

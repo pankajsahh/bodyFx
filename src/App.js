@@ -10,6 +10,7 @@ import Player from "./pages/hlsPlayer/hlsplayer";
 import KEY from "./utils/key";
 import { setParentalLock, setParentalLockNumber } from "./utils/util";
 import DetailsPage from "./pages/DetailPage/DetailsPage";
+import MyAccount from "./pages/MyAccount/MyAccount";
 
 export const noMenuRoute = [
   "/auth",
@@ -55,6 +56,8 @@ const ModuleMapper = ({ moduleName }) => {
       return <Splash />;
     case "Player":
       return <Player />;
+    case "library":
+      return <MyAccount />;
     default:
       return null;
   }
@@ -90,9 +93,9 @@ export default () => {
                 key="home"
               />
             <Route
-              path="/favorites"
-              element={<ModuleMapperWithBack moduleName="Favorites" />}
-              key="favorites"
+              path="/library"
+              element={<ModuleMapperWithBack moduleName="library" />}
+              key="library"
             />
             <Route
               path="/player"
