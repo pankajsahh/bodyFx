@@ -50,8 +50,9 @@
       border-radius: 4px;
 
       &.textBox-focused {
-        background: red;
+        // background: red;
         box-shadow: none;
+        border: 1px solid #fff;
       }
       &::placeholder {
         color: #000000;
@@ -75,7 +76,8 @@
 
       &.textBox-focused {
         box-shadow: none;
-        background: red;
+        // background: red;
+        border: 1px solid #fff;
       }
       &::placeholder {
         color: #000000;
