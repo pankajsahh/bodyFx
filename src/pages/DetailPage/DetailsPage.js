@@ -27,26 +27,31 @@ const DetailsPage = () => {
   const page = 1; // assuming pageIndex = 1 by default
   let url = "";
 
-  if(isViewMore){
+  if (isViewMore) {
     url = contentItem?.url;
-  }else if (contentItem?.content_id) {
+  } else if (contentItem?.content_id) {
     url = `${appConfig.baseURL}video-detail?id=${contentItem.content_id}`;
   } else if (contentItem?.program_image && contentItem?.is_parent_program) {
-    url = `${appConfig.baseURL}v1/program-list?parent_program_id=${contentItem.program_id?contentItem.program_id:contentItem.id}&per_page=18&page=${page}`;
-  } else if (contentItem?.program_image||contentItem?.program_id) {
-    url = `${appConfig.baseURL}v1/program-detail?id=${contentItem.program_id?contentItem.program_id:contentItem.id}&days_per_page=4&per_page=18&page=${page}`;
+    url = `${appConfig.baseURL}v1/program-list?parent_program_id=${
+      contentItem.program_id ? contentItem.program_id : contentItem.id
+    }&per_page=18&page=${page}`;
+  } else if (contentItem?.program_image || contentItem?.program_id) {
+    url = `${appConfig.baseURL}v1/program-detail?id=${
+      contentItem.program_id ? contentItem.program_id : contentItem.id
+    }&days_per_page=4&per_page=18&page=${page}`;
   } else if (contentItem?.category_id) {
     url = `${appConfig.baseURL}video-list?subcategory_ids=${contentItem.id}&order=desc&orderby=video_created_at&page=${page}&per_page=18`;
   } else if (contentItem?.programViewMore && contentItem?.isArchiveDetail) {
     url = `${appConfig.baseURL}subcategory-list?category_slug=body-fx-live-archive&per_page=18&page=${page}`;
   } else if (contentItem?.programViewMore) {
     url = `${appConfig.baseURL}v1/program-list?per_page=18&page=${page}`;
-  }else{
-    console.log(url, "url not found",contentItem);
+  } else {
+    console.log(url, "url not found", contentItem);
   }
   const { pageData, loading, error } = usePageData(url);
-  
-  
+
+  // Fetch video data (metadata) by video ID
+
   console.log(pageData, "pageData final");
   return (
     <FocusContext.Provider value={focusKey}>
@@ -55,20 +60,36 @@ const DetailsPage = () => {
           <Loader />
         ) : (
           <>
-            {pageData && pageData?.program_data  && (
+            {pageData && pageData?.program_data && (
               <ProgramPage pageData={pageData.program_data} />
             )}
 
-            {pageData && pageData?.program_video && pageData?.program_video?.length > 0 && (
-              <CatItemList listUrl ={url} isFocused ={false} GridHeight={"330px"} pageData={pageData?.program_video} />
-            )}
-           
-
-              {!isViewMore && !contentItem?.is_parent_program && contentItem && !pageData?.program_data && (
-              <ProgramPage pageData={contentItem} />
+            {pageData &&
+              pageData?.program_video &&
+              pageData?.program_video?.length > 0 && (
+                <CatItemList
+                  listUrl={url}
+                  isFocused={false}
+                  GridHeight={"330px"}
+                  pageData={pageData?.program_video}
+                />
               )}
+
+            {!isViewMore &&
+              !contentItem?.is_parent_program &&
+              contentItem &&
+              !pageData?.program_data && <ProgramPage pageData={contentItem} />}
             {pageData && pageData?.data && pageData?.data?.length > 0 && (
-              <CatItemList listUrl ={url} isFocused ={(isViewMore||contentItem?.is_parent_program)?true:false} GridHeight={(isViewMore||contentItem?.is_parent_program)?"660px":"330px"} pageData={pageData?.data} />
+              <CatItemList
+                listUrl={url}
+                isFocused={true ? true : false}
+                GridHeight={
+                  isViewMore || contentItem?.is_parent_program
+                    ? "660px"
+                    : "330px"
+                }
+                pageData={pageData?.data}
+              />
             )}
           </>
         )}
@@ -79,30 +100,56 @@ const DetailsPage = () => {
 
 const ProgramPage = ({ pageData }) => {
   pageData = pageData?.video?.[0] || pageData;
+  const navigate = useNavigate();
   const [bookMarked, setBookmarked] = useState(pageData?.is_bookmark);
   let ContentMetadata = [];
   const userAutherisedToPlay = () => {
     return true; // Add actual logic if needed
   };
   const auth = useSelector((state) => state.auth);
+  async function fetchVideoData() {
+    let videoId = pageData?.id || pageData?.video_id;
+    try {
+      // Example endpoint, adapt as needed:
+      const response = await axios.get(
+        `${appConfig.baseURL}video-detail?id=${videoId}`,
+        {
+          headers: {
+            Authorization: `Bearer ${auth?.api_token}`,
+          },
+        }
+      );
+      // The result will have fields such as title, description, etc.
+      let data = response.data || response; // Adjust the return path per your API's structure
+      navigate("/player", {
+        state: {
+          playerData: data,
+        },
+      });
+    } catch (error) {
+      console.error("Failed to fetch video data:", error);
+      return null;
+    }
+  }
   const likedSeries = async () => {
     let data = new FormData();
-    if(pageData?.type=='video'){
+    if (pageData?.type == "video") {
       data.append("video_id", pageData?.id);
-    }else{
+    } else {
       data.append("program_id", pageData?.id);
     }
-    const url = pageData?.type=='video'
-      ? `${appConfig.baseURL}set-bookmark-video`
-      : `${appConfig.baseURL}set-bookmark-program`;
+    const url =
+      pageData?.type == "video"
+        ? `${appConfig.baseURL}set-bookmark-video`
+        : `${appConfig.baseURL}set-bookmark-program`;
 
     try {
       const response = await axios.post(url, data, {
-            headers: {
-              Authorization: `Bearer ${auth.api_token}`
-            },
-          });
-      if (response.status==200) {
+        headers: {
+          Authorization: `Bearer ${auth.api_token}`,
+        },
+      });
+      if (response.status == 200) {
         setBookmarked(!bookMarked);
       }
     } catch (error) {
@@ -110,8 +157,9 @@ const ProgramPage = ({ pageData }) => {
     }
   };
   console.log(pageData, "programData");
+
   return (
-    <div  className="movie-details-container">
+    <div className="movie-details-container">
       <div className="Information">
         <div className="basicInfo">
           <div className="header">
@@ -129,41 +177,44 @@ const ProgramPage = ({ pageData }) => {
               ))}
             </div>
           </div>
-          <div className="buttonsContainer">
-            <FocusableButton
-              isFocused={true}
-              className="programPageWatchBtn"
-              focusKey="watchNow"
-              onClick={() => {
-                navigate("/player", {
-                  state: {
-                    playerType: "movie",
-                    playerData: pageData,
-                    resumeFrom: pageData?.watch_time,
-                  },
-                });
-              }}
-            >
-              {userAutherisedToPlay() ? "Start Watching" : "Subscribe Now"}
-            </FocusableButton>
 
-          {(bookMarked==0||bookMarked==1)&&
-          <FocusableButton
-              isFocused={false}
-              className={`programPageLikeBtn ${bookMarked ? "" : ""}`}
-              focusKey="LikeBtn"
-              onClick={likedSeries}
-            >
-              {bookMarked ? " In My List" : "Add to Bookmark" }
-            </FocusableButton>
-          }  
+          <div className="buttonsContainer">
+            {pageData.trayItemType != "level" && (
+              <>
+                <FocusableButton
+                  isFocused={true}
+                  className="programPageWatchBtn"
+                  focusKey="watchNow"
+                  onClick={fetchVideoData}
+                >
+                  {userAutherisedToPlay() ? "Start Watching" : "Subscribe Now"}
+                </FocusableButton>
+
+                {(bookMarked == 0 || bookMarked == 1) && (
+                  <FocusableButton
+                    isFocused={false}
+                    className={`programPageLikeBtn ${bookMarked ? "" : ""}`}
+                    focusKey="LikeBtn"
+                    onClick={likedSeries}
+                  >
+                    {bookMarked ? " In My List" : "Add to Bookmark"}
+                  </FocusableButton>
+                )}
+              </>
+            )}
           </div>
         </div>
         <div className="imdbInfo">
           <div className="Poster">
             <img
+            width={450}
+            height={253}
               src={
-                pageData?.program_image || pageData?.thumbnail_medium ||pageData?.subcategory_tv_app_image || placeholder
+                pageData?.program_image ||
+                pageData?.thumbnail_medium ||
+                pageData?.subcategory_image ||
+                pageData?.subcategory_tv_app_image ||
+                placeholder
               }
               alt="imdb"
             />

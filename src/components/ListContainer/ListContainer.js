@@ -73,7 +73,7 @@ const ListContainer = (props) => {
 
           <CategoryMapper
             categorie={"program-list"}
-            trayName={"Program"}
+            trayName={"Programs"}
             trayClassName={"catagoriesTray"}
             listData={[]}
             focusHandler={onRowFocus}
@@ -84,7 +84,7 @@ const ListContainer = (props) => {
 
           <List
             categorie={"level"}
-            trayName={"levels"}
+            trayName={"Levels"}
             trayClassName={"catagoriesTray"}
             listData={listData["level"]}
             focusHandler={onRowFocus}

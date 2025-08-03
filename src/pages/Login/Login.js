@@ -66,10 +66,10 @@ const Login = (props) => {
       ref={ref}
     >
       <div className="TagLineDiv">
-        <div className="title">Start watching Body FX Home Fỳ ness</div>
+        <div className="title">Start watching Body FX Home Fitness</div>
         <div className="sub-title">
-          Try Body FX Home Fitness free for 7 do per month. Create an account or
-          log, or subscribe from $18.99 to get started
+          Try Body FX Home Fitness free for 7 days per month. Create an account or
+          log, or subscribe from $18.99 to get started  
         </div>
       </div>
       <FocusContext.Provider value={focusKey}>
